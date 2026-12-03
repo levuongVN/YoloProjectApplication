@@ -28,7 +28,7 @@ export function Header() {
           ))}
         </nav>
         <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost">Đăng nhập</Button>
+          <span className="px-3 text-sm text-muted">Đăng nhập · Sắp có</span>
           <Link to="/nhan-dien" className="focus-ring inline-flex min-h-11 items-center rounded-full bg-forest px-5 text-sm font-semibold text-white hover:bg-[#103e2b]">Kiểm tra lá ngay</Link>
         </div>
         <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen((value) => !value)} aria-label={open ? "Đóng menu" : "Mở menu"} aria-expanded={open}>

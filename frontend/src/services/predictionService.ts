@@ -1,0 +1,28 @@
+import axios from "axios";
+import { env } from "../config/env";
+import { predictionResponse } from "../types/prediction";
+import { apiClient } from "./apiClient";
+import { mockPredict, type MockScenario } from "./mockPredictionService";
+
+export async function predict(file: File, scenario: MockScenario, signal: AbortSignal) {
+  if (env.mode === "mock") return predictionResponse.parse(await mockPredict(scenario, signal));
+
+  const form = new FormData();
+  form.append("image", file);
+  form.append("saveResult", "false");
+  try {
+    const response = await apiClient.post<unknown>("/predictions", form, { signal });
+    const result = predictionResponse.safeParse(response.data);
+    if (!result.success) throw new Error("Dịch vụ trả về kết quả không hợp lệ. Vui lòng thử lại.");
+    return result.data;
+  } catch (error) {
+    if (!axios.isAxiosError(error) || axios.isCancel(error)) throw error;
+    if (["ECONNABORTED", "ETIMEDOUT"].includes(error.code ?? "") || error.response?.status === 504) {
+      throw new Error("Quá thời gian xử lý ảnh. Vui lòng thử lại.");
+    }
+    if (error.response?.status === 413) throw new Error("Ảnh vượt quá giới hạn của máy chủ.");
+    if (error.response?.status === 400) throw new Error("Máy chủ không đọc được ảnh đã chọn.");
+    if (error.response?.status === 429) throw new Error("Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.");
+    throw new Error("Không thể kết nối dịch vụ nhận diện. Vui lòng thử lại.");
+  }
+}

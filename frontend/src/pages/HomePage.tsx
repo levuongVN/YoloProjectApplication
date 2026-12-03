@@ -1,8 +1,9 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, Camera, CheckCircle2, Microscope, ScanLine, ShieldCheck, Sparkles, Upload, Wheat } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PlantIllustration } from "../components/home/PlantIllustration";
 import { MockBadge } from "../components/ui/MockBadge";
+import { env } from "../config/env";
 
 const steps = [
   { icon: Camera, eyebrow: "Ghi nhận", title: "Chụp lá rõ nét", description: "Đặt lá trong ánh sáng tự nhiên, lấy nét cả mặt lá và tránh nền quá rối." },
@@ -18,12 +19,13 @@ const diseases = [
 ];
 
 export function HomePage() {
+  const reducedMotion = useReducedMotion();
   return (
     <>
       <section className="hero-grid overflow-hidden border-b border-forest/8">
         <div className="shell grid min-h-[calc(100vh-72px)] items-center gap-12 py-16 lg:grid-cols-[1.03fr_.97fr] lg:py-20">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
-            <MockBadge compact />
+          <motion.div initial={reducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
+            {env.mode === "mock" && <MockBadge compact />}
             <p className="mt-7 text-sm font-bold uppercase tracking-[.18em] text-leaf">Nhìn sớm · Hiểu đúng · Chăm cây tốt hơn</p>
             <h1 className="mt-4 max-w-3xl font-display text-[clamp(3.2rem,7vw,6.6rem)] font-semibold leading-[.92] tracking-[-.055em] text-forest">
               Mỗi chiếc lá<br /><span className="text-alert">đều có tín hiệu.</span>
@@ -38,7 +40,7 @@ export function HomePage() {
               <span className="flex items-center gap-2"><Microscope className="size-4 text-leaf" />Sẵn sàng tích hợp model của bạn</span>
             </div>
           </motion.div>
-          <motion.div initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .55, delay: .12 }}><PlantIllustration /></motion.div>
+          <motion.div initial={reducedMotion ? false : { opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .55, delay: .12 }}><PlantIllustration /></motion.div>
         </div>
       </section>
 

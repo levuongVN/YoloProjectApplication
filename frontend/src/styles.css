@@ -34,6 +34,8 @@ button:disabled { cursor: not-allowed; }
 .drop-zone { display: flex; min-height: 500px; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed rgba(23,77,54,.22); border-radius: 2rem; background: rgba(240,243,233,.6); padding: 2rem; text-align: center; transition: border-color .2s, background .2s, transform .2s; }
 .drop-zone:hover, .drop-zone-active { border-color: var(--color-leaf); background: rgba(185,212,155,.18); transform: scale(1.005); }
 .scan-icon { animation: scan 1.35s ease-in-out infinite alternate; }
+.confidence-indicator { animation: fill-confidence .65s ease-out both; }
+@keyframes fill-confidence { from { transform: translateX(-100%); } }
 @keyframes scan { from { transform: translateY(-10px); opacity: .65; } to { transform: translateY(10px); opacity: 1; } }
 
 @media (max-width: 640px) {

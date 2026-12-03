@@ -1,6 +1,6 @@
 # TomatoCare AI
 
-Ứng dụng web hỗ trợ nhận diện bệnh trên lá cà chua từ model do chủ dự án tự huấn luyện. Monorepo hiện hoàn thành phạm vi Phase 1 và giao diện Phase 2; dữ liệu dự đoán đang là mô phỏng có gắn nhãn, chưa dùng model thật.
+Ứng dụng web hỗ trợ nhận diện bệnh trên lá cà chua từ model do chủ dự án tự huấn luyện. Workspace hiện có tài liệu thiết kế Phase 1 và frontend Phase 2 chạy độc lập bằng dữ liệu mô phỏng có nhãn.
 
 ## Trạng thái môi trường đã kiểm tra
 
@@ -8,17 +8,22 @@
 |---|---:|---:|---|
 | Node.js | phiên bản được Vite hỗ trợ | 26.5.0 | Sẵn sàng |
 | npm | đi cùng Node.js | 11.17.0 | Sẵn sàng |
-| .NET SDK | 10 LTS | 9.0.305 | Cần cài .NET 10 trước Phase 3 |
+| .NET SDK | 10 LTS | 8.0.417 và 9.0.305 | Cần cài .NET 10 trước Phase 3 |
 | Python | 3.11+ khuyến nghị | 3.8.20 | Cần nâng cấp trước Phase 5 |
 | Git | hiện đại | 2.51.1 | Sẵn sàng |
 
 Khi kiểm tra ngày 04/12/2026, cổng 5173 đang được một tiến trình Node khác sử dụng; Vite sẽ tự chọn cổng kế tiếp nếu chạy mà không giải phóng cổng. Cổng 5080 và 8000 đang trống.
 
+Máy được kiểm tra chạy macOS 26.5.1 trên Apple Silicon.
+
+- Phase 3: tải **SDK .NET 10 LTS** cho macOS Arm64, mở gói cài đặt rồi kiểm tra lại bằng `dotnet --list-sdks`. [Trang tải chính thức của Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+- Phase 5: chọn bản Python tương thích với phiên bản PyTorch và Ultralytics sẽ pin. Có thể dùng Python 3.11+ qua pyenv hoặc trình cài macOS; kiểm tra đúng interpreter bằng `python3 --version` trước khi chạy `python3 -m venv .venv` trong `ai-service/`. [Python cho macOS](https://www.python.org/downloads/macos/)
+
 ## Chạy giao diện
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -30,6 +35,9 @@ Kiểm tra chất lượng:
 cd frontend
 npm run lint
 npm run build
+npm test
+npx playwright install chromium --only-shell
+npm run test:e2e
 ```
 
 ## Các service dự kiến
@@ -41,6 +49,14 @@ npm run build
 ## Cấu hình
 
 Sao chép từng file `.env.example` thành `.env` trong đúng service. Frontend chỉ được nhận URL Supabase và publishable key; tuyệt đối không đưa secret/service-role key vào biến `VITE_*`. Backend sẽ dùng biến môi trường hoặc .NET User Secrets. File `.env.example` ở root chỉ là tài liệu tổng quan.
+
+| Biến frontend | Mặc định | Ý nghĩa |
+|---|---|---|
+| `VITE_PREDICTION_MODE` | `mock` | Dùng `api` để gửi multipart đến backend. |
+| `VITE_API_URL` | `http://localhost:5080/api` | URL HTTP(S) gốc của API, dùng trong chế độ `api`. |
+| `VITE_MAX_UPLOAD_MB` | `5` | Giới hạn client lớn hơn 0 và tối đa 5 MiB, theo giới hạn API hiện tại. |
+
+Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá khỏe, độ tin cậy thấp, rỗng, lỗi API hoặc timeout. Bản build cấu hình `mock` dùng kịch bản bệnh mặc định. Tải lại hoặc rời trang kết quả sẽ kết thúc phiên nhận diện. Chế độ `api` cần backend thực hiện đúng contract và cho phép origin của Vite.
 
 ## Tài liệu
 

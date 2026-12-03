@@ -24,3 +24,15 @@ Giao diện dùng nền giấy sáng, đường viền thực vật, typography 
 
 Máy hiện có .NET 9 và Python 3.8. Không tạo project nhắm sai target rồi nâng cấp mơ hồ. Phase 1 tạo contract/cấu trúc/env; Phase 3 tạo project bằng .NET 10 và Phase 5 dùng Python 3.11+.
 
+## ADR-007 – Giữ phiên nhận diện trong bộ nhớ
+
+React giữ tệp và response trong phiên hiện tại. Mỗi phần tử ảnh tạo và giải phóng URL riêng. Khi tải lại trang, người dùng thấy trạng thái trống và có thể bắt đầu lượt nhận diện mới.
+
+## ADR-008 – Xác thực cùng một contract ở hai chế độ
+
+Mock và HTTP dùng chung schema Zod. TanStack Query quản lý luồng gửi và trạng thái chờ; Axios tải ảnh ở chế độ API. Màn hình lấy nội dung bệnh từ response và hiển thị nhãn theo `mode` của response.
+
+## ADR-009 – Chọn component shadcn/ui theo nhu cầu
+
+Button, Progress, Skeleton và Sonner được chuyển thể từ shadcn/ui với Radix và màu của TomatoCare. Dialog và Tooltip dành cho khi có luồng cần xác nhận hoặc chú thích.
+

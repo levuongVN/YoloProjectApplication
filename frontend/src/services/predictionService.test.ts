@@ -1,0 +1,75 @@
+// @vitest-environment jsdom
+import { AxiosError } from "axios";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { parseEnvironment } from "../config/env";
+import { predictionResponse } from "../types/prediction";
+import { apiClient } from "./apiClient";
+import { mockPredict } from "./mockPredictionService";
+import { predict } from "./predictionService";
+
+vi.mock("../config/env", async (load) => {
+  const original = await load<typeof import("../config/env")>();
+  return { ...original, env: { ...original.env, mode: "api" } };
+});
+
+const fixture = {
+  id: null,
+  mode: "model",
+  model: { name: "Test", version: "1", taskType: "classification" },
+  prediction: { className: "healthy", confidence: 0.95, isLowConfidence: false },
+  topPredictions: [],
+  inferenceTimeMs: 123,
+  disease: null,
+  detections: [],
+};
+const image = new File(["fixture"], "leaf.png", { type: "image/png" });
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+});
+
+describe("frontend configuration", () => {
+  it("uses defaults and validates overrides", () => {
+    expect(parseEnvironment({})).toEqual({ apiUrl: "http://localhost:5080/api", maxUploadMb: 5, mode: "mock" });
+    expect(parseEnvironment({ VITE_API_URL: "https://api.example.test/api/", VITE_MAX_UPLOAD_MB: "2.5", VITE_PREDICTION_MODE: "api" }))
+      .toEqual({ apiUrl: "https://api.example.test/api", maxUploadMb: 2.5, mode: "api" });
+    expect(() => parseEnvironment({ VITE_PREDICTION_MODE: "other" })).toThrow("VITE_PREDICTION_MODE");
+    expect(() => parseEnvironment({ VITE_MAX_UPLOAD_MB: "6" })).toThrow("VITE_MAX_UPLOAD_MB");
+    expect(() => parseEnvironment({ VITE_API_URL: "ftp://example.test" })).toThrow("VITE_API_URL");
+  });
+});
+
+describe("prediction contract", () => {
+  it("sends multipart to the API, with storage disabled and an abort signal", async () => {
+    const post = vi.spyOn(apiClient, "post").mockResolvedValue({ data: fixture });
+    const { signal } = new AbortController();
+    await expect(predict(image, "disease", signal)).resolves.toEqual(fixture);
+    expect(post).toHaveBeenCalledWith("/predictions", expect.any(FormData), { signal });
+    const body = post.mock.calls[0][1] as FormData;
+    expect(body.get("image")).toBe(image);
+    expect(body.get("saveResult")).toBe("false");
+  });
+
+  it("rejects invalid responses and distinguishes timeout", async () => {
+    const post = vi.spyOn(apiClient, "post")
+      .mockResolvedValueOnce({ data: { ...fixture, prediction: { ...fixture.prediction, confidence: 87 } } })
+      .mockRejectedValueOnce(new AxiosError("timeout", "ECONNABORTED"));
+    const { signal } = new AbortController();
+    await expect(predict(image, "disease", signal)).rejects.toThrow("không hợp lệ");
+    await expect(predict(image, "disease", signal)).rejects.toThrow("Quá thời gian");
+    expect(post).toHaveBeenCalledTimes(2);
+  });
+
+  it("accepts mock responses with the same schema and supports cancellation", async () => {
+    vi.useFakeTimers();
+    const controller = new AbortController();
+    const pending = mockPredict("empty", controller.signal);
+    await vi.runAllTimersAsync();
+    expect(predictionResponse.parse(await pending)).toMatchObject({ mode: "mock", prediction: null });
+    const cancelled = expect(mockPredict("timeout", controller.signal)).rejects.toThrow();
+    controller.abort();
+    await cancelled;
+    expect(vi.getTimerCount()).toBe(0);
+  });
+});

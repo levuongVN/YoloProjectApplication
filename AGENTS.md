@@ -9,7 +9,7 @@
 
 ## Required stack and boundaries
 
-- Frontend: React, Vite, TypeScript, Tailwind CSS, shadcn-style components, React Router, Axios, TanStack Query, Lucide, Recharts and Motion.
+- Frontend: React, Vite, TypeScript, Tailwind CSS, shadcn/ui Radix components adapted to project tokens, React Router, Axios, TanStack Query, Lucide, Recharts and Motion.
 - Backend: ASP.NET Core Web API on .NET 10 LTS, EF Core, Npgsql, REST, OpenAPI/Swagger and Supabase-compatible JWT validation.
 - AI service: Python, FastAPI, Uvicorn, PyTorch and Ultralytics. Read model location from `MODEL_PATH`; never substitute or download a model without approval.
 - Runtime flow: React -> .NET API -> FastAPI. The browser must not call the AI service directly.
@@ -23,6 +23,8 @@
 - Never invent accuracy, user counts, production statistics or medical/agronomic claims.
 - Disease guidance comes from reviewed database content with sources, never generated at prediction time.
 - Guest images are not persisted without explicit consent.
+- Keep the active recognition file in React memory. Each image element owns and revokes its object URL. A reload opens the empty result screen.
+- Use the shared response schema for mock and API mode. Add a contract test when changing it and update `docs/API.md`.
 - Enforce ownership and Admin authorization in the .NET API even when the database connection can bypass RLS.
 - Enable RLS on exposed tables, grant least privilege and use `auth.uid()` ownership checks. Roles must come from trusted app metadata/server-side data, not editable user metadata.
 
@@ -30,6 +32,7 @@
 
 - Before changing code, inspect the repository and relevant documentation.
 - After each phase, run the relevant build, lint and tests. Never claim completion while known errors remain.
+- Frontend checks: `npm ci`, `npm run lint`, `npm run build`, `npm test`, and `npm run test:e2e` with Chromium.
 - Maintain `README.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/API.md`, `docs/AI_INTEGRATION.md`, `docs/TASKS.md` and `docs/DECISIONS.md`.
 - Local defaults: frontend 5173, backend HTTP 5080, AI service 8000 bound to localhost. Document any fallback port.
 
