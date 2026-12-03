@@ -36,3 +36,7 @@ Mock và HTTP dùng chung schema Zod. TanStack Query quản lý luồng gửi v�
 
 Button, Progress, Skeleton và Sonner được chuyển thể từ shadcn/ui với Radix và màu của TomatoCare. Dialog và Tooltip dành cho khi có luồng cần xác nhận hoặc chú thích.
 
+## ADR-010 – Backend local chạy độc lập trước khi kết nối Supabase
+
+Development dùng EF Core InMemory khi chưa có connection string. Route công khai nhận diện qua mock và giữ ảnh trong phạm vi request. Npgsql sẽ đọc PostgreSQL khi có cấu hình và schema Phase 4. JWT lấy khóa công khai từ Supabase JWKS, còn quyền admin được đọc từ bảng hồ sơ vào lúc xử lý yêu cầu.
+

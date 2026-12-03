@@ -1,0 +1,227 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using SkiaSharp;
+using TomatoCare.Api.Data;
+using Xunit;
+
+namespace TomatoCare.Tests;
+
+public sealed class ApiTests
+{
+    [Fact]
+    public async Task HealthAndSwaggerExposeContract()
+    {
+        using var app = new ApiFactory();
+        using var client = app.CreateClient();
+        using var health = await client.GetAsync("/api/health");
+        Assert.Equal(HttpStatusCode.OK, health.StatusCode);
+        Assert.True(health.Headers.Contains("X-Correlation-ID"));
+        using var swagger = await client.GetAsync("/swagger/index.html");
+        Assert.Equal(HttpStatusCode.OK, swagger.StatusCode);
+        using var document = JsonDocument.Parse(await client.GetStringAsync("/openapi/v1.json"));
+        var paths = document.RootElement.GetProperty("paths");
+        Assert.True(paths.GetProperty("/api/predictions").GetProperty("post").GetProperty("requestBody")
+            .GetProperty("content").TryGetProperty("multipart/form-data", out _));
+        Assert.Equal("bearer", document.RootElement.GetProperty("components").GetProperty("securitySchemes")
+            .GetProperty("Bearer").GetProperty("scheme").GetString());
+        Assert.True(paths.GetProperty("/api/admin/dashboard").GetProperty("get").GetProperty("security")[0]
+            .TryGetProperty("Bearer", out _));
+    }
+
+    [Theory]
+    [InlineData(SKEncodedImageFormat.Png)]
+    [InlineData(SKEncodedImageFormat.Jpeg)]
+    [InlineData(SKEncodedImageFormat.Webp)]
+    public async Task GuestCanAnalyzeRealImageWithoutPersistence(SKEncodedImageFormat format)
+    {
+        using var app = new ApiFactory();
+        using var client = app.CreateClient();
+        using var form = ImageForm(MakeImage(format));
+        using var response = await client.PostAsync("/api/predictions", form);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var data = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal("mock", data.GetProperty("mode").GetString());
+        Assert.Equal(JsonValueKind.Null, data.GetProperty("id").ValueKind);
+        Assert.Equal("classification", data.GetProperty("model").GetProperty("taskType").GetString());
+        Assert.Equal(3, data.GetProperty("topPredictions").GetArrayLength());
+        Assert.Empty(data.GetProperty("detections").EnumerateArray());
+        using var scope = app.Services.CreateScope();
+        Assert.Empty(scope.ServiceProvider.GetRequiredService<TomatoCareDb>().Predictions);
+    }
+
+    [Fact]
+    public async Task BadContentOversizedAndMissingFilesReturnProblemDetails()
+    {
+        using var app = new ApiFactory();
+        using var client = app.CreateClient();
+        using var invalid = ImageForm([1, 2, 3]);
+        using var bad = await client.PostAsync("/api/predictions", invalid);
+        Assert.Equal(HttpStatusCode.BadRequest, bad.StatusCode);
+        Assert.Equal("application/problem+json", bad.Content.Headers.ContentType?.MediaType);
+        Assert.True((await bad.Content.ReadFromJsonAsync<JsonElement>()).TryGetProperty("traceId", out _));
+        using var large = ImageForm(new byte[5 * 1024 * 1024 + 1]);
+        using var oversized = await client.PostAsync("/api/predictions", large);
+        Assert.Equal(HttpStatusCode.RequestEntityTooLarge, oversized.StatusCode);
+        using var empty = new MultipartFormDataContent { { new StringContent("false"), "saveResult" } };
+        using var missing = await client.PostAsync("/api/predictions", empty);
+        Assert.Equal(HttpStatusCode.BadRequest, missing.StatusCode);
+    }
+
+    [Fact]
+    public async Task SaveRequiresAuthenticationAndStorage()
+    {
+        using var app = new ApiFactory();
+        using var guest = app.CreateClient();
+        using var caller = app.SignedClient(app.UserId);
+        using var first = ImageForm(MakeImage(SKEncodedImageFormat.Png), true);
+        using var second = ImageForm(MakeImage(SKEncodedImageFormat.Png), true);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await guest.PostAsync("/api/predictions", first)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotImplemented, (await caller.PostAsync("/api/predictions", second)).StatusCode);
+    }
+
+    [Fact]
+    public async Task HistoryAndFeedbackEnforceOwnershipAndAdminPolicy()
+    {
+        using var app = new ApiFactory();
+        await app.SeedAsync();
+        using var user = app.SignedClient(app.UserId);
+        using var admin = app.SignedClient(app.AdminId);
+        var index = await user.GetFromJsonAsync<JsonElement>("/api/predictions?query=healthy");
+        Assert.Equal(1, index.GetProperty("total").GetInt32());
+        Assert.Equal(HttpStatusCode.NotFound, (await user.GetAsync($"/api/predictions/{app.OtherPredictionId}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await user.DeleteAsync($"/api/predictions/{app.OtherPredictionId}")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await admin.GetAsync($"/api/predictions/{app.OtherPredictionId}")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await user.GetAsync("/api/admin/dashboard")).StatusCode);
+        var dashboard = await admin.GetFromJsonAsync<JsonElement>("/api/admin/dashboard?period=7d");
+        Assert.Equal(2, dashboard.GetProperty("totalPredictions").GetInt32());
+        Assert.Equal(7, dashboard.GetProperty("byDay").GetArrayLength());
+        Assert.Equal(2, dashboard.GetProperty("byDay").EnumerateArray().Sum(day => day.GetProperty("count").GetInt32()));
+        Assert.Equal(HttpStatusCode.NotFound, (await user.PostAsJsonAsync("/api/feedbacks", new
+        { predictionId = app.OtherPredictionId, isCorrect = false })).StatusCode);
+        var feedback = new { predictionId = app.PredictionId, isCorrect = true };
+        Assert.Equal(HttpStatusCode.Created, (await user.PostAsJsonAsync("/api/feedbacks", feedback)).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await user.PostAsJsonAsync("/api/feedbacks", feedback)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await user.DeleteAsync($"/api/predictions/{app.PredictionId}")).StatusCode);
+        var adminFeedback = await admin.GetFromJsonAsync<JsonElement>("/api/admin/feedbacks");
+        Assert.Equal(0, adminFeedback.GetProperty("total").GetInt32());
+    }
+
+    [Fact]
+    public async Task ProfileUpdateCannotSetRoleAndJwtValidatesAudienceAndExpiration()
+    {
+        using var app = new ApiFactory();
+        await app.SeedAsync();
+        using var user = app.SignedClient(app.UserId);
+        using var expired = app.SignedClient(app.UserId, expired: true);
+        using var wrongAudience = app.SignedClient(app.UserId, audience: "test-other");
+        Assert.Equal(HttpStatusCode.Unauthorized, (await expired.GetAsync("/api/users/me")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await wrongAudience.GetAsync("/api/users/me")).StatusCode);
+        using var updated = await user.PutAsJsonAsync("/api/users/me", new { fullName = "Sample", role = "admin" });
+        Assert.Equal(HttpStatusCode.OK, updated.StatusCode);
+        Assert.Equal("user", (await updated.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("role").GetString());
+        Assert.Equal(HttpStatusCode.Forbidden, (await user.GetAsync("/api/admin/users")).StatusCode);
+    }
+
+    [Fact]
+    public async Task PublishedCatalogRequiresReferencesAndCanBeUnpublished()
+    {
+        using var app = new ApiFactory();
+        await app.SeedAsync();
+        using var admin = app.SignedClient(app.AdminId);
+        using var guest = app.CreateClient();
+        var disease = new
+        {
+            className = "test_class",
+            displayNameVi = "Ví dụ",
+            displayNameEn = "Sample",
+            description = "Catalog test",
+            isPublished = true
+        };
+        Assert.Equal(HttpStatusCode.BadRequest, (await admin.PostAsJsonAsync("/api/admin/diseases", disease)).StatusCode);
+        using var created = await admin.PostAsJsonAsync("/api/admin/diseases", new
+        {
+            disease.className,
+            disease.displayNameVi,
+            disease.displayNameEn,
+            disease.description,
+            disease.isPublished,
+            referenceSources = new[] { new { title = "Example", url = "https://example.org/disease" } },
+        });
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await guest.GetAsync("/api/diseases/test_class")).StatusCode);
+        var id = (await created.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetGuid();
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync($"/api/admin/diseases/{id}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await guest.GetAsync("/api/diseases/test_class")).StatusCode);
+    }
+
+    [Fact]
+    public async Task PredictionRateLimitReturnsRetryAfter()
+    {
+        using var app = new ApiFactory();
+        using var client = app.CreateClient();
+        for (var index = 0; index < 10; index++)
+        {
+            using var form = ImageForm([1, 2, 3]);
+            using var response = await client.PostAsync("/api/predictions", form);
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+        using var last = ImageForm([1, 2, 3]);
+        using var limited = await client.PostAsync("/api/predictions", last);
+        Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
+        Assert.NotNull(limited.Headers.RetryAfter);
+    }
+
+    [Fact]
+    public async Task LocalCorsAllowsViteOriginAndOmitsUnknownOrigins()
+    {
+        using var app = new ApiFactory();
+        using var client = app.CreateClient();
+        using var preflight = new HttpRequestMessage(HttpMethod.Options, "/api/predictions");
+        preflight.Headers.Add("Origin", "http://127.0.0.1:5174");
+        preflight.Headers.Add("Access-Control-Request-Method", "POST");
+        using var accepted = await client.SendAsync(preflight);
+        Assert.Equal("http://127.0.0.1:5174", Assert.Single(accepted.Headers.GetValues("Access-Control-Allow-Origin")));
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/api/health");
+        request.Headers.Add("Origin", "https://unlisted.example");
+        using var refused = await client.SendAsync(request);
+        Assert.False(refused.Headers.Contains("Access-Control-Allow-Origin"));
+    }
+
+    [Fact]
+    public void NpgsqlMapsHistoryAndUtcAggregation()
+    {
+        var options = new DbContextOptionsBuilder<TomatoCareDb>()
+            .UseNpgsql("Host=localhost;Database=tomatocare").Options;
+        using var db = new TomatoCareDb(options);
+        var uid = Guid.NewGuid();
+        var history = db.Predictions.Where(row => row.UserId == uid)
+            .OrderByDescending(row => row.CreatedAt).Take(12).ToQueryString();
+        Assert.Contains("public.predictions", history);
+        Assert.Contains("user_id", history);
+        var daily = db.Predictions.GroupBy(row => DateOnly.FromDateTime(row.CreatedAt.UtcDateTime))
+            .Select(group => new { Day = group.Key, Count = group.Count() }).ToQueryString();
+        Assert.Contains("GROUP BY", daily);
+        Assert.Contains("UTC", daily, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static byte[] MakeImage(SKEncodedImageFormat format)
+    {
+        using var bitmap = new SKBitmap(16, 16);
+        bitmap.Erase(SKColors.Green);
+        using var data = bitmap.Encode(format, 90);
+        return data.ToArray();
+    }
+
+    private static MultipartFormDataContent ImageForm(byte[] bytes, bool save = false)
+    {
+        var form = new MultipartFormDataContent();
+        var content = new ByteArrayContent(bytes);
+        content.Headers.ContentType = new("application/octet-stream");
+        form.Add(content, "image", "test-image");
+        form.Add(new StringContent(save ? "true" : "false"), "saveResult");
+        return form;
+    }
+}

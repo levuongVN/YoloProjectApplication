@@ -1,6 +1,13 @@
 import { useEffect, useRef } from "react";
 
-export function LocalImage({ file, alt }: { file: File; alt: string }) {
+export type ImageDimensions = { width: number; height: number };
+
+export function LocalImage({ file, alt, onDimensions, onInvalid }: {
+  file: File;
+  alt: string;
+  onDimensions?: (dimensions: ImageDimensions) => void;
+  onInvalid?: () => void;
+}) {
   const image = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
@@ -14,5 +21,10 @@ export function LocalImage({ file, alt }: { file: File; alt: string }) {
     };
   }, [file]);
 
-  return <img ref={image} alt={alt} className="h-full w-full object-contain" />;
+  return <img ref={image} alt={alt} className="h-full w-full object-contain"
+    onLoad={({ currentTarget }) => {
+      if (currentTarget.naturalWidth && currentTarget.naturalHeight)
+        onDimensions?.({ width: currentTarget.naturalWidth, height: currentTarget.naturalHeight });
+    }}
+    onError={onInvalid} />;
 }

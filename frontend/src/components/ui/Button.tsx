@@ -4,16 +4,16 @@ import { Slot } from "radix-ui";
 import { cn } from "../../lib/utils";
 
 const buttonVariants = cva(
-  "focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition duration-200 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-forest text-white shadow-[0_8px_24px_rgba(23,77,54,.18)] hover:-translate-y-0.5 hover:bg-[#103e2b]",
-        secondary: "border border-forest/18 bg-white text-forest hover:-translate-y-0.5 hover:border-forest/35 hover:bg-mist",
-        ghost: "text-ink hover:bg-forest/7 hover:text-forest",
-        danger: "bg-alert text-white hover:bg-[#a9412d]",
+        primary: "bg-forest text-white shadow-sm hover:bg-forest-hover",
+        secondary: "border border-line bg-white text-secondary hover:border-green-200 hover:bg-mist hover:text-forest",
+        ghost: "text-secondary hover:bg-paper hover:text-forest",
+        danger: "border border-red-200 bg-red-50 text-alert hover:bg-red-100",
       },
-      size: { default: "h-11", lg: "h-13 px-7 text-base", icon: "size-11 p-0" },
+      size: { default: "h-11", lg: "h-12 px-5", icon: "size-11 p-0" },
     },
     defaultVariants: { variant: "primary", size: "default" },
   },

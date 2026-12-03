@@ -9,7 +9,7 @@
 - [x] Thiết kế REST/AI contract.
 - [x] Tạo quy tắc agent, README, env examples và tài liệu.
 - [x] Tạo scaffold monorepo có nội dung thực tế.
-- [ ] Tạo ASP.NET project bằng .NET 10 ở Phase 3 (máy chỉ có SDK 8.0.417 và 9.0.305).
+- [x] Tạo ASP.NET Core API và project test dùng .NET 10.
 - [ ] Tạo Python environment AI (blocker: Python 3.8.20; thực hiện ở Phase 5 với 3.11+).
 
 ## Phase 2 – Frontend
@@ -27,7 +27,17 @@
 - [ ] Kết nối API thật (Phase 3/5).
 - [ ] Auth/lịch sử/thư viện/admin (Phase 4/6).
 
-## Phase 3–8
+## Phase 3 – Backend .NET
 
-- [ ] Backend .NET, Supabase, AI service, MVP nâng cao, test tích hợp và model thật theo kế hoạch trong prompt.
+- [x] Solution .NET 10, EF Core/Npgsql và InMemory cho chạy local.
+- [x] OpenAPI, Swagger UI, DTO, Problem Details, giới hạn và giải mã ảnh.
+- [x] API mock nhận diện và API danh mục, hồ sơ, lịch sử, phản hồi, quản trị.
+- [x] JWT Supabase qua JWKS và policy phân quyền dựa trên hồ sơ trong database.
+- [x] 12 test backend qua TestServer và kiểm tra dịch SQL bằng Npgsql. Smoke test HTTP với PNG hợp lệ đã xác minh Swagger, CORS và schema Zod của frontend.
+- [ ] Xác minh Supabase Auth/PostgreSQL, migration và thao tác private Storage trên project thật (Phase 4).
+- [ ] Đổi implementation nhận diện từ mock sang FastAPI (Phase 5).
+
+## Phase 4–8
+
+- [ ] Supabase, AI service, MVP nâng cao, kiểm thử toàn luồng và model thật theo kế hoạch trong prompt.
 

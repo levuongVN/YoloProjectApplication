@@ -45,5 +45,7 @@ Supabase từ 2026 không còn tự expose bảng mới ra Data API trong mọi 
 
 ## Migration
 
+Phase 3 có mapping EF Core cho các bảng, khóa ngoại truy vấn và index dự kiến. Mapping backend liên kết `user_id` với `profiles.id`, đại diện cho UUID người dùng trong `auth.users`. Tạo profile, ràng buộc với `auth.users`, migration và xử lý xóa tài khoản sẽ được kiểm chứng cùng Supabase ở Phase 4. API không tự tạo schema khi khởi động.
+
 Phase 4 sẽ dùng Supabase CLI hiện hành để tạo migration, chạy local database, pgTAP test RLS và advisors trước khi áp dụng project thật. Không có migration giả trong Phase 1 vì chưa có Supabase CLI/project local để kiểm chứng.
 

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TomatoCare.Api/TomatoCare.Api.csproj" />
+  <Project Path="TomatoCare.Tests/TomatoCare.Tests.csproj" />
+</Solution>

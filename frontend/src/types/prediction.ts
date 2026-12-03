@@ -31,4 +31,4 @@ export const predictionResponse = z.object({
 }).refine((result) => result.model.taskType === "detection" || result.detections.length === 0);
 
 export type PredictionResult = z.infer<typeof predictionResponse>;
-export type PredictionSession = { file: File; result: PredictionResult };
+export type PredictionSession = { file: File; dimensions?: { width: number; height: number }; result: PredictionResult };

@@ -1,0 +1,90 @@
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
+using TomatoCare.Api.Contracts;
+using TomatoCare.Api.Data;
+
+namespace TomatoCare.Api.Services;
+
+public sealed class DiseaseCatalog(TomatoCareDb db, TimeProvider clock)
+{
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+
+    public async Task<PageResult<DiseaseDetails>> ListAsync(
+        PageQuery page, string? query, bool? published, CancellationToken cancellation)
+    {
+        IQueryable<Disease> rows = db.Diseases.AsNoTracking();
+        if (published is bool visibility) rows = rows.Where(row => row.IsPublished == visibility);
+        if (!string.IsNullOrWhiteSpace(query))
+        {
+            var term = query.Trim().ToLowerInvariant();
+            rows = rows.Where(row => row.DisplayNameVi.ToLower().Contains(term) ||
+                row.DisplayNameEn.ToLower().Contains(term) || row.ClassName.Contains(term));
+        }
+        var total = await rows.CountAsync(cancellation);
+        var items = await rows.OrderBy(row => row.DisplayNameVi).ThenBy(row => row.Id)
+            .Skip((page.Page - 1) * page.PageSize).Take(page.PageSize).ToListAsync(cancellation);
+        return new PageResult<DiseaseDetails>(items.Select(ToDetails).ToArray(), page.Page, page.PageSize, total);
+    }
+
+    public async Task<DiseaseDetails?> GetPublishedAsync(string key, CancellationToken cancellation)
+    {
+        var rows = db.Diseases.AsNoTracking().Where(row => row.IsPublished);
+        var row = Guid.TryParse(key, out var id)
+            ? await rows.FirstOrDefaultAsync(item => item.Id == id || item.ClassName == key, cancellation)
+            : await rows.SingleOrDefaultAsync(item => item.ClassName == key.ToLower(), cancellation);
+        return row is null ? null : ToDetails(row);
+    }
+
+    public async Task<(DiseaseDetails? Disease, bool Conflict)> SaveAsync(
+        Guid? id, DiseaseInput input, CancellationToken cancellation)
+    {
+        var row = id is Guid key ? await db.Diseases.FindAsync([key], cancellation) : new Disease();
+        if (row is null) return (null, false);
+        var className = input.ClassName.ToLowerInvariant();
+        if (await db.Diseases.AnyAsync(item => item.ClassName == className && item.Id != row.Id, cancellation))
+            return (null, true);
+
+        row.ClassName = className;
+        row.DisplayNameVi = input.DisplayNameVi.Trim();
+        row.DisplayNameEn = input.DisplayNameEn.Trim();
+        row.Description = input.Description.Trim();
+        row.ImageUrl = input.ImageUrl;
+        row.Symptoms = input.Symptoms;
+        row.Causes = input.Causes;
+        row.Treatment = input.Treatment;
+        row.Prevention = input.Prevention;
+        row.ReferenceSources = JsonSerializer.Serialize(input.ReferenceSources, Json);
+        row.IsPublished = input.IsPublished;
+        row.UpdatedAt = clock.GetUtcNow();
+        if (id is null)
+        {
+            row.Id = Guid.NewGuid();
+            row.CreatedAt = row.UpdatedAt;
+            db.Diseases.Add(row);
+        }
+        try
+        {
+            await db.SaveChangesAsync(cancellation);
+        }
+        catch (DbUpdateException exception) when (exception.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+        {
+            return (null, true);
+        }
+        return (ToDetails(row), false);
+    }
+
+    public async Task<bool> UnpublishAsync(Guid id, CancellationToken cancellation)
+    {
+        var row = await db.Diseases.FindAsync([id], cancellation);
+        if (row is null) return false;
+        row.IsPublished = false;
+        row.UpdatedAt = clock.GetUtcNow();
+        await db.SaveChangesAsync(cancellation);
+        return true;
+    }
+
+    private static DiseaseDetails ToDetails(Disease row) => new(row.Id, row.ClassName, row.ImageUrl, row.IsPublished,
+        new DiseaseInfo(row.DisplayNameVi, row.DisplayNameEn, row.Description, row.Symptoms, row.Causes,
+            row.Treatment, row.Prevention, JsonSerializer.Deserialize<ReferenceSource[]>(row.ReferenceSources, Json) ?? []));
+}

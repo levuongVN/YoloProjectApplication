@@ -1,7 +1,9 @@
 import type { PredictionResult } from "../types/prediction";
+import { earlyBlightInfo, lateBlightInfo } from "../features/disease-library/mockCatalog";
 
 export const mockScenarios = {
   disease: "Bệnh · độ tin cậy cao",
+  lateBlight: "Bệnh mốc sương",
   healthy: "Lá khỏe",
   lowConfidence: "Độ tin cậy thấp",
   empty: "Không có kết quả",
@@ -9,17 +11,6 @@ export const mockScenarios = {
   timeout: "Quá thời gian",
 };
 export type MockScenario = keyof typeof mockScenarios;
-
-const disease: NonNullable<PredictionResult["disease"]> = {
-  displayNameVi: "Bệnh đốm vòng",
-  displayNameEn: "Early blight",
-  description: "Ví dụ minh họa cách trình bày thông tin bệnh trên báo cáo.",
-  symptoms: ["Đốm nâu có các vòng đồng tâm trên lá già."],
-  causes: [],
-  treatment: ["Nhờ cán bộ nông nghiệp xác nhận trước khi xử lý."],
-  prevention: [],
-  referenceSources: [],
-};
 
 export async function mockPredict(scenario: MockScenario, signal: AbortSignal): Promise<PredictionResult> {
   await new Promise<void>((resolve, reject) => {
@@ -40,9 +31,12 @@ export async function mockPredict(scenario: MockScenario, signal: AbortSignal): 
 
   const healthy = scenario === "healthy";
   const low = scenario === "lowConfidence";
+  const late = scenario === "lateBlight";
+  const earlyCandidate = { className: "early_blight", displayName: "Đốm vòng" };
   const first = healthy
     ? { className: "healthy", displayName: "Lá khỏe", confidence: 0.94 }
-    : { className: "early_blight", displayName: "Đốm vòng", confidence: low ? 0.42 : 0.87 };
+    : late ? { className: "late_blight", displayName: "Mốc sương", confidence: 0.89 }
+    : { ...earlyCandidate, confidence: low ? 0.42 : 0.87 };
   return {
     id: null,
     mode: "mock",
@@ -52,10 +46,10 @@ export async function mockPredict(scenario: MockScenario, signal: AbortSignal): 
     },
     topPredictions: scenario === "empty" ? [] : [
       first,
-      { className: "septoria_leaf_spot", displayName: "Đốm lá Septoria", confidence: low ? 0.33 : healthy ? 0.04 : 0.08 },
-      { className: healthy ? "early_blight" : "healthy", displayName: healthy ? "Đốm vòng" : "Lá khỏe", confidence: low ? 0.25 : healthy ? 0.02 : 0.05 },
+      late ? { ...earlyCandidate, confidence: 0.07 } : { className: "septoria_leaf_spot", displayName: "Đốm lá Septoria", confidence: low ? 0.33 : healthy ? 0.04 : 0.08 },
+      { className: healthy ? "early_blight" : "healthy", displayName: healthy ? "Đốm vòng" : "Lá khỏe", confidence: low ? 0.25 : healthy ? 0.02 : late ? 0.04 : 0.05 },
     ],
-    disease: scenario === "disease" ? disease : null,
+    disease: scenario === "disease" ? earlyBlightInfo : late ? lateBlightInfo : null,
     inferenceTimeMs: 148,
     detections: [],
   };

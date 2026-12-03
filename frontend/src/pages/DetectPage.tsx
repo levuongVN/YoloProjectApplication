@@ -1,66 +1,112 @@
-import { AnimatePresence, motion } from "motion/react";
-import { AlertCircle, Camera, Check, FileImage, ImagePlus, LoaderCircle, LockKeyhole, RefreshCw, ScanLine, ShieldCheck, Trash2, UploadCloud } from "lucide-react";
-import { useRef, useState, type ChangeEvent, type DragEvent } from "react";
+import { AlertTriangle, Camera, Check, FileImage, LoaderCircle, LockKeyhole, RefreshCw, ScanLine, Trash2, Upload } from "lucide-react";
+import { motion, useIsPresent } from "motion/react";
+import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { LocalImage } from "../components/ui/LocalImage";
+import { Button } from "../components/ui/Button";
+import { LocalImage, type ImageDimensions } from "../components/ui/LocalImage";
 import { Skeleton } from "../components/ui/Skeleton";
-import { MockBadge } from "../components/ui/MockBadge";
 import { env } from "../config/env";
+import { loadSample, type SampleImage } from "../features/prediction/sampleImages";
+import { SamplePicker } from "../features/prediction/SamplePicker";
 import { usePrediction } from "../hooks/usePrediction";
+import { formatFileSize } from "../lib/utils";
 import { mockScenarios, type MockScenario } from "../services/mockPredictionService";
 import type { PredictionSession } from "../types/prediction";
 
-const MAX_BYTES = env.maxUploadMb * 1024 * 1024;
-const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const accepted = ["image/jpeg", "image/png", "image/webp"];
+const isMock = env.mode === "mock";
+const photoTips = ["Đưa lá vào giữa khung hình.", "Chụp dưới ánh sáng đều.", "Giữ chắc tay và chọn nền đơn giản."];
 
-function validateImage(file: File): string | null {
-  if (!ACCEPTED_TYPES.includes(file.type)) return "Chỉ hỗ trợ ảnh JPEG, PNG hoặc WebP.";
-  if (file.size === 0) return "Tệp ảnh đang trống.";
-  if (file.size > MAX_BYTES) return `Ảnh vượt quá giới hạn ${env.maxUploadMb} MB. Vui lòng chọn ảnh nhỏ hơn.`;
+function validateFile(file: File) {
+  if (!accepted.includes(file.type)) return "Chỉ hỗ trợ ảnh JPEG, PNG hoặc WebP.";
+  if (!file.size) return "Tệp ảnh đang trống.";
+  if (file.size > env.maxUploadMb * 1024 ** 2) return `Ảnh vượt quá giới hạn ${env.maxUploadMb} MB. Vui lòng chọn ảnh nhỏ hơn.`;
   return null;
 }
 
 export function DetectPage({ onComplete }: { onComplete: (session: PredictionSession) => void }) {
   const navigate = useNavigate();
-  const inputRef = useRef<HTMLInputElement>(null);
-  const cameraRef = useRef<HTMLInputElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const camera = useRef<HTMLInputElement>(null);
+  const sampleRequest = useRef<AbortController | null>(null);
+  const isPresent = useIsPresent();
+  const activePage = useRef(isPresent);
   const [file, setFile] = useState<File | null>(null);
+  const [dimensions, setDimensions] = useState<ImageDimensions>();
+  const [sampleId, setSampleId] = useState<string>();
   const [scenario, setScenario] = useState<MockScenario>("disease");
   const [error, setError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
-
+  const [sampleLoading, setSampleLoading] = useState(false);
   const mutation = usePrediction();
-  const isMock = env.mode === "mock";
 
-  const chooseFile = (nextFile?: File) => {
-    if (!nextFile || mutation.isPending) return;
-    const issue = validateImage(nextFile);
-    if (issue) { setError(issue); return; }
-    setFile(nextFile);
+  useEffect(() => {
+    activePage.current = isPresent;
+    if (!isPresent) sampleRequest.current?.abort();
+    return () => { sampleRequest.current?.abort(); };
+  }, [isPresent]);
+
+  const choose = (next: File, sample?: SampleImage) => {
+    const reason = validateFile(next);
+    if (reason) { setError(reason); return; }
     setError(null);
+    setSampleId(sample?.id);
+    setDimensions(undefined);
+    setScenario(sample && isMock ? sample.scenario : "disease");
+    setFile(next);
   };
 
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    chooseFile(event.currentTarget.files?.[0]);
+  const chooseUpload = (next?: File) => {
+    if (!next || mutation.isPending) return;
+    sampleRequest.current?.abort();
+    setSampleLoading(false);
+    choose(next);
+  };
+
+  const onInput = (event: ChangeEvent<HTMLInputElement>) => {
+    chooseUpload(event.currentTarget.files?.[0]);
     event.currentTarget.value = "";
   };
 
-  const clearFile = () => {
-    setFile(null);
-    setError(null);
+  const drop = (event: DragEvent) => {
+    event.preventDefault();
+    setDragging(false);
+    chooseUpload(event.dataTransfer.files[0]);
   };
 
-  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault(); setDragging(false); chooseFile(event.dataTransfer.files[0]);
+  const chooseSample = async (sample: SampleImage) => {
+    sampleRequest.current?.abort();
+    const request = new AbortController();
+    sampleRequest.current = request;
+    setSampleLoading(true);
+    setError(null);
+    try {
+      const image = await loadSample(sample, request.signal);
+      choose(image, sample);
+    } catch {
+      if (!request.signal.aborted) setError("Không tải được ảnh mẫu. Vui lòng thử lại hoặc chọn ảnh từ thiết bị.");
+    } finally {
+      if (!request.signal.aborted) setSampleLoading(false);
+    }
+  };
+
+  const remove = () => {
+    sampleRequest.current?.abort();
+    setFile(null);
+    setDimensions(undefined);
+    setSampleId(undefined);
+    setError(null);
+    setSampleLoading(false);
   };
 
   const submit = () => {
-    if (!file || mutation.isPending) return;
+    if (!file || !dimensions || sampleLoading || mutation.isPending) return;
     setError(null);
     mutation.mutate({ file, scenario }, {
       onSuccess(result) {
-        onComplete({ file, result });
+        if (!activePage.current) return;
+        onComplete({ file, dimensions, result });
         navigate("/ket-qua");
         if (result.prediction && !result.prediction.isLowConfidence) toast.success("Báo cáo đã sẵn sàng.");
       },
@@ -71,86 +117,85 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
   };
 
   return (
-    <div className="shell py-12 md:py-18">
-      <div className="mx-auto max-w-5xl">
-        <div className="text-center">
-          {isMock && <MockBadge />}
-          <p className="section-kicker mt-6">Nhận diện bệnh</p>
-          <h1 className="mt-3 font-display text-5xl font-semibold tracking-[-.04em] text-forest md:text-7xl">Cho chúng tôi xem<br />chiếc lá của bạn.</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-muted">Chọn ảnh rõ nét, ưu tiên để chiếc lá chiếm phần lớn khung hình.</p>
-        </div>
+    <div className="workbench space-y-6 py-8 sm:py-10">
+      {isMock && <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber-700" aria-hidden="true" /><p><strong>Chế độ mô phỏng – chưa sử dụng AI thật.</strong> Kết quả dùng để kiểm thử quy trình nhận diện.</p></div>}
+      <header>
+        <h1 className="page-title">Nhận diện bệnh trên lá cà chua</h1>
+        <p className="mt-2 leading-7 text-secondary">Tải ảnh chụp rõ nét một chiếc lá hoặc chọn ảnh mẫu bên dưới để thử.</p>
+      </header>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-[1fr_300px]">
-          <div>
-            <AnimatePresence mode="wait">
-              {!file ? (
-                <motion.div key="dropzone" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                  className={`drop-zone ${dragging ? "drop-zone-active" : ""}`}
-                  onDragEnter={(event) => { event.preventDefault(); setDragging(true); }}
-                  onDragOver={(event) => event.preventDefault()}
-                  onDragLeave={() => setDragging(false)} onDrop={handleDrop}>
-                  <div className="grid size-18 place-items-center rounded-3xl bg-forest text-white shadow-lg"><UploadCloud className="size-8" /></div>
-                  <h2 className="mt-6 font-display text-3xl font-semibold text-forest">Thả ảnh chiếc lá vào đây</h2>
-                  <p className="mt-2 text-muted">hoặc chọn một cách bên dưới</p>
-                  <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                    <button type="button" onClick={() => inputRef.current?.click()} className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest px-6 font-semibold text-white transition hover:-translate-y-0.5"><ImagePlus className="size-5" />Chọn từ thiết bị</button>
-                    <button type="button" onClick={() => cameraRef.current?.click()} className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-forest/20 bg-white px-6 font-semibold text-forest transition hover:-translate-y-0.5"><Camera className="size-5" />Chụp ảnh</button>
-                  </div>
-                  <p className="mt-7 text-sm text-muted">JPEG, PNG, WebP · tối đa {env.maxUploadMb} MB</p>
-                </motion.div>
-              ) : (
-                <motion.div key="preview" initial={{ opacity: 0, scale: .98 }} animate={{ opacity: 1, scale: 1 }} className="overflow-hidden rounded-[2rem] border border-forest/12 bg-white p-3 shadow-[0_20px_60px_rgba(23,77,54,.1)]">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[1.45rem] bg-mist">
-                    <LocalImage file={file} alt="Ảnh lá cà chua đã chọn" />
-                    {mutation.isPending && (
-                      <div className="absolute inset-0 grid place-items-center bg-forest/88 text-white backdrop-blur-sm" role="status">
-                        <div className="px-4 text-center">
-                          <ScanLine className="scan-icon mx-auto size-14" aria-hidden="true" />
-                          <p className="mt-5 font-display text-3xl font-semibold">{isMock ? "Đang mô phỏng phân tích ảnh…" : "Đang gửi và phân tích ảnh…"}</p>
-                          <Skeleton className="mx-auto mt-4 h-2 w-36 bg-white/30" />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex flex-col gap-4 px-2 pb-2 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex min-w-0 items-center gap-3"><div className="grid size-10 shrink-0 place-items-center rounded-xl bg-mist"><FileImage className="size-5 text-forest" /></div><div className="min-w-0"><p className="truncate text-sm font-semibold text-ink">{file?.name}</p><p className="text-xs text-muted">{file ? (file.size / 1024 / 1024).toFixed(2) : "0"} MB · Sẵn sàng</p></div></div>
-                    <div className="flex gap-2"><button type="button" onClick={() => inputRef.current?.click()} disabled={mutation.isPending} className="focus-ring grid size-10 place-items-center rounded-full border border-forest/15 text-forest hover:bg-mist" aria-label="Đổi ảnh"><RefreshCw className="size-4" /></button><button type="button" onClick={clearFile} disabled={mutation.isPending} className="focus-ring grid size-10 place-items-center rounded-full border border-red-200 text-alert hover:bg-red-50" aria-label="Xóa ảnh"><Trash2 className="size-4" /></button></div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+      <section aria-label="Ảnh dùng để nhận diện" className="panel space-y-5 p-4 sm:p-6">
+        <input ref={input} type="file" aria-label="Ảnh từ thiết bị" accept={accepted.join(",")} hidden onChange={onInput} />
+        <input ref={camera} type="file" aria-label="Ảnh từ camera" accept="image/*" capture="environment" hidden onChange={onInput} />
 
-            {error && <div className="mt-4 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert"><AlertCircle className="mt-0.5 size-5 shrink-0" /><span>{error}</span></div>}
-            <input ref={inputRef} type="file" aria-label="Ảnh từ thiết bị" accept="image/jpeg,image/png,image/webp" hidden onChange={handleFileChange} />
-            <input ref={cameraRef} type="file" aria-label="Ảnh từ camera" accept="image/*" capture="environment" hidden onChange={handleFileChange} />
-            {isMock && import.meta.env.DEV && (
-              <label className="mt-5 flex flex-col gap-2 text-sm font-semibold text-forest">
-                Kịch bản mô phỏng
-                <select className="focus-ring min-h-11 rounded-xl border border-forest/25 bg-white px-4" value={scenario} disabled={mutation.isPending} onChange={(event) => {
-                  const value = event.target.value;
-                  if (Object.hasOwn(mockScenarios, value)) {
-                    setScenario(value as MockScenario);
-                    setError(null);
-                  }
-                }}>
-                  {Object.entries(mockScenarios).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
-                </select>
-              </label>
-            )}
-
-            <button type="button" disabled={!file || mutation.isPending} onClick={submit} className="focus-ring mt-5 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-alert px-7 text-base font-bold text-white shadow-[0_12px_30px_rgba(190,72,50,.22)] transition hover:-translate-y-0.5 hover:bg-[#a9402f] disabled:pointer-events-none disabled:opacity-45">
-              {mutation.isPending ? <><LoaderCircle className="size-5 animate-spin" />Đang xử lý…</> : <><ScanLine className="size-5" />Bắt đầu nhận diện</>}
-            </button>
+        {!file ? (
+          <div className={`rounded-xl border-2 border-dashed px-4 py-8 text-center transition-colors sm:py-10 ${dragging ? "border-forest bg-mist" : "border-slate-300 bg-paper hover:border-green-500"}`}
+            onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
+            onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false); }}
+            onDrop={drop}>
+            <span className="mx-auto mb-4 grid size-12 place-items-center rounded-xl border border-line bg-white text-forest shadow-sm"><Upload aria-hidden="true" /></span>
+            <h2 className="font-bold">Kéo thả ảnh lá cà chua vào đây</h2>
+            <p className="mt-2 text-sm text-muted">JPEG, PNG, WebP · tối đa {env.maxUploadMb} MB</p>
+            <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button type="button" onClick={() => input.current?.click()}><FileImage />Chọn từ thiết bị</Button>
+              <Button type="button" variant="secondary" onClick={() => camera.current?.click()}><Camera />Chụp ảnh</Button>
+            </div>
           </div>
+        ) : (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid items-center gap-5 md:grid-cols-2">
+            <div className="aspect-[16/11] overflow-hidden rounded-xl border border-line bg-paper">
+              <LocalImage file={file} alt="Ảnh lá cà chua đã chọn" onDimensions={setDimensions}
+                onInvalid={() => { remove(); setError("Không thể đọc nội dung tệp ảnh. Vui lòng chọn ảnh khác."); }} />
+            </div>
+            <div className="min-w-0 space-y-3">
+              <p className="flex items-center gap-1.5 text-sm font-semibold text-forest">
+                {dimensions ? <><Check className="size-4" aria-hidden="true" />Ảnh sẵn sàng phân tích</> : "Đang đọc ảnh…"}
+              </p>
+              <p className="break-all font-bold">{file.name}</p>
+              <dl className="grid grid-cols-2 gap-2 text-sm">
+                <div className="rounded-lg border border-line bg-paper p-2.5"><dt className="text-muted">Dung lượng</dt><dd className="mt-0.5 font-semibold">{formatFileSize(file.size)}</dd></div>
+                <div className="rounded-lg border border-line bg-paper p-2.5"><dt className="text-muted">Kích thước</dt><dd className="mt-0.5 font-semibold">{dimensions ? `${dimensions.width} × ${dimensions.height} px` : "Đang đọc…"}</dd></div>
+              </dl>
+              {sampleId && <p className="text-sm text-muted">Ảnh minh họa giao diện</p>}
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" variant="secondary" disabled={mutation.isPending} onClick={() => input.current?.click()}><RefreshCw />Đổi ảnh</Button>
+                <Button type="button" variant="danger" disabled={mutation.isPending} onClick={remove}><Trash2 />Xóa ảnh</Button>
+              </div>
+            </div>
+          </motion.div>
+        )}
 
-          <aside className="space-y-4">
-            <div className="rounded-[1.6rem] border border-forest/10 bg-mist p-6"><p className="text-xs font-bold uppercase tracking-[.15em] text-leaf">Ảnh tốt hơn, tín hiệu rõ hơn</p><ul className="mt-5 space-y-4 text-sm leading-6 text-muted">{["Chụp một lá chiếm phần lớn khung hình", "Dùng ánh sáng tự nhiên, tránh bóng gắt", "Giữ máy ổn định và lấy nét mặt lá"].map((item) => <li key={item} className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-leaf" />{item}</li>)}</ul></div>
-            <div className="rounded-[1.6rem] border border-forest/10 bg-white p-6"><div className="flex items-center gap-3 text-forest"><LockKeyhole className="size-5" /><p className="font-semibold">Quyền riêng tư</p></div><p className="mt-3 text-sm leading-6 text-muted">{isMock ? "Ảnh mô phỏng chỉ tồn tại trong bộ nhớ của trang." : "Ảnh được gửi đến máy chủ để phân tích với tùy chọn lưu kết quả tắt."}</p></div>
-            <div className="flex items-center gap-3 px-2 text-xs leading-5 text-muted"><ShieldCheck className="size-5 shrink-0 text-leaf" />Backend sẽ kiểm tra nội dung ảnh thực tế trước khi chuyển đến AI.</div>
-          </aside>
+        {sampleLoading && <p role="status" className="text-sm text-secondary">Đang tải ảnh mẫu…</p>}
+        {error && <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-800"><AlertTriangle className="size-4 shrink-0" aria-hidden="true" />{error}</div>}
+        {mutation.isPending && (
+          <div role="status" className="space-y-3 rounded-xl border border-green-200 bg-mist p-4">
+            <p className="flex items-center gap-2 text-sm font-semibold text-forest"><LoaderCircle className="size-4 animate-spin" aria-hidden="true" />{isMock ? "Đang mô phỏng phân tích ảnh…" : "Đang chờ phản hồi từ API…"}</p>
+            <Skeleton className="h-2 w-3/5 bg-green-200" />
+          </div>
+        )}
+        <div className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-end sm:justify-between">
+          {isMock && import.meta.env.DEV && (
+            <label className="flex max-w-full flex-col gap-1.5 text-sm font-semibold text-secondary">
+              Kịch bản mô phỏng
+              <select className="h-11 rounded-lg border border-line bg-white px-3" value={scenario} disabled={mutation.isPending}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (Object.hasOwn(mockScenarios, value)) { setScenario(value as MockScenario); setError(null); }
+                }}>
+                {Object.entries(mockScenarios).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+          )}
+          <Button type="button" className="sm:ml-auto" disabled={!dimensions || sampleLoading || mutation.isPending} onClick={submit}><ScanLine />Bắt đầu nhận diện</Button>
         </div>
-      </div>
+      </section>
+
+      <SamplePicker selected={sampleId} disabled={mutation.isPending} onSelect={(sample) => void chooseSample(sample)} />
+
+      <aside className="grid gap-3 sm:grid-cols-2">
+        <div className="panel p-4"><h2 className="font-bold">Chụp ảnh rõ hơn</h2><ul className="mt-2 space-y-1.5 text-sm text-secondary">{photoTips.map((tip) => <li key={tip} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />{tip}</li>)}</ul></div>
+        <div className="panel p-4"><h2 className="flex items-center gap-2 font-bold"><LockKeyhole className="size-4 text-forest" aria-hidden="true" />Quyền riêng tư</h2><p className="mt-2 text-sm leading-6 text-secondary">{isMock ? "Ảnh ở trong bộ nhớ của trang khi chạy mô phỏng." : "Ảnh được gửi đến API để phân tích với tùy chọn lưu kết quả tắt."}</p></div>
+      </aside>
     </div>
   );
 }
-

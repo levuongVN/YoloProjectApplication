@@ -8,7 +8,7 @@
 |---|---:|---:|---|
 | Node.js | phiên bản được Vite hỗ trợ | 26.5.0 | Sẵn sàng |
 | npm | đi cùng Node.js | 11.17.0 | Sẵn sàng |
-| .NET SDK | 10 LTS | 8.0.417 và 9.0.305 | Cần cài .NET 10 trước Phase 3 |
+| .NET SDK | 10 LTS | 8.0.417 và 9.0.305 trong PATH | Script có thể dùng SDK 10 tại `.tools/dotnet/dotnet` |
 | Python | 3.11+ khuyến nghị | 3.8.20 | Cần nâng cấp trước Phase 5 |
 | Git | hiện đại | 2.51.1 | Sẵn sàng |
 
@@ -16,7 +16,7 @@ Khi kiểm tra ngày 04/12/2026, cổng 5173 đang được một tiến trình 
 
 Máy được kiểm tra chạy macOS 26.5.1 trên Apple Silicon.
 
-- Phase 3: tải **SDK .NET 10 LTS** cho macOS Arm64, mở gói cài đặt rồi kiểm tra lại bằng `dotnet --list-sdks`. [Trang tải chính thức của Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+- Nếu thiếu SDK portable, tải **SDK .NET 10 LTS** cho macOS Arm64 rồi kiểm tra bằng `dotnet --list-sdks`. [Trang tải chính thức của Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 - Phase 5: chọn bản Python tương thích với phiên bản PyTorch và Ultralytics sẽ pin. Có thể dùng Python 3.11+ qua pyenv hoặc trình cài macOS; kiểm tra đúng interpreter bằng `python3 --version` trước khi chạy `python3 -m venv .venv` trong `ai-service/`. [Python cho macOS](https://www.python.org/downloads/macos/)
 
 ## Chạy giao diện
@@ -43,7 +43,7 @@ npm run test:e2e
 ## Các service dự kiến
 
 - Frontend: `http://localhost:5173`
-- Backend: `http://localhost:5080` (scaffold tài liệu, cần .NET 10 để tạo project chính thức ở Phase 3)
+- Backend: `http://localhost:5080`, chạy bằng `sh scripts/start-dev.sh api`. Swagger ở `/swagger`. [Hướng dẫn backend](backend/README.md)
 - AI service: `http://127.0.0.1:8000` (hợp đồng và cấu hình mẫu, triển khai ở Phase 5)
 
 ## Cấu hình
@@ -70,7 +70,7 @@ Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá 
 ## Giới hạn hiện tại
 
 - Chưa kết nối Supabase, chưa có Auth/Storage/database thật.
-- Chưa triển khai nghiệp vụ .NET và FastAPI.
+- Backend có API và EF Core. Bản local dùng database trong bộ nhớ, hồ sơ và lịch sử cần cấu hình xác thực và dữ liệu. FastAPI thuộc Phase 5.
 - Chưa có `best.pt`; không có suy luận AI thật.
 - Nội dung bệnh ở giao diện là dữ liệu minh họa được đánh dấu và cần được chuyên gia/nguồn đáng tin cậy duyệt trước production.
 
