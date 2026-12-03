@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 
 const stage = process.argv[2];
-if (stage !== "before" && stage !== "after") throw new Error("Pass before or after");
+if (stage !== "before" && stage !== "after" && stage !== "final") throw new Error("Pass before, after or final");
 const output = fileURLToPath(new URL(`../../docs/screenshots/phase-2.2/${stage}/`, import.meta.url));
 const baseURL = process.env.UI_PREVIEW_URL ?? "http://127.0.0.1:5180";
 await mkdir(output, { recursive: true });
@@ -46,7 +46,32 @@ async function result(sample, heading) {
   await page.getByText("Báo cáo đã sẵn sàng.", { exact: true }).waitFor({ state: "hidden" });
 }
 
-try {
+async function diseaseDialog() {
+  await page.goto("/thu-vien-benh");
+  await page.getByRole("button", { name: "Xem chi tiết Bệnh đốm vòng" }).click();
+  await page.getByRole("dialog").waitFor();
+  await capture("disease-dialog");
+}
+
+async function captureFinal() {
+  const scenarios = [
+    { name: "high", sample: "Chọn mẫu Đốm vòng", heading: "Bệnh đốm vòng" },
+    { name: "low", sample: "Chọn mẫu Ảnh mờ", heading: "Chưa đủ cơ sở nhận diện" },
+    { name: "healthy", sample: "Chọn mẫu Lá khỏe mạnh", heading: "Lá khỏe" },
+  ];
+  for (const { name, sample, heading } of scenarios) {
+    await result(sample, heading);
+    await capture(`result-${name}-desktop`, true);
+  }
+  await diseaseDialog();
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const { name, sample, heading } of scenarios.slice(0, 2)) {
+    await result(sample, heading);
+    await capture(`result-${name}-mobile`, true);
+  }
+}
+
+async function captureComparison() {
   for (const [label, width, height] of [["desktop", 1440, 900], ["mobile", 390, 844]]) {
     await page.setViewportSize({ width, height });
     await page.goto("/");
@@ -76,10 +101,7 @@ try {
   await capture("result-low", true);
   await result("Chọn mẫu Lá khỏe mạnh", "Lá khỏe");
   await capture("result-healthy", true);
-  await page.goto("/thu-vien-benh");
-  await page.getByRole("button", { name: "Xem chi tiết Bệnh đốm vòng" }).click();
-  await page.getByRole("dialog").waitFor();
-  await capture("disease-dialog");
+  await diseaseDialog();
   await page.goto("/");
   const canvas = page.getByRole("img", { name: "Mô hình lá cà chua tương tác" });
   await canvasReady(canvas);
@@ -90,6 +112,11 @@ try {
   await canvasReady(dialog.getByRole("img", { name: "Mô hình lá cà chua tương tác" }));
   await dialog.getByRole("button", { name: /đốm vòng đồng tâm/i }).last().click();
   await capture("leaf-expanded");
+}
+
+try {
+  if (stage === "final") await captureFinal();
+  else await captureComparison();
 } finally {
   await browser.close();
 }

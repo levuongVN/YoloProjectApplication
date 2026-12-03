@@ -41,13 +41,14 @@ export function PredictionSummary({ result }: { result: PredictionResult }) {
             <h2 className="break-words text-2xl font-bold">{vi}</h2>
             {en && <p className="mt-1 wrap-anywhere text-sm text-muted">{en}</p>}
           </div>
-          <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${healthy ? "border-green-200 bg-white text-forest" : "border-green-200 bg-mist text-forest"}`}>{healthy && <CheckCircle2 className="size-4" aria-hidden="true" />}{healthy ? "Mẫu khỏe" : "Có dấu hiệu bệnh"}</span>
+          <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${healthy ? "border-green-200 bg-mist text-forest" : "border-amber-200 bg-amber-50 text-amber-950"}`}>{healthy && <CheckCircle2 className="size-4" aria-hidden="true" />}{healthy ? "Mẫu khỏe" : "Có dấu hiệu bệnh"}</span>
         </div>
       )}
       <div>
         <div className="mb-2 flex items-end justify-between gap-3"><span className="text-sm font-semibold text-secondary">Độ tin cậy dự đoán</span><strong className={`text-2xl leading-none tabular-nums ${prediction.isLowConfidence ? "text-amber-900" : "text-forest"}`}>{score}</strong></div>
         <Progress tone={prediction.isLowConfidence ? "warning" : "primary"} value={prediction.confidence * 100} aria-label="Độ tin cậy của dự đoán" />
-        {!prediction.isLowConfidence && <p className="mt-2 text-xs leading-5 text-muted">{healthy ? "Ảnh này giống nhóm lá khỏe. Hãy kiểm tra thêm các lá khác nếu cây có dấu hiệu bất thường." : "Điểm tin cậy dành cho riêng ảnh đang xem."}</p>}
+        <p className="mt-2 text-xs leading-5 text-muted">Độ tin cậy áp dụng cho ảnh này. Độ chính xác tổng thể của mô hình được đo trên tập đánh giá.</p>
+        {healthy && !prediction.isLowConfidence && <p className="mt-2 text-sm leading-6 text-secondary">Ảnh này giống nhóm lá khỏe. Hãy kiểm tra thêm các lá khác nếu cây có dấu hiệu bất thường.</p>}
       </div>
       {prediction.isLowConfidence && (
         <>
@@ -64,6 +65,7 @@ export function PredictionSummary({ result }: { result: PredictionResult }) {
 
 export function TopPredictions({ result }: { result: PredictionResult }) {
   if (result.topPredictions.length === 0) return null;
+  const primaryPrediction = result.prediction?.isLowConfidence ? null : result.prediction;
   return (
     <section className="panel space-y-3 p-4 sm:p-5">
       <h2 className="text-sm font-bold">Các khả năng hàng đầu</h2>
@@ -71,7 +73,8 @@ export function TopPredictions({ result }: { result: PredictionResult }) {
       <ul className="space-y-3">
         {result.topPredictions.map((item, index) => {
           const name = item.displayName ?? item.className;
-          return <li key={`${item.className}-${index}`}><div className="mb-1.5 flex justify-between gap-2 text-sm"><span className="min-w-0 wrap-anywhere">{name}</span><span className="shrink-0 font-semibold tabular-nums">{formatPercent(item.confidence)}</span></div><Progress tone="neutral" className="h-1.5" value={item.confidence * 100} aria-label={name} /></li>;
+          const tone = index === 0 && primaryPrediction?.className === item.className && primaryPrediction.confidence === item.confidence ? "primary" : "neutral";
+          return <li key={`${item.className}-${index}`}><div className="mb-1.5 flex justify-between gap-2 text-sm"><span className="min-w-0 wrap-anywhere">{name}</span><span className="shrink-0 font-semibold tabular-nums">{formatPercent(item.confidence)}</span></div><Progress tone={tone} className="h-1.5" value={item.confidence * 100} aria-label={name} /></li>;
         })}
       </ul>
     </section>

@@ -5,8 +5,10 @@ import { LocalImage, type ImageDimensions } from "../../components/ui/LocalImage
 import { formatFileSize } from "../../lib/utils";
 import type { PredictionResult, PredictionSession } from "../../types/prediction";
 
-export function ResultImageViewer({ file, dimensions }: Pick<PredictionSession, "file" | "dimensions">) {
-  const [zoom, setZoom] = useState(100);
+export function ResultImageViewer({ file, dimensions, zoom, onZoomChange }: Pick<PredictionSession, "file" | "dimensions"> & {
+  zoom: number;
+  onZoomChange: (zoom: number) => void;
+}) {
   const [measured, setMeasured] = useState<ImageDimensions | undefined>(dimensions);
   return (
       <section className="panel min-w-0 overflow-hidden" aria-label="Ảnh nhận diện">
@@ -15,9 +17,9 @@ export function ResultImageViewer({ file, dimensions }: Pick<PredictionSession, 
             <LocalImage file={file} alt="Lá cà chua được phân tích" onDimensions={setMeasured} />
           </div>
           <div className="absolute right-2 bottom-2 flex items-center gap-1 rounded-lg border border-line bg-white p-1 shadow-sm" role="group" aria-label="Thu phóng ảnh">
-            <Button type="button" variant="ghost" size="icon" aria-label="Phóng to ảnh" disabled={zoom >= 250} onClick={() => setZoom((current) => current + 25)}><ZoomIn /></Button>
-            <Button type="button" variant="ghost" size="icon" aria-label="Thu nhỏ ảnh" disabled={zoom <= 100} onClick={() => setZoom((current) => current - 25)}><ZoomOut /></Button>
-            <Button type="button" variant="ghost" aria-label="Đặt lại tỉ lệ ảnh" onClick={() => setZoom(100)}><span aria-live="polite">{zoom}%</span></Button>
+            <Button type="button" variant="ghost" size="icon" aria-label="Phóng to ảnh" disabled={zoom >= 250} onClick={() => onZoomChange(zoom + 25)}><ZoomIn /></Button>
+            <Button type="button" variant="ghost" size="icon" aria-label="Thu nhỏ ảnh" disabled={zoom <= 100} onClick={() => onZoomChange(zoom - 25)}><ZoomOut /></Button>
+            <Button type="button" variant="ghost" aria-label="Đặt lại tỉ lệ ảnh" onClick={() => onZoomChange(100)}><span aria-live="polite">{zoom}%</span></Button>
           </div>
         </div>
         <div className="border-t border-line px-4 py-3">

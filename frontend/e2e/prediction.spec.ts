@@ -83,6 +83,16 @@ for (const { scenario, heading } of [
     await predict(page, scenario);
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Thông tin tham khảo" })).toHaveCount(0);
+    if (scenario === "healthy") {
+      await expect(page.getByText("Mẫu khỏe", { exact: true })).toHaveClass(/bg-mist/);
+      await expect(page.getByRole("progressbar", { name: "Độ tin cậy của dự đoán" })).toHaveAttribute("data-tone", "primary");
+    }
+    if (scenario === "empty") {
+      await expect(page.getByRole("region", { name: "Ảnh nhận diện" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Thông số phân tích" })).toBeVisible();
+      await expect(page.getByRole("progressbar")).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "Chưa chính xác" })).toHaveCount(0);
+    }
   });
 }
 

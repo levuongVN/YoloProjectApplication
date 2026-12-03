@@ -15,16 +15,17 @@ function Entries({ items }: { items: string[] }) {
   ) : <p className="text-muted">Chưa có nội dung cho mục này.</p>;
 }
 
-export function DiseaseKnowledgeTabs({ disease, conditions }: {
+export function DiseaseKnowledgeTabs({ disease, conditions, value, onValueChange }: {
   disease: DiseaseInfo; conditions?: string[];
+  value?: string; onValueChange?: (value: string) => void;
 }) {
   return (
     <section>
       <h2 className="flex items-center gap-2 px-5 pt-5 text-lg font-bold">
         <BookOpen className="size-5 text-forest" aria-hidden="true" />Thông tin tham khảo
       </h2>
-      <Tabs.Root defaultValue="overview" className="mt-3 min-w-0">
-        <Tabs.List aria-label="Thông tin bệnh" className="flex gap-x-1 overflow-x-auto border-b border-line px-3 sm:flex-wrap sm:px-4">
+      <Tabs.Root defaultValue="overview" value={value} onValueChange={onValueChange} className="mt-3 min-w-0">
+        <Tabs.List aria-label="Thông tin bệnh" className="flex flex-nowrap gap-x-1 overflow-x-auto overscroll-x-contain border-b border-line px-3 sm:px-4">
           {tabs.map(([value, label]) => (
             <Tabs.Trigger key={value} value={value}
               className="min-h-11 shrink-0 rounded-t-lg border-b-2 border-transparent px-2.5 text-sm font-semibold whitespace-nowrap text-secondary transition-colors hover:bg-paper focus-visible:outline-offset-[-3px] data-[state=active]:border-forest data-[state=active]:bg-mist data-[state=active]:text-forest">
