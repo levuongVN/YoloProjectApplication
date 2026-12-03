@@ -1,0 +1,35 @@
+# TomatoCare AI – Agent Rules
+
+## Workspace
+
+- This directory is the single monorepo root. Never create a nested `YoloProjectApplication` or a second Git repository.
+- Keep frontend, backend, AI service, SQL, documentation, tests and scripts inside this workspace.
+- Reuse existing files and preserve working code and user changes.
+- Use relative paths in code, scripts and documentation. Never commit secrets, `.env` files, model weights or machine-specific paths.
+
+## Required stack and boundaries
+
+- Frontend: React, Vite, TypeScript, Tailwind CSS, shadcn-style components, React Router, Axios, TanStack Query, Lucide, Recharts and Motion.
+- Backend: ASP.NET Core Web API on .NET 10 LTS, EF Core, Npgsql, REST, OpenAPI/Swagger and Supabase-compatible JWT validation.
+- AI service: Python, FastAPI, Uvicorn, PyTorch and Ultralytics. Read model location from `MODEL_PATH`; never substitute or download a model without approval.
+- Runtime flow: React -> .NET API -> FastAPI. The browser must not call the AI service directly.
+- Supabase provides PostgreSQL, Auth and private Storage. Never expose a service-role/secret key in frontend code.
+- Keep the architecture layered but pragmatic. Do not add Kubernetes, Redis, queues or unrelated infrastructure.
+
+## Product and data safety
+
+- The UI is Vietnamese; code identifiers are English.
+- Mock predictions must be explicitly labelled `Chế độ mô phỏng – chưa sử dụng AI thật`.
+- Never invent accuracy, user counts, production statistics or medical/agronomic claims.
+- Disease guidance comes from reviewed database content with sources, never generated at prediction time.
+- Guest images are not persisted without explicit consent.
+- Enforce ownership and Admin authorization in the .NET API even when the database connection can bypass RLS.
+- Enable RLS on exposed tables, grant least privilege and use `auth.uid()` ownership checks. Roles must come from trusted app metadata/server-side data, not editable user metadata.
+
+## Quality gates
+
+- Before changing code, inspect the repository and relevant documentation.
+- After each phase, run the relevant build, lint and tests. Never claim completion while known errors remain.
+- Maintain `README.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/API.md`, `docs/AI_INTEGRATION.md`, `docs/TASKS.md` and `docs/DECISIONS.md`.
+- Local defaults: frontend 5173, backend HTTP 5080, AI service 8000 bound to localhost. Document any fallback port.
+

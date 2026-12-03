@@ -1,0 +1,38 @@
+.DS_Store
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Secrets (examples remain tracked)
+.env
+.env.*
+!.env.example
+!**/.env.example
+appsettings.Development.json
+
+# Frontend
+node_modules/
+dist/
+.vite/
+coverage/
+
+# .NET
+bin/
+obj/
+TestResults/
+
+# Python / models
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.py[cod]
+*.pt
+*.pth
+*.onnx
+
+# Local data and uploads
+uploads/
+*.log
+

@@ -1,0 +1,26 @@
+# Architecture Decision Records
+
+## ADR-001 – Modular monolith trước microservices
+
+Chọn một .NET API làm ranh giới nghiệp vụ và một FastAPI process riêng chỉ vì runtime AI khác biệt. Cách này dễ giải thích, deploy và debug cho đồ án cá nhân; chưa cần queue/Redis/Kubernetes.
+
+## ADR-002 – Contract ổn định giữa mock và model
+
+Frontend nhận cùng response dù AI classification hay detection. Mock trả `mode=mock`; UI luôn hiển thị banner mô phỏng. Khi thay `best.pt`, frontend không cần sửa luồng.
+
+## ADR-003 – Backend sở hữu nghiệp vụ và dữ liệu
+
+Frontend dùng Supabase trực tiếp chỉ cho Auth. Mọi prediction, history, knowledge write, Storage URL và admin operation đi qua .NET để enforce ownership và authorization nhất quán.
+
+## ADR-004 – Private image storage và explicit consent
+
+Không lưu ảnh khách mặc định. Ảnh tài khoản đặt trong private bucket và chỉ truy cập bằng signed URL ngắn hạn. Database chỉ lưu path, không Base64/binary.
+
+## ADR-005 – UI biên tập, không phải dashboard AI mẫu
+
+Giao diện dùng nền giấy sáng, đường viền thực vật, typography rõ và nhịp nội dung dạng tạp chí nông nghiệp. Tránh số liệu giả, glow/neon và gradient lạm dụng. Animation chỉ làm rõ trạng thái, tôn trọng reduced motion.
+
+## ADR-006 – Chờ đúng runtime thay vì scaffold sai framework
+
+Máy hiện có .NET 9 và Python 3.8. Không tạo project nhắm sai target rồi nâng cấp mơ hồ. Phase 1 tạo contract/cấu trúc/env; Phase 3 tạo project bằng .NET 10 và Phase 5 dùng Python 3.11+.
+
