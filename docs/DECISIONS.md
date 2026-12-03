@@ -42,5 +42,11 @@ Development dùng EF Core InMemory khi chưa có connection string. Route công 
 
 ## ADR-011 – Giao diện Modern Agricultural AI theo bản tham chiếu
 
-File `references/tomatocare_ai_phase_2_frontend_demo.tsx` định hướng layout, hệ chữ, tỷ lệ card và cách trình bày minh họa. Mã chạy dùng các route và service hiện có. Be Vietnam Pro được đóng gói trong bản build. Lưới lá kép và shading từ bản tham chiếu được tách thành module Canvas 2D có phối cảnh, vẽ khi đầu vào thay đổi và dừng khi tab ẩn hoặc canvas ngoài vùng nhìn. Mẫu thử là PNG tạo từ SVG minh họa, được gửi như tệp thật khi chạy API mode.
+File `references/tomatocare_ai_phase_2_frontend_demo.tsx` định hướng layout, hệ chữ, tỷ lệ card và cách trình bày minh họa. Mã chạy dùng các route và service hiện có. Be Vietnam Pro được đóng gói trong bản build. Phase 2.1 đưa lưới lá kép từ bản tham chiếu sang Canvas 2D và dùng mẫu PNG. Phase 2.2 tinh chỉnh quyết định này trong ADR-012.
+
+## ADR-012 – Ảnh có nguồn và bề mặt lá 3D liên tục
+
+Phục vụ ảnh JSX qua asset cục bộ. Sáu lớp minh họa dùng ảnh chụp có phép tái sử dụng. Ba ảnh mẫu chụp và một bản làm mờ được gửi dưới dạng JPEG thật trong API mode. Bảng nguồn và các phiên bản dẫn xuất nằm trong [IMAGE_SOURCES.md](IMAGE_SOURCES.md).
+
+Giữ Canvas 2D và bỏ tô màu phẳng theo từng mặt. Renderer nội suy tọa độ UV và ánh sáng trên lưới, dùng bộ đệm sâu để xử lý mặt chồng lấp và lưu texture theo trạng thái. Kích thước Canvas giới hạn 800 × 488 px. Module tải riêng. Vẽ theo thao tác khi hiển thị và dọn observer, listener, animation frame khi rời màn hình.
 

@@ -3,14 +3,13 @@ import { useState } from "react";
 import { Button } from "../../components/ui/Button";
 import { LocalImage, type ImageDimensions } from "../../components/ui/LocalImage";
 import { formatFileSize } from "../../lib/utils";
-import type { PredictionSession } from "../../types/prediction";
+import type { PredictionResult, PredictionSession } from "../../types/prediction";
 
-export function ResultImageViewer({ file, dimensions, result }: PredictionSession) {
+export function ResultImageViewer({ file, dimensions }: Pick<PredictionSession, "file" | "dimensions">) {
   const [zoom, setZoom] = useState(100);
   const [measured, setMeasured] = useState<ImageDimensions | undefined>(dimensions);
   return (
-    <div className="min-w-0 space-y-4">
-      <section className="panel overflow-hidden" aria-label="Ảnh nhận diện">
+      <section className="panel min-w-0 overflow-hidden" aria-label="Ảnh nhận diện">
         <div className="relative aspect-[16/11] overflow-hidden bg-paper">
           <div className="size-full transition-transform duration-200" style={{ transform: `scale(${zoom / 100})` }}>
             <LocalImage file={file} alt="Lá cà chua được phân tích" onDimensions={setMeasured} />
@@ -26,7 +25,12 @@ export function ResultImageViewer({ file, dimensions, result }: PredictionSessio
           <p className="mt-1 text-sm text-muted">{formatFileSize(file.size)}{measured && ` · ${measured.width} × ${measured.height} px`}</p>
         </div>
       </section>
-      <section className="panel p-4">
+  );
+}
+
+export function ResultMetadata({ result }: { result: PredictionResult }) {
+  return (
+      <section className="panel min-w-0 p-4">
         <h2 className="flex items-center gap-2 text-sm font-bold"><SlidersHorizontal className="size-4 text-forest" aria-hidden="true" />Thông số phân tích</h2>
         <dl className="mt-3 grid gap-2.5 sm:grid-cols-2">
           <div className="rounded-lg border border-line bg-paper p-3">
@@ -39,7 +43,7 @@ export function ResultImageViewer({ file, dimensions, result }: PredictionSessio
             <dd className="mt-0.5 break-words text-xs text-muted">{result.model.version} · {result.model.taskType === "classification" ? "Phân loại" : "Phát hiện"}</dd>
           </div>
         </dl>
+        {result.prediction && <p className="mt-3 wrap-anywhere text-xs text-muted">Mã lớp <code>{result.prediction.className}</code>{result.detections.length > 0 && ` · Số vùng phát hiện ${result.detections.length}`}</p>}
       </section>
-    </div>
   );
 }

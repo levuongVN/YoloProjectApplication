@@ -37,6 +37,14 @@
 - [x] Đối chiếu bản tham chiếu với ảnh chụp và kiểm tra responsive ở 390/768/1024/1440 px. Cả 5 test Vitest và 18 test Playwright đã qua.
 - [ ] Kiểm tra thật camera trên điện thoại, Auth, gửi phản hồi và lưu kết quả sau khi kết nối Supabase.
 
+## Phase 2.2 – Hoàn thiện frontend
+
+- [x] Nâng cấp trang chủ, nhận diện, kết quả và thư viện trên desktop và mobile.
+- [x] Bổ sung ảnh lá cà chua có nguồn và chú thích giấy phép.
+- [x] Cải thiện vật liệu và bề mặt lá trong Canvas 2D, giữ giao diện điều khiển và fallback.
+- [x] Chỉnh focus, skip link và cuộn khi đổi route. Bổ sung kiểm thử Playwright.
+- [x] Lưu [ảnh Before/After](screenshots/phase-2.2/README.md) và ghi lại [kết quả kiểm tra](UI_POLISH.md).
+
 ## Phase 3 – Backend .NET
 
 - [x] Solution .NET 10, EF Core/Npgsql và InMemory cho chạy local.

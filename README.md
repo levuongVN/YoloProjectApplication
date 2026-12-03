@@ -1,6 +1,6 @@
 # TomatoCare AI
 
-Ứng dụng web hỗ trợ nhận diện bệnh trên lá cà chua từ model do chủ dự án tự huấn luyện. Frontend Phase 2.1 dùng Be Vietnam Pro, có thư viện bệnh và mô hình lá 3D tương tác. Backend .NET 10 Phase 3 cung cấp API mô phỏng trên localhost.
+Ứng dụng web hỗ trợ nhận diện bệnh trên lá cà chua từ ảnh. Frontend Phase 2.2 dùng Be Vietnam Pro, có thư viện ảnh bệnh có nguồn và mô hình lá 3D minh họa tương tác. Backend .NET 10 Phase 3 cung cấp API mô phỏng trên localhost.
 
 ## Trạng thái môi trường đã kiểm tra
 
@@ -56,9 +56,9 @@ Sao chép từng file `.env.example` thành `.env` trong đúng service. Fronten
 | `VITE_API_URL` | `http://localhost:5080/api` | URL HTTP(S) gốc của API, dùng trong chế độ `api`. |
 | `VITE_MAX_UPLOAD_MB` | `5` | Giới hạn client lớn hơn 0 và tối đa 5 MiB, theo giới hạn API hiện tại. |
 
-Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá khỏe, độ tin cậy thấp, rỗng, lỗi API hoặc timeout. Bản build cấu hình `mock` dùng kịch bản bệnh mặc định. Tải lại hoặc rời trang kết quả sẽ kết thúc phiên nhận diện. Chế độ `api` cần backend thực hiện đúng contract và cho phép origin của Vite.
+Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá khỏe, độ tin cậy thấp, rỗng, lỗi API hoặc timeout. Ở mock mode, mỗi ảnh mẫu chạy kịch bản tương ứng, còn ảnh từ thiết bị dùng kịch bản bệnh mặc định. Tải lại hoặc rời trang kết quả sẽ kết thúc phiên nhận diện. Chế độ `api` cần backend thực hiện đúng contract và cho phép origin của Vite.
 
-Có thể thử nhanh bằng bốn PNG minh họa trong trang Nhận diện bệnh. Chế độ API gửi tệp PNG qua cùng luồng upload với ảnh từ thiết bị. Thư viện đọc bản ghi công khai từ backend; nếu database local đang trống, giao diện hiển thị trạng thái rỗng.
+Có thể thử nhanh bằng ba ảnh chụp JPEG và một bản làm mờ trong trang Nhận diện bệnh. Chế độ API gửi các tệp này qua cùng luồng upload với ảnh từ thiết bị. Thư viện đọc các bản ghi công khai từ backend và hiển thị trạng thái rỗng khi cơ sở dữ liệu local chưa có bản ghi.
 
 ## Tài liệu
 
@@ -68,6 +68,7 @@ Có thể thử nhanh bằng bốn PNG minh họa trong trang Nhận diện bệ
 - [Tích hợp AI](docs/AI_INTEGRATION.md)
 - [Tiến độ](docs/TASKS.md)
 - [Thiết kế Phase 2.1](docs/UI_REDESIGN.md) và [file tham chiếu chính thức](references/tomatocare_ai_phase_2_frontend_demo.tsx)
+- [Nâng cấp Phase 2.2](docs/UI_POLISH.md), [nguồn ảnh](docs/IMAGE_SOURCES.md) và [ảnh Before/After](docs/screenshots/phase-2.2/README.md)
 - [Quyết định kỹ thuật](docs/DECISIONS.md)
 
 ## Giới hạn hiện tại

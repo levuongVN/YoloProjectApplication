@@ -3,14 +3,15 @@ import { expect, test } from "@playwright/test";
 const app = "http://127.0.0.1:5177";
 const cors = { "access-control-allow-origin": app };
 
-test("ảnh mẫu ở API mode gửi PNG multipart và hiển thị response của API", async ({ page }) => {
+test("ảnh mẫu ở API mode gửi JPEG multipart và hiển thị response của API", async ({ page }) => {
   await page.route("http://localhost:5080/api/predictions", async (route) => {
     const request = route.request();
     expect(request.method()).toBe("POST");
     expect(request.headers()["content-type"]).toContain("multipart/form-data");
     const body = request.postDataBuffer()!;
-    expect(body.indexOf(Buffer.from("89504e470d0a1a0a", "hex"))).toBeGreaterThan(0);
-    expect(body.toString()).toContain('filename="mau-la-khoe.png"');
+    expect(body.indexOf(Buffer.from("ffd8ff", "hex"))).toBeGreaterThan(0);
+    expect(body.toString()).toContain('filename="mau-la-khoe.jpg"');
+    expect(body.toString()).toContain("Content-Type: image/jpeg");
     await route.fulfill({ headers: cors, json: {
       id: null, mode: "mock",
       model: { name: "Backend E2E", version: "api-test", taskType: "classification" },

@@ -1,5 +1,5 @@
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { MotionConfig, motion, useReducedMotion } from "motion/react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/layout/Footer";
 import { Header } from "./components/layout/Header";
@@ -16,10 +16,22 @@ export default function App() {
   const location = useLocation();
   const reducedMotion = useReducedMotion();
   const [session, setSession] = useState<PredictionSession | null>(null);
+  const main = useRef<HTMLElement>(null);
+  const previousPath = useRef(location.pathname);
+
+  useLayoutEffect(() => {
+    if (previousPath.current === location.pathname) return;
+    previousPath.current = location.pathname;
+    if (location.hash) return;
+    main.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });
-  }, [location.pathname, location.hash]);
+    const restoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => { window.history.scrollRestoration = restoration; };
+  }, []);
 
   useEffect(() => {
     if (location.pathname === "/ket-qua") return () => setSession(null);
@@ -30,8 +42,8 @@ export default function App() {
     <div className="flex min-h-screen flex-col bg-paper text-ink">
       <a href="#main" className="skip-link">Bỏ qua điều hướng</a>
       <Header />
-      <AnimatePresence mode="wait">
-        <motion.main id="main" className="min-w-0 flex-1" tabIndex={-1} key={location.pathname} initial={reducedMotion ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reducedMotion ? 0 : 0.18 }}>
+      <main id="main" ref={main} className="min-w-0 flex-1" tabIndex={-1}>
+        <motion.div key={location.pathname} initial={reducedMotion ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.18 }}>
           <Suspense fallback={<p role="status" className="shell py-10 text-secondary">Đang tải trang…</p>}>
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
@@ -41,8 +53,8 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
-        </motion.main>
-      </AnimatePresence>
+        </motion.div>
+      </main>
       <Footer />
       <Toaster />
     </div>

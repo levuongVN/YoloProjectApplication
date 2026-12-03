@@ -28,7 +28,7 @@ export function Header() {
     );
   });
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white" onKeyDown={(event) => {
+    <header className="sticky top-0 z-40 border-b border-green-950/10 bg-white/95 shadow-[0_2px_12px_#12331c08] backdrop-blur-sm" onKeyDown={(event) => {
       if (event.key === "Escape" && open) {
         setOpen(false);
         toggle.current?.focus();
@@ -41,12 +41,12 @@ export function Header() {
           {env.mode === "mock" && <div className="hidden sm:block"><MockBadge compact /></div>}
           <span className="hidden text-xs text-muted lg:inline">Đăng nhập · Sắp có</span>
           <Button ref={toggle} type="button" variant="ghost" size="icon" className="md:hidden"
-            aria-label={open ? "Đóng menu" : "Mở menu"} aria-controls="mobile-nav" aria-expanded={open} onClick={() => setOpen(!open)}>
+            aria-label={open ? "Đóng menu" : "Mở menu"} aria-controls="mobile-nav" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </Button>
         </div>
       </div>
-      <div id="mobile-nav" hidden={!open} className="border-t border-line md:hidden">
+      <div id="mobile-nav" hidden={!open} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line md:hidden">
         <nav aria-label="Điều hướng di động" className="shell flex flex-col gap-1 py-3">{navItems}</nav>
         {env.mode === "mock" && <div className="shell pb-3"><MockBadge /></div>}
       </div>

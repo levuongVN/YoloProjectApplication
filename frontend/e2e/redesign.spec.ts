@@ -55,6 +55,10 @@ test("chọn ảnh mẫu, xem kích thước thật, zoom và đọc các tab k�
   await page.getByRole("button", { name: "Chưa chính xác" }).click();
   await expect(page.getByLabel("Ghi chú phản hồi")).toBeVisible();
   await expect(page.getByRole("button", { name: "Lưu kết quả" })).toBeDisabled();
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    window.scrollTo(0, 0);
+  });
   await page.screenshot({ path: info.outputPath("ket-qua-benh-va-tabs.png"), fullPage: true });
 });
 

@@ -15,7 +15,7 @@ export function buildCompoundTomatoLeafMesh(): Triangle[] {
     [0.18, 0.11, 0],
     [0.86, 0.08, 0]
   ];
-  const radialSegs = 6;
+  const radialSegs = 10;
   const stemRings = stemPoints.map((pt, idx) => {
     const r = lerp(0.05, 0.028, idx / (stemPoints.length - 1));
     const ring: Vec3[] = [];
@@ -48,8 +48,8 @@ export function buildCompoundTomatoLeafMesh(): Triangle[] {
 
   // 2. Helper to build a single organic serrated 3D leaflet grid
   const addLeaflet = (leafletIdx: number, length: number, maxWidth: number, pos: Vec3, rot: Vec3) => {
-    const segU = 14;
-    const segV = 8;
+    const segU = 28;
+    const segV = 12;
 
     // Serrated half-width contour function along u in [0, 1]
     const halfWidthAt = (u: number) => {
@@ -72,8 +72,8 @@ export function buildCompoundTomatoLeafMesh(): Triangle[] {
         const lz = vNorm * hw;
         // Organic 3D curvature: upward arch along length + V-fold from midrib + gentle tip droop
         const archY = Math.sin(u * Math.PI) * 0.14 - u * u * 0.09;
-        const foldY = Math.abs(vNorm) * hw * 0.24;
-        const rippleY = Math.sin(u * 14 + vNorm * 2.5) * 0.012;
+        const foldY = (Math.sqrt(vNorm * vNorm + 0.025) - Math.sqrt(0.025)) * hw * 0.29;
+        const rippleY = Math.sin(u * 15 + vNorm * 2.5) * 0.019 * Math.sin(u * Math.PI);
         const ly = archY + foldY + rippleY;
         const worldPt = transformPoint([lx, ly, lz], pos, rot);
         row.push({ pt: worldPt, u, v: vNorm * 0.5 + 0.5 });
@@ -89,21 +89,18 @@ export function buildCompoundTomatoLeafMesh(): Triangle[] {
         const d = grid[iu][iv + 1];
 
         const pushTri = (p0: LeafPoint, p1: LeafPoint, p2: LeafPoint) => {
-          const uAvg = (p0.u + p1.u + p2.u) / 3;
-          const vAvg = (p0.v + p1.v + p2.v) / 3;
           triangles.push({
             kind: 'leaf',
             leafletIdx,
-            u: uAvg,
-            v: vAvg,
+            uv: [[p0.u, p0.v], [p1.u, p1.v], [p2.u, p2.v]],
             v0: p0.pt,
             v1: p1.pt,
             v2: p2.pt
           });
         };
 
-        pushTri(a, b, c);
-        pushTri(a, c, d);
+        pushTri(a, c, b);
+        pushTri(a, d, c);
       }
     }
   };

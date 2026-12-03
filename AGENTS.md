@@ -30,9 +30,9 @@
 
 ## Frontend design reference
 
-- Use `references/tomatocare_ai_phase_2_frontend_demo.tsx` as the official visual reference. Follow the implemented Phase 2.1 design described in `docs/UI_REDESIGN.md` unless the user requests a redesign.
+- Use `references/tomatocare_ai_phase_2_frontend_demo.tsx` as the official visual reference. Follow the Phase 2.1 design and the Phase 2.2 refinements in `docs/UI_REDESIGN.md` and `docs/UI_POLISH.md`.
 - Keep the reference outside the application bundle. Reuse its visual assets and interaction patterns within the existing React Router, service and validation layers.
-- Keep sample artwork and the 3D inspector labeled as illustrations. API mode uses the service response and its confidence status.
+- Distinguish reference photographs, processed samples and the illustrative 3D inspector. Record authors, sources and licenses in `docs/IMAGE_SOURCES.md`. API mode uploads sample bytes and uses the service response and confidence status.
 
 ## Quality gates
 

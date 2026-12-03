@@ -1,11 +1,9 @@
 import { AlertTriangle, Camera, Check, FileImage, LoaderCircle, LockKeyhole, RefreshCw, ScanLine, Trash2, Upload } from "lucide-react";
-import { motion, useIsPresent } from "motion/react";
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Button } from "../components/ui/Button";
 import { LocalImage, type ImageDimensions } from "../components/ui/LocalImage";
-import { Skeleton } from "../components/ui/Skeleton";
 import { env } from "../config/env";
 import { loadSample, type SampleImage } from "../features/prediction/sampleImages";
 import { SamplePicker } from "../features/prediction/SamplePicker";
@@ -30,8 +28,6 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
   const input = useRef<HTMLInputElement>(null);
   const camera = useRef<HTMLInputElement>(null);
   const sampleRequest = useRef<AbortController | null>(null);
-  const isPresent = useIsPresent();
-  const activePage = useRef(isPresent);
   const [file, setFile] = useState<File | null>(null);
   const [dimensions, setDimensions] = useState<ImageDimensions>();
   const [sampleId, setSampleId] = useState<string>();
@@ -41,11 +37,7 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
   const [sampleLoading, setSampleLoading] = useState(false);
   const mutation = usePrediction();
 
-  useEffect(() => {
-    activePage.current = isPresent;
-    if (!isPresent) sampleRequest.current?.abort();
-    return () => { sampleRequest.current?.abort(); };
-  }, [isPresent]);
+  useEffect(() => () => { sampleRequest.current?.abort(); }, []);
 
   const choose = (next: File, sample?: SampleImage) => {
     const reason = validateFile(next);
@@ -105,7 +97,6 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
     setError(null);
     mutation.mutate({ file, scenario }, {
       onSuccess(result) {
-        if (!activePage.current) return;
         onComplete({ file, dimensions, result });
         navigate("/ket-qua");
         if (result.prediction && !result.prediction.isLowConfidence) toast.success("Báo cáo đã sẵn sàng.");
@@ -129,12 +120,12 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
         <input ref={camera} type="file" aria-label="Ảnh từ camera" accept="image/*" capture="environment" hidden onChange={onInput} />
 
         {!file ? (
-          <div className={`rounded-xl border-2 border-dashed px-4 py-8 text-center transition-colors sm:py-10 ${dragging ? "border-forest bg-mist" : "border-slate-300 bg-paper hover:border-green-500"}`}
-            onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
+          <div className={`rounded-xl border-2 border-dashed px-4 py-6 text-center transition-[background-color,border-color,box-shadow] sm:py-9 ${dragging ? "border-forest bg-green-100 ring-4 ring-green-600/10" : "border-green-300 bg-mist/45 hover:border-green-500"}`}
+            onDragOver={(event) => { event.preventDefault(); if (event.dataTransfer.types.includes("Files")) setDragging(true); }}
             onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false); }}
             onDrop={drop}>
             <span className="mx-auto mb-4 grid size-12 place-items-center rounded-xl border border-line bg-white text-forest shadow-sm"><Upload aria-hidden="true" /></span>
-            <h2 className="font-bold">Kéo thả ảnh lá cà chua vào đây</h2>
+            <h2 className="font-bold">{dragging ? "Thả ảnh để tải lên" : "Kéo thả ảnh lá cà chua vào đây"}</h2>
             <p className="mt-2 text-sm text-muted">JPEG, PNG, WebP · tối đa {env.maxUploadMb} MB</p>
             <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
               <Button type="button" onClick={() => input.current?.click()}><FileImage />Chọn từ thiết bị</Button>
@@ -142,8 +133,8 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
             </div>
           </div>
         ) : (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid items-center gap-5 md:grid-cols-2">
-            <div className="aspect-[16/11] overflow-hidden rounded-xl border border-line bg-paper">
+          <div key={`${file.name}-${file.lastModified}`} className="preview-enter grid items-center gap-4 md:grid-cols-2">
+            <div className="aspect-[16/10] overflow-hidden rounded-xl border border-line bg-paper">
               <LocalImage file={file} alt="Ảnh lá cà chua đã chọn" onDimensions={setDimensions}
                 onInvalid={() => { remove(); setError("Không thể đọc nội dung tệp ảnh. Vui lòng chọn ảnh khác."); }} />
             </div>
@@ -156,13 +147,13 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
                 <div className="rounded-lg border border-line bg-paper p-2.5"><dt className="text-muted">Dung lượng</dt><dd className="mt-0.5 font-semibold">{formatFileSize(file.size)}</dd></div>
                 <div className="rounded-lg border border-line bg-paper p-2.5"><dt className="text-muted">Kích thước</dt><dd className="mt-0.5 font-semibold">{dimensions ? `${dimensions.width} × ${dimensions.height} px` : "Đang đọc…"}</dd></div>
               </dl>
-              {sampleId && <p className="text-sm text-muted">Ảnh minh họa giao diện</p>}
+              {sampleId && <p className="text-sm text-muted">{sampleId === "anh-mo" ? "Ảnh mẫu đã làm mờ" : "Ảnh chụp tham khảo"}</p>}
               <div className="flex flex-wrap gap-2">
                 <Button type="button" variant="secondary" disabled={mutation.isPending} onClick={() => input.current?.click()}><RefreshCw />Đổi ảnh</Button>
                 <Button type="button" variant="danger" disabled={mutation.isPending} onClick={remove}><Trash2 />Xóa ảnh</Button>
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
 
         {sampleLoading && <p role="status" className="text-sm text-secondary">Đang tải ảnh mẫu…</p>}
@@ -170,7 +161,7 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
         {mutation.isPending && (
           <div role="status" className="space-y-3 rounded-xl border border-green-200 bg-mist p-4">
             <p className="flex items-center gap-2 text-sm font-semibold text-forest"><LoaderCircle className="size-4 animate-spin" aria-hidden="true" />{isMock ? "Đang mô phỏng phân tích ảnh…" : "Đang chờ phản hồi từ API…"}</p>
-            <Skeleton className="h-2 w-3/5 bg-green-200" />
+            <div className="h-1.5 overflow-hidden rounded-full bg-green-200" aria-hidden="true"><div className="scan-track h-full w-1/3 rounded-full bg-leaf" /></div>
           </div>
         )}
         <div className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-end sm:justify-between">

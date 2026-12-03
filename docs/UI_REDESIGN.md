@@ -1,5 +1,7 @@
 # TomatoCare AI · Phase 2.1
 
+Phase 2.2 tiếp tục sử dụng bố cục và nhận diện bên dưới. Xem [những thay đổi sau Phase 2.1](UI_POLISH.md) và [ảnh Before/After](screenshots/phase-2.2/README.md).
+
 File tham chiếu chính thức là [tomatocare_ai_phase_2_frontend_demo.tsx](../references/tomatocare_ai_phase_2_frontend_demo.tsx). Giữ phong cách này ở các phase tiếp theo trừ khi chủ dự án yêu cầu đổi. File nằm ngoài entry point của Vite.
 
 ## Design system

@@ -15,7 +15,7 @@
 }
 
 @layer base {
-  :root { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-paper); }
+  :root { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-paper); scroll-padding-top: 4.5rem; }
   body { margin: 0; min-width: 320px; }
   button:not(:disabled) { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
@@ -33,13 +33,29 @@
   .page-title { @apply text-2xl leading-tight font-bold tracking-tight sm:text-3xl; }
   .section-title { @apply text-xl leading-tight font-bold tracking-tight sm:text-[1.7rem]; }
   .icon-tile { @apply grid size-10 shrink-0 place-items-center rounded-xl border border-green-100 bg-mist text-forest; }
-  .skip-link { @apply fixed top-2 left-4 z-[100] -translate-y-20 rounded-lg bg-forest px-4 py-2 text-white focus:translate-y-0; }
-  .leaf-grid { background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px; }
-  .confidence-indicator { animation: fill-confidence .65s ease-out both; }
+  .skip-link:not(:focus-visible) { @apply sr-only; }
+  .skip-link:focus-visible { @apply fixed top-2 left-4 z-[100] rounded-xl bg-forest px-4 py-2 text-white; }
+  .interactive-card { @apply transition-[transform,border-color,box-shadow] duration-200; }
+  .interactive-card:hover { @apply -translate-y-0.5 border-green-300 shadow-md; }
+  .botanical-hero {
+    background:
+      radial-gradient(ellipse at 95% 0%, #dcfce7 0, transparent 45%),
+      radial-gradient(ellipse at 0% 100%, #e9f5ec 0, transparent 32%),
+      linear-gradient(128deg, #fff, #f5faf6);
+  }
+  .leaf-grid {
+    background-image: radial-gradient(#aac6b9 0.7px, transparent 1px), radial-gradient(ellipse at 50% 48%, #fcfffc, #e7f1ec);
+    background-size: 19px 19px, 100% 100%;
+  }
+  .confidence-indicator { animation: fill-confidence .48s ease-out both; }
+  .preview-enter { animation: reveal-content .16s ease-out; }
+  .scan-track { animation: scan-track 1.25s ease-in-out infinite alternate; }
 }
 
 @keyframes fill-confidence { from { transform: translateX(-100%); } }
-@keyframes dialog-enter { from { opacity: 0; transform: translate(-50%, -48%); } }
+@keyframes reveal-content { from { opacity: 0; translate: 0 3px; } }
+@keyframes scan-track { from { translate: -100% 0; } to { translate: 230% 0; } }
+@keyframes dialog-enter { from { opacity: 0; translate: -50% calc(-50% + 5px); } }
 .dialog-panel[data-state="open"] { animation: dialog-enter .18s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
