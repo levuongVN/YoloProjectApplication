@@ -68,7 +68,7 @@ test("điều hướng bàn phím và tên truy cập của các nút", async ({
   await menu.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Đóng menu" })).toHaveAttribute("aria-expanded", "true");
-  await page.getByRole("navigation", { name: "Điều hướng di động" }).getByRole("link", { name: "Nhận diện", exact: true }).press("Enter");
+  await page.getByRole("navigation", { name: "Điều hướng di động" }).getByRole("link", { name: "Nhận diện bệnh", exact: true }).press("Enter");
   await expect(page.getByRole("button", { name: "Chọn từ thiết bị" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Chụp ảnh" })).toBeVisible();
 });
@@ -100,23 +100,43 @@ for (const { scenario, message } of [
 }
 
 for (const [name, width, height] of [
-  ["mobile", 390, 844], ["tablet", 768, 1024], ["desktop", 1440, 900],
+  ["mobile", 390, 844], ["tablet", 768, 1024], ["laptop", 1024, 900], ["desktop", 1440, 900],
 ] as const) {
   test(`kiểm tra bố cục ${name}`, async ({ page }, info) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    const illustration = await page.getByRole("img", { name: "Minh họa cây cà chua và vùng quét lá bằng AI" }).screenshot();
+    await expect(page.getByRole("img", { name: "Mô hình lá cà chua tương tác" })).toBeVisible();
+    const overflow = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await overflow();
+    if (name === "desktop" || name === "mobile") {
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      await page.screenshot({ path: info.outputPath(`trang-chu-${name}.png`), fullPage: true });
+    }
     const menu = page.getByRole("button", { name: "Mở menu" });
     if (width < 768) await expect(menu).toBeVisible();
     else await expect(menu).toBeHidden();
-    await page.getByRole("link", { name: "Tải ảnh để kiểm tra" }).click();
+    await page.getByRole("link", { name: "Bắt đầu nhận diện" }).click();
     await expect(page.getByLabel("Kịch bản mô phỏng")).toBeVisible();
-    await page.getByLabel("Ảnh từ thiết bị").setInputFiles({ ...photo, buffer: illustration });
-    await page.getByLabel("Kịch bản mô phỏng").selectOption("lowConfidence");
+    await overflow();
+    if (name === "desktop" || name === "mobile") await page.screenshot({ path: info.outputPath(`nhan-dien-${name}.png`), fullPage: true });
+    await page.getByRole("button", { name: "Chọn mẫu Ảnh mờ" }).click();
+    await expect(page.getByLabel("Kịch bản mô phỏng")).toHaveValue("lowConfidence");
     await page.getByRole("button", { name: "Bắt đầu nhận diện" }).click();
     await expect(page.getByRole("heading", { name: "Chưa đủ cơ sở nhận diện" })).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await expect(page.getByRole("heading", { name: "Thông tin tham khảo" })).toHaveCount(0);
+    await overflow();
     await page.screenshot({ path: info.outputPath(`ket-qua-${name}.png`), fullPage: true });
+    await page.goto("/thu-vien-benh");
+    await expect(page.getByRole("heading", { name: "Bệnh đốm vòng" })).toBeVisible();
+    await overflow();
+    if (name === "desktop" || name === "mobile") {
+      const canvas = page.getByRole("img", { name: "Mô hình lá cà chua tương tác" });
+      await canvas.scrollIntoViewIfNeeded();
+      await expect.poll(() => canvas.evaluate((node: HTMLCanvasElement) =>
+        node.getContext("2d")!.getImageData(node.width / 2, node.height / 2, 1, 1).data[3])).toBeGreaterThan(0);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: info.outputPath(`thu-vien-${name}.png`), fullPage: true });
+    }
   });
 }

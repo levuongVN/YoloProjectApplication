@@ -25,10 +25,12 @@ Be Vietnam Pro 400/500/600/700, tự host qua assets của bản build. Hero 42 
 
 Giữ Router, Axios, TanStack Query, Zod, Sonner, Motion, lifecycle tệp và AbortController. Các bước phân tích chỉ hiển thị trạng thái client thực sự biết. Ngưỡng tin cậy đọc từ response. Thư viện demo có nguồn thật và phân nhóm minh họa; nhóm bệnh không biểu thị mức độ nặng của cây. Bản API dùng endpoint danh mục Phase 3 và adapter, giữ nguyên prediction contract.
 
+So với bản tham chiếu, điều hướng có URL và liên kết sâu tới chi tiết bệnh. Mô hình giữ lưới lá kép, shading và nền chấm, với controls có nhãn và hotspot đánh số để vừa khung mobile. Nội dung hotspot mô tả dấu hiệu trên minh họa. Upload GLB, tiến độ AI giả, ngưỡng do người dùng đổi và khuyến cáo hoạt chất từ demo nằm ngoài triển khai này.
+
 ## Checklist
 
-- [ ] Render bản tham chiếu độc lập và đối chiếu screenshot.
-- [ ] Kiểm tra nhận diện, lỗi/timeout và không hiển thị kiến thức khi low confidence.
-- [ ] Kiểm tra thư viện, dialog, ảnh mẫu, zoom, tab và Leaf Inspector.
-- [ ] Kiểm tra 390/768/1024/1440 px, bàn phím và reduced motion.
-- [ ] Chạy npm ci, lint, build, Vitest và Playwright.
+- [x] Render bản tham chiếu độc lập với Tailwind và đối chiếu screenshot của bốn trang.
+- [x] Kiểm tra nhận diện, lỗi/timeout và ẩn kiến thức khi low confidence.
+- [x] Kiểm tra thư viện, dialog, ảnh mẫu, zoom, tab và Leaf Inspector.
+- [x] Kiểm tra 390/768/1024/1440 px, bàn phím và reduced motion.
+- [x] Chạy npm ci, lint, build, Vitest và Playwright.

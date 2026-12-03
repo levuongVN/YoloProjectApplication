@@ -27,6 +27,16 @@
 - [ ] Kết nối API thật (Phase 3/5).
 - [ ] Auth/lịch sử/thư viện/admin (Phase 4/6).
 
+## Phase 2.1 – Redesign frontend
+
+- [x] Lưu file tham chiếu chính thức và chuyển hệ thống giao diện sang Be Vietnam Pro, bảng màu xanh/slate và bố cục của bản demo.
+- [x] Redesign header, footer, trang chủ, trang nhận diện, trang kết quả và trạng thái trống.
+- [x] Thư viện có tìm tiếng Việt/Anh, lọc nhóm tác nhân, dialog và tab kiến thức Radix.
+- [x] Nhận diện có PNG mẫu, kích thước ảnh từ trình duyệt, zoom kết quả và ghi chú nháp.
+- [x] Leaf Inspector có xoay, zoom, reset, lật, chọn tình trạng, hotspot và mở rộng.
+- [x] Đối chiếu bản tham chiếu với ảnh chụp và kiểm tra responsive ở 390/768/1024/1440 px. Cả 5 test Vitest và 18 test Playwright đã qua.
+- [ ] Kiểm tra thật camera trên điện thoại, Auth, gửi phản hồi và lưu kết quả sau khi kết nối Supabase.
+
 ## Phase 3 – Backend .NET
 
 - [x] Solution .NET 10, EF Core/Npgsql và InMemory cho chạy local.

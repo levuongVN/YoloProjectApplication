@@ -28,6 +28,12 @@
 - Enforce ownership and Admin authorization in the .NET API even when the database connection can bypass RLS.
 - Enable RLS on exposed tables, grant least privilege and use `auth.uid()` ownership checks. Roles must come from trusted app metadata/server-side data, not editable user metadata.
 
+## Frontend design reference
+
+- Use `references/tomatocare_ai_phase_2_frontend_demo.tsx` as the official visual reference. Follow the implemented Phase 2.1 design described in `docs/UI_REDESIGN.md` unless the user requests a redesign.
+- Keep the reference outside the application bundle. Reuse its visual assets and interaction patterns within the existing React Router, service and validation layers.
+- Keep sample artwork and the 3D inspector labeled as illustrations. API mode uses the service response and its confidence status.
+
 ## Quality gates
 
 - Before changing code, inspect the repository and relevant documentation.

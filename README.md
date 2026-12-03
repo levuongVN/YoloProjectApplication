@@ -1,6 +1,6 @@
 # TomatoCare AI
 
-Ứng dụng web hỗ trợ nhận diện bệnh trên lá cà chua từ model do chủ dự án tự huấn luyện. Workspace hiện có tài liệu thiết kế Phase 1 và frontend Phase 2 chạy độc lập bằng dữ liệu mô phỏng có nhãn.
+Ứng dụng web hỗ trợ nhận diện bệnh trên lá cà chua từ model do chủ dự án tự huấn luyện. Frontend Phase 2.1 dùng Be Vietnam Pro, có thư viện bệnh và mô hình lá 3D tương tác. Backend .NET 10 Phase 3 cung cấp API mô phỏng trên localhost.
 
 ## Trạng thái môi trường đã kiểm tra
 
@@ -58,6 +58,8 @@ Sao chép từng file `.env.example` thành `.env` trong đúng service. Fronten
 
 Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá khỏe, độ tin cậy thấp, rỗng, lỗi API hoặc timeout. Bản build cấu hình `mock` dùng kịch bản bệnh mặc định. Tải lại hoặc rời trang kết quả sẽ kết thúc phiên nhận diện. Chế độ `api` cần backend thực hiện đúng contract và cho phép origin của Vite.
 
+Có thể thử nhanh bằng bốn PNG minh họa trong trang Nhận diện bệnh. Chế độ API gửi tệp PNG qua cùng luồng upload với ảnh từ thiết bị. Thư viện đọc bản ghi công khai từ backend; nếu database local đang trống, giao diện hiển thị trạng thái rỗng.
+
 ## Tài liệu
 
 - [Kiến trúc](docs/ARCHITECTURE.md)
@@ -65,6 +67,7 @@ Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá 
 - [API contract](docs/API.md)
 - [Tích hợp AI](docs/AI_INTEGRATION.md)
 - [Tiến độ](docs/TASKS.md)
+- [Thiết kế Phase 2.1](docs/UI_REDESIGN.md) và [file tham chiếu chính thức](references/tomatocare_ai_phase_2_frontend_demo.tsx)
 - [Quyết định kỹ thuật](docs/DECISIONS.md)
 
 ## Giới hạn hiện tại

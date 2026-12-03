@@ -16,7 +16,7 @@ Frontend dùng Supabase trực tiếp chỉ cho Auth. Mọi prediction, history,
 
 Không lưu ảnh khách mặc định. Ảnh tài khoản đặt trong private bucket và chỉ truy cập bằng signed URL ngắn hạn. Database chỉ lưu path, không Base64/binary.
 
-## ADR-005 – UI biên tập, không phải dashboard AI mẫu
+## ADR-005 – UI biên tập ban đầu (đã thay bằng ADR-011)
 
 Giao diện dùng nền giấy sáng, đường viền thực vật, typography rõ và nhịp nội dung dạng tạp chí nông nghiệp. Tránh số liệu giả, glow/neon và gradient lạm dụng. Animation chỉ làm rõ trạng thái, tôn trọng reduced motion.
 
@@ -39,4 +39,8 @@ Button, Progress, Skeleton và Sonner được chuyển thể từ shadcn/ui v�
 ## ADR-010 – Backend local chạy độc lập trước khi kết nối Supabase
 
 Development dùng EF Core InMemory khi chưa có connection string. Route công khai nhận diện qua mock và giữ ảnh trong phạm vi request. Npgsql sẽ đọc PostgreSQL khi có cấu hình và schema Phase 4. JWT lấy khóa công khai từ Supabase JWKS, còn quyền admin được đọc từ bảng hồ sơ vào lúc xử lý yêu cầu.
+
+## ADR-011 – Giao diện Modern Agricultural AI theo bản tham chiếu
+
+File `references/tomatocare_ai_phase_2_frontend_demo.tsx` định hướng layout, hệ chữ, tỷ lệ card và cách trình bày minh họa. Mã chạy dùng các route và service hiện có. Be Vietnam Pro được đóng gói trong bản build. Lưới lá kép và shading từ bản tham chiếu được tách thành module Canvas 2D có phối cảnh, vẽ khi đầu vào thay đổi và dừng khi tab ẩn hoặc canvas ngoài vùng nhìn. Mẫu thử là PNG tạo từ SVG minh họa, được gửi như tệp thật khi chạy API mode.
 
