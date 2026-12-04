@@ -74,3 +74,16 @@
 - [x] Overlay SVG, chọn vùng, zoom, kiến thức theo vùng và tương thích classification.
 - Xem [bàn giao Phase 5](PHASE_5.md) và [đối chiếu parity](MODEL_PARITY_REPORT.md).
 
+## Phase 5.1 – Đọc kết quả và tra cứu
+
+- [x] Lọc vùng theo lớp, làm nổi bật box đã chọn, thu gọn nhãn khi nhiều vùng và cuộn ảnh khi zoom.
+- [x] Lọc lịch sử theo cả lớp chính lẫn lớp của vùng phụ. Phân trang tiếp tục chạy phía server.
+- [x] Thêm ảnh có ghi nguồn cho Sâu vẽ bùa, Mốc lá, Khảm lá và Nhện đỏ.
+
+## Các bước tiếp theo
+
+- [ ] Xây dựng Admin Dashboard và hoàn thiện hệ thống.
+- [ ] Trước Cloud, kiểm tra tải thực tế trên Linux và giới hạn RAM của hosting.
+- [ ] Hoàn thiện cấu hình Supabase Hosted.
+- [ ] Kiểm tra điều kiện giấy phép AGPL-3.0 của model theo [Model Card](MODEL_CARD.md).
+

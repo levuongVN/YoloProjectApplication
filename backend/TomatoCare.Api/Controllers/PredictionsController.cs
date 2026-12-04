@@ -121,7 +121,21 @@ public sealed class PredictionsController(
                 row.Disease != null && row.Disease.DisplayNameVi.ToLower().Contains(term));
         }
         if (filter.Mode is not null) rows = rows.Where(row => row.Mode == filter.Mode);
-        if (filter.DiseaseId is Guid disease) rows = rows.Where(row => row.DiseaseId == disease);
+        if (filter.DiseaseId is Guid disease)
+        {
+            var className = await db.Diseases.Where(row => row.Id == disease && row.IsPublished)
+                .Select(row => row.ClassName).SingleOrDefaultAsync(cancellation);
+            if (className is null)
+                rows = rows.Where(row => row.DiseaseId == disease);
+            else if (db.Database.IsRelational())
+            {
+                // SavedPredictions serializes detections using the CLR property names.
+                var match = JsonSerializer.Serialize(new[] { new { ClassName = className } });
+                rows = rows.Where(row => row.DiseaseId == disease || EF.Functions.JsonContains(row.Detections, match));
+            }
+            else
+                rows = rows.Where(row => row.DiseaseId == disease || HasDetection(row.Detections, className));
+        }
         if (filter.From is DateTimeOffset from) rows = rows.Where(row => row.CreatedAt >= from.ToUniversalTime());
         if (filter.To is DateTimeOffset to) rows = rows.Where(row => row.CreatedAt <= to.ToUniversalTime());
         var total = await rows.CountAsync(cancellation);
@@ -203,6 +217,9 @@ public sealed class PredictionsController(
 
     private static bool IsStorageFailure(Exception error) =>
         error is StorageUnavailableException or HttpRequestException or OperationCanceledException;
+
+    private static bool HasDetection(string detections, string className) =>
+        JsonSerializer.Deserialize<Detection[]>(detections)?.Any(item => item.ClassName == className) == true;
 
     private ObjectResult SaveProblem(int status, string code, string title) =>
         Problem(statusCode: status, title: title, extensions: new Dictionary<string, object?> { ["code"] = code });

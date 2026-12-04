@@ -74,8 +74,7 @@ export function TopPredictions({ result }: { result: PredictionResult }) {
   const primaryPrediction = result.prediction?.isLowConfidence ? null : result.prediction;
   return (
     <section className="panel space-y-3 p-4 sm:p-5">
-      <h2 className="text-sm font-bold">{result.model.taskType === "detection" ? "Các lớp được phát hiện" : "Các khả năng hàng đầu"}</h2>
-      {result.model.taskType === "detection" && <p className="text-xs text-muted">Tối đa 3 lớp theo độ tin cậy cao nhất của một vùng thuộc mỗi lớp.</p>}
+      <h2 className="text-sm font-bold">Các khả năng hàng đầu</h2>
       {result.prediction?.isLowConfidence && <p className="text-xs text-muted">Các khả năng dưới đây chỉ dùng để tham khảo.</p>}
       <ul className="space-y-3">
         {result.topPredictions.map((item, index) => {

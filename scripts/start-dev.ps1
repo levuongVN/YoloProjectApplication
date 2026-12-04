@@ -1,7 +1,13 @@
 [CmdletBinding()]
-param([ValidateSet("frontend", "api")][string]$Service = "frontend")
+param([ValidateSet("frontend", "api")][string]$Service = "frontend", [switch]$Mock)
 
 $ErrorActionPreference = "Stop"
+$PreviousApiMode = $env:Prediction__Mode
+$PreviousFrontendMode = $env:VITE_PREDICTION_MODE
+if ($Mock) {
+    $env:Prediction__Mode = "mock"
+    $env:VITE_PREDICTION_MODE = "mock"
+}
 Push-Location (Join-Path $PSScriptRoot "..")
 try {
     if ($Service -eq "api") {
@@ -17,5 +23,7 @@ try {
     }
     exit $LASTEXITCODE
 } finally {
+    $env:Prediction__Mode = $PreviousApiMode
+    $env:VITE_PREDICTION_MODE = $PreviousFrontendMode
     Pop-Location
 }

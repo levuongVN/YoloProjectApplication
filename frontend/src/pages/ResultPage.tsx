@@ -59,6 +59,7 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
   const [zoom, setZoom] = useState(100);
   const [boxesVisible, setBoxesVisible] = useState(true);
   const [selected, setSelected] = useState<number | null>(null);
+  const [classFilter, setClassFilter] = useState<string | null>(null);
   const [draft, setDraft] = useState<PredictionDraft>(() => stored?.feedback ? {
     choice: stored.feedback.isCorrect ? "yes" : "no", note: stored.feedback.comment ?? "",
   } : live?.draft ?? { note: "" });
@@ -102,18 +103,24 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
   const detection = result.model.taskType === "detection";
   const catalog = useDiseases(detection && result.detections.length > 0);
   const selectedRegion = selected === null ? undefined : result.detections[selected];
-  const selectedDisease = catalog.data?.find((item) => item.className === selectedRegion?.className)?.info;
+  const knowledgeClass = selectedRegion?.className ?? classFilter;
+  const selectedDisease = catalog.data?.find((item) => item.className === knowledgeClass)?.info;
   const primaryKnowledge = result.prediction && !result.prediction.isLowConfidence && result.disease;
-  const showKnowledge = selectedRegion && selectedRegion.className !== result.prediction?.className
+  const showKnowledge = knowledgeClass && knowledgeClass !== result.prediction?.className
     ? selectedDisease : primaryKnowledge ?? selectedDisease;
   const select = (index: number) => { setSelected(index); setKnowledgeTab("overview"); };
+  const filterRegions = (key: string | null) => {
+    setClassFilter(key);
+    if (key && key !== selectedRegion?.className) { setSelected(null); setKnowledgeTab("overview"); }
+  };
   const dimensions = result.imageWidth && result.imageHeight ? { width: result.imageWidth, height: result.imageHeight } : undefined;
   const summary = <PredictionSummary result={result} />;
   const image = <ResultImageViewer source={source} zoom={zoom} onZoomChange={setZoom}
     detections={detection ? result.detections : []} dimensions={dimensions} selected={selected} onSelect={select}
-    boxesVisible={boxesVisible} onBoxesVisibilityChange={setBoxesVisible} />;
-  const topPredictions = <TopPredictions result={result} />;
-  const regions = detection && <DetectionRegions detections={result.detections} selected={selected} onSelect={select} />;
+    boxesVisible={boxesVisible} onBoxesVisibilityChange={setBoxesVisible} classFilter={classFilter} />;
+  const topPredictions = !detection && <TopPredictions result={result} />;
+  const regions = detection && <DetectionRegions detections={result.detections} selected={selected} onSelect={select}
+    classFilter={classFilter} onClassFilter={filterRegions} />;
   const metadata = <ResultMetadata result={result} />;
   const feedback = (result.prediction || readyToSave || savedId) && (
     <FeedbackDraft choice={draft.choice} note={draft.note} onChoiceChange={(choice) => updateDraft({ ...draft, choice })}
@@ -134,8 +141,8 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
       <DiseaseKnowledgeTabs disease={showKnowledge} value={knowledgeTab} onValueChange={setKnowledgeTab} />
       <p className="border-t border-line px-5 py-3 text-sm leading-6 text-muted">Thông tin dùng để tham khảo. Hãy nhờ cán bộ nông nghiệp xác nhận trước khi quyết định xử lý.</p>
     </div>
-  ) || (selectedRegion && <p role="status" className="panel p-4 text-sm text-secondary">
-    {catalog.isPending ? "Đang tải kiến thức cho vùng đã chọn…" : "Chưa có thông tin công khai cho vùng đã chọn."}
+  ) || (knowledgeClass && <p role="status" className="panel p-4 text-sm text-secondary">
+    {catalog.isPending ? "Đang tải kiến thức cho lớp đã chọn…" : "Chưa có thông tin công khai cho lớp đã chọn."}
   </p>);
   return (
     <div className="shell space-y-6 py-8 sm:py-10">

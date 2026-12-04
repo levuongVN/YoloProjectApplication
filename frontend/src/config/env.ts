@@ -1,9 +1,12 @@
-const defaults = { apiUrl: "http://localhost:5080/api", maxUploadMb: 5, predictionMode: "mock" } as const;
+const defaults = { apiUrl: "http://localhost:5080/api", maxUploadMb: 5, predictionMode: "api" } as const;
 
 export function parseEnvironment(values: Record<string, unknown>) {
   const mode = values.VITE_PREDICTION_MODE ?? defaults.predictionMode;
   if (mode !== "mock" && mode !== "api") {
     throw new Error("VITE_PREDICTION_MODE phải là mock hoặc api.");
+  }
+  if (mode === "mock" && values.PROD === true && values.MODE !== "test") {
+    throw new Error("Chế độ mô phỏng chỉ dùng trong development hoặc kiểm thử.");
   }
 
   const maxUploadMb = Number(values.VITE_MAX_UPLOAD_MB ?? defaults.maxUploadMb);

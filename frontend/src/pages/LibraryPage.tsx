@@ -90,7 +90,7 @@ export function LibraryPage() {
               <figure className="min-w-0 border-b border-line bg-paper p-3 sm:p-4 md:border-r md:border-b-0">
                 <div className="h-[clamp(8rem,22dvh,13rem)] overflow-hidden rounded-xl bg-mist md:h-[clamp(12rem,42dvh,22rem)]"><DiseaseArtwork disease={selected} fit="contain" /></div>
                 <figcaption className="mt-2 text-xs leading-5 text-muted">
-                  {photo ? <>Ảnh tham khảo · <a href={photo.source} target="_blank" rel="noreferrer" className="font-semibold text-forest underline">{photo.author}, {photo.license}</a></> : selected.imageUrl ? "Ảnh tham khảo từ thư viện" : "Minh họa lá cà chua"}
+                  {photo ? <>{photo.caption ?? "Ảnh tham khảo"} · <a href={photo.source} target="_blank" rel="noreferrer" className="font-semibold text-forest underline">{photo.author}, {photo.license}</a></> : selected.imageUrl ? "Ảnh tham khảo từ thư viện" : "Minh họa lá cà chua"}
                 </figcaption>
               </figure>
               <div className="min-w-0"><DiseaseKnowledgeTabs key={selected.id} disease={selected.info} conditions={selected.conditions} /></div>

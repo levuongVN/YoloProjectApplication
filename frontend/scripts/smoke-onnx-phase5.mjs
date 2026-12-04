@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdir, readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, expect } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
@@ -15,7 +16,8 @@ assert.equal(health.predictionMode, "onnx");
 assert.equal(health.modelLoaded, true);
 assert.equal(health.modelReady, true);
 assert.equal(health.model.name, "YOLO26-M");
-const out = fileURLToPath(new URL("../../docs/screenshots/phase-5/", import.meta.url));
+const out = process.env.PHASE5_SCREENSHOT_DIR ? resolve(process.env.PHASE5_SCREENSHOT_DIR)
+  : fileURLToPath(new URL("../../docs/screenshots/phase-5/", import.meta.url));
 await mkdir(out, { recursive: true });
 
 const browser = await chromium.launch();
@@ -37,7 +39,7 @@ async function capture(name, fullPage = true) {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     window.scrollTo(0, 0);
   });
-  await page.screenshot({ path: `${out}${name}.jpg`, fullPage, quality: 84, animations: "disabled" });
+  await page.screenshot({ path: `${out}/${name}.jpg`, fullPage, quality: 84, animations: "disabled" });
 }
 
 async function captureResult(name) {
@@ -102,6 +104,22 @@ try {
   await page.goto("/");
   await expect(page.getByText("YOLO26-M đang sẵn sàng phát hiện vùng trên ảnh qua API.")).toBeVisible();
   await capture("home");
+  await page.goto("/thu-vien-benh");
+  for (const [name, author, caption] of [
+    ["Sâu vẽ bùa", "N3v3rl4nd"], ["Bệnh mốc lá", "Goldlocki"],
+    ["Bệnh khảm lá", "PlantVillage", "Ảnh lá từ bộ dữ liệu PlantVillage"],
+    ["Nhện đỏ", "Aleksey Gnilenkov", "Ảnh cận cảnh nhện đỏ hai chấm"],
+  ]) {
+    await page.getByRole("button", { name: `Xem chi tiết ${name}`, exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    const image = dialog.getByRole("img", { name: `Ảnh tham khảo: ${name}`, exact: true });
+    await expect(image).toBeVisible();
+    await expect.poll(() => image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
+    await expect(dialog.getByRole("link", { name: new RegExp(author) })).toBeVisible();
+    if (caption) await expect(dialog.getByText(caption, { exact: false })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+  }
   await page.goto("/nhan-dien");
   await expect(page.getByText("YOLO26-M · Phát hiện vùng trên ảnh qua ONNX Runtime")).toBeVisible();
   await expect(page.getByLabel("Kịch bản mô phỏng")).toHaveCount(0);
@@ -139,6 +157,13 @@ try {
   await expect(page.getByRole("button", { name: "Đặt lại tỉ lệ ảnh" })).toHaveText("125%");
   await captureResult("zoom");
   await checkAlignment(mixed);
+  const viewport = page.getByRole("group", { name: "Vùng ảnh có thể cuộn khi phóng to" });
+  assert.equal(await viewport.evaluate((frame) => {
+    const before = frame.scrollLeft;
+    frame.scrollBy(24, 0);
+    return frame.scrollLeft > before;
+  }), true);
+  await checkAlignment(mixed);
   await page.getByRole("button", { name: "Đặt lại tỉ lệ ảnh" }).click();
   const toggle = page.getByRole("button", { name: "Hiện khung phát hiện" });
   await toggle.click();
@@ -149,12 +174,20 @@ try {
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await checkAlignment(mixed);
   const regions = page.getByRole("region", { name: "Các vùng phát hiện" });
-  const healthyRegion = regions.getByRole("button", { name: /Lá khỏe/ });
+  const classFilters = regions.getByRole("group", { name: "Lọc vùng theo lớp" });
+  await classFilters.getByRole("button", { name: /Lá khỏe/ }).click();
+  await expect(page.locator("[data-detection-overlay] [data-detection-index]")).toHaveCount(1);
+  await expect(regions.getByRole("list")).toContainText("Lá khỏe");
+  await expect(regions.getByRole("list")).not.toContainText("Bệnh mốc sương");
+  await expect(page.getByRole("heading", { name: /Kiến thức · Lá khỏe/ })).toBeVisible();
+  const healthyRegion = regions.getByRole("list").getByRole("button", { name: /Lá khỏe/ });
   await healthyRegion.focus();
   await page.keyboard.press("Enter");
   await expect(healthyRegion).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { name: /Kiến thức · Lá khỏe/ })).toBeVisible();
   await expect(page.locator('[data-detection-index][data-selected="true"]')).toHaveCount(1);
+  await classFilters.getByRole("button", { name: /Tất cả/ }).click();
+  await checkAlignment(mixed);
   await captureResult("selected-region");
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -181,6 +214,17 @@ try {
 
   await page.goto("/lich-su");
   await expect(page.getByText(health.model.version)).toBeVisible();
+  const historyClass = page.getByLabel("Lớp nhận diện");
+  await historyClass.selectOption({ label: "Lá khỏe mạnh" });
+  const healthyId = await historyClass.inputValue();
+  const filterPending = page.waitForResponse((response) => {
+    const url = new URL(response.url());
+    return url.pathname === "/api/predictions" && url.searchParams.has("diseaseId");
+  });
+  await page.getByRole("button", { name: "Áp dụng bộ lọc" }).click();
+  const filtered = await (await filterPending).json();
+  assert.equal(filtered.total, 1);
+  assert.equal(filtered.items[0].predictedClass, "late_blight");
   await capture("history");
   const reportPending = page.waitForResponse((response) => response.url() === `${api}/predictions/${id}/report`);
   await page.getByRole("link", { name: "Xem chi tiết" }).click();
@@ -205,6 +249,9 @@ try {
   const otherHeaders = await token(other);
   const adminHeaders = await token(admin);
   const ownerHeaders = await token(owner);
+  const foreignHistory = await fetch(`${api}/predictions?diseaseId=${encodeURIComponent(healthyId)}`, { headers: otherHeaders });
+  assert.equal(foreignHistory.status, 200);
+  assert.equal((await foreignHistory.json()).total, 0);
   const imageReply = await fetch(`${api}/predictions/${id}/image`, { headers: ownerHeaders });
   assert.equal(imageReply.status, 200);
   const imageInfo = await imageReply.json();
@@ -247,7 +294,7 @@ try {
       assert.equal((await fetch(`${api}/predictions`, { method: "POST", body })).status, status);
     }
   }
-  console.log("Phase 5 real model: browser, boxes, multi-class, healthy, no detection, save, history, feedback, RLS isolation and deletion passed.");
+  console.log("ONNX browser smoke passed: four attributed photos, grouped boxes and pan, secondary-class history, save, isolation, feedback and deletion.");
 } finally {
   await browser.close();
   for (const user of users) await cleanFixtureUser(user);

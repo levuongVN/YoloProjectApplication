@@ -29,19 +29,23 @@ NuGet `Microsoft.ML.OnnxRuntime` **1.24.4** được pin trong lockfile. Gói c�
 
 ## Khởi chạy
 
-Áp dụng migration trên [Supabase local](SUPABASE_SETUP.md) để dùng Auth, lưu ảnh và lịch sử. Cấu hình API qua môi trường hoặc .NET User Secrets và frontend qua Vite. Sau đó chạy từ workspace root.
+Áp dụng migration trên [Supabase local](SUPABASE_SETUP.md) để dùng Auth, lưu ảnh và lịch sử. Launcher dùng stack đã chạy, kiểm tra Docker, Auth local, các dependency, checksum và cổng. Chạy từ thư mục gốc sau khi đã cài dependency frontend và restore NuGet.
 
 ```sh
-dotnet restore backend/TomatoCare.slnx --locked-mode
-Prediction__Mode=onnx dotnet run --project backend/TomatoCare.Api -c Release
-curl http://localhost:5080/api/health
+sh scripts/start-local.sh
 ```
 
-Trong frontend đặt `VITE_PREDICTION_MODE=api` và `VITE_API_URL=http://localhost:5080/api` trước khi khởi động Vite. `Prediction__Mode=mock` dùng cho Development/Testing. Production mặc định `onnx`. Dùng `Database__Mode=demo` trong Development để thử inference độc lập, hoặc `postgres` cùng Supabase local để lưu kết quả.
+Launcher đọc các biến runtime đã export hoặc một tệp shell tin cậy. Mặc định dùng `.tools/phase4/local.env` nếu có. Biến `TOMATOCARE_LOCAL_ENV_FILE` cho phép chọn tệp khác. Cần `Supabase__Url`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `Supabase__SecretKey` và `ConnectionStrings__DefaultConnection` đến runtime role trên stack local. URL frontend Supabase dùng cùng origin. Launcher nhận `TOMATOCARE_API_PORT` (5080) và `TOMATOCARE_FRONTEND_PORT` (5173, tự thử 5186 nếu bận). Nếu chọn cổng frontend khác, đối chiếu allowlist redirect của Supabase Auth với URL mới.
+
+Launcher mở frontend sau khi health xác nhận YOLO26-M đã nạp và warm-up. Nếu cổng API bận, lệnh báo cổng để người dùng chọn. Ctrl+C dừng hai tiến trình ứng dụng do launcher mở. Supabase Studio dùng URL quy ước `http://127.0.0.1:54323`, có thể khai báo `TOMATOCARE_STUDIO_URL` khi đã chạy trên cổng khác. Cấu hình Supabase hiện tại đặt `studio.enabled=false`. Khi Studio chưa chạy, launcher ghi rõ trạng thái đó.
+
+Khi chạy riêng, API nhận cấu hình .NET User Secrets hoặc biến môi trường. Dùng `dotnet run --project backend/TomatoCare.Api -c Release` cho API ONNX và `npm --prefix frontend run dev` cho frontend API. Inference độc lập dùng `Database__Mode=demo` trong Development. Lưu kết quả full stack dùng `postgres`. Chọn mock rõ ràng với `--launch-profile Mock`, `Prediction__Mode=mock` trong Development/Testing, hoặc `VITE_PREDICTION_MODE=mock` cho frontend.
+
+Kiểm tra phiên đang chạy bằng `curl http://localhost:5080/api/health`. Khi sẵn sàng, JSON có `predictionMode=onnx`, `modelLoaded=true`, `modelReady=true` và `model.name=YOLO26-M`. Nếu thấy `predictionMode=mock`, kiểm tra tiến trình đang giữ cổng, profile `Mock`, các nguồn cấu hình `Prediction:Mode` của .NET và chế độ frontend. Trước hotfix, profile local đặt `Development` và chế độ fallback trong mã chọn mock. Frontend cũng từng chọn mock khi thiếu biến Vite.
 
 | Biến API | Mặc định |
 |---|---|
-| `Prediction__Mode` | Development/Testing dùng `mock`, Production dùng `onnx` |
+| `Prediction__Mode` | `onnx` ở mọi môi trường. `mock` cần được chọn rõ trong Development/Testing. |
 | `Prediction__ModelPath` | `../models/YOLO26-M_FP32.onnx`, tương đối với content root của API |
 | `Prediction__ConfidenceThreshold` | `0.50`, khóa theo artifact |
 | `Prediction__NmsIouThreshold` | `0.50`, khóa theo artifact |

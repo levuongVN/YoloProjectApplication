@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;
@@ -63,6 +64,22 @@ public sealed class ApiTests
             Assert.Equal(code, (await result.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("code").GetString());
         }
         finally { File.Delete(path); }
+    }
+
+    [Fact]
+    public async Task DevelopmentStartsWithOnnxUnlessMockIsExplicitlySelected()
+    {
+        using var baseline = new WebApplicationFactory<Program>();
+        using var app = baseline.WithWebHostBuilder(builder =>
+        {
+            builder.UseEnvironment("Development");
+            builder.UseSetting("Prediction:ModelPath", Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.onnx"));
+        });
+        using var client = app.CreateClient();
+        var health = await client.GetFromJsonAsync<JsonElement>("/api/health");
+        Assert.Equal("onnx", health.GetProperty("predictionMode").GetString());
+        Assert.False(health.GetProperty("modelReady").GetBoolean());
+        Assert.Equal("model_missing", health.GetProperty("failureCode").GetString());
     }
 
     [Theory]

@@ -1,5 +1,5 @@
 import { Clock3, ScanLine, SlidersHorizontal, ZoomIn, ZoomOut } from "lucide-react";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Button } from "../../components/ui/Button";
 import { LocalImage, type ImageDimensions } from "../../components/ui/LocalImage";
 import { formatFileSize } from "../../lib/utils";
@@ -10,7 +10,7 @@ import { DetectionOverlay } from "./DetectionRegions";
 export type ResultImageSource = Pick<PredictionSession, "file" | "dimensions"> | { id: string };
 
 export function ResultImageViewer({ source, zoom, onZoomChange, detections, selected, onSelect, dimensions,
-  boxesVisible, onBoxesVisibilityChange }: { source: ResultImageSource;
+  boxesVisible, onBoxesVisibilityChange, classFilter }: { source: ResultImageSource;
   zoom: number;
   onZoomChange: (zoom: number) => void;
   detections: Detection[];
@@ -19,19 +19,44 @@ export function ResultImageViewer({ source, zoom, onZoomChange, detections, sele
   dimensions?: ImageDimensions;
   boxesVisible: boolean;
   onBoxesVisibilityChange: (visible: boolean) => void;
+  classFilter: string | null;
 }) {
   const [measured, setMeasured] = useState<ImageDimensions>();
+  const viewport = useRef<HTMLDivElement>(null);
   const size = dimensions ?? measured ?? ("file" in source ? source.dimensions : undefined);
   const aligned = !!measured && !!size && measured.width === size.width && measured.height === size.height;
+  const imageWidth = size?.width;
+  const imageHeight = size?.height;
+  const box = selected === null ? undefined : detections[selected]?.box;
+  useLayoutEffect(() => {
+    const frame = viewport.current;
+    if (!frame) return;
+    const center = () => {
+      const { clientWidth, clientHeight, scrollWidth, scrollHeight } = frame;
+      const scale = imageWidth && imageHeight ? Math.min(scrollWidth / imageWidth, scrollHeight / imageHeight) : 0;
+      const x = box ? (box[0] + box[2]) / 2 - .5 : 0;
+      const y = box ? (box[1] + box[3]) / 2 - .5 : 0;
+      frame.scrollTo((scrollWidth - clientWidth) / 2 + x * scale * (imageWidth ?? 0),
+        (scrollHeight - clientHeight) / 2 + y * scale * (imageHeight ?? 0));
+    };
+    center();
+    const observer = new ResizeObserver(center);
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [box, imageWidth, imageHeight, zoom]);
   return (
       <section className="panel min-w-0 overflow-hidden" aria-label="Ảnh nhận diện">
         <div className="relative aspect-[16/11] overflow-hidden bg-paper">
-          <div className="size-full transition-transform duration-200" style={{ transform: `scale(${zoom / 100})` }}>
-            {"file" in source
-              ? <LocalImage file={source.file} alt="Lá cà chua được phân tích" onDimensions={setMeasured} />
-              : <PrivateImage id={source.id} alt="Lá cà chua được phân tích" className="size-full object-contain" onDimensions={setMeasured} />}
-            {boxesVisible && aligned && detections.length > 0 &&
-              <DetectionOverlay detections={detections} dimensions={size} selected={selected} onSelect={onSelect} />}
+          <div ref={viewport} role="group"
+            className={`absolute inset-0 [scrollbar-width:none] ${zoom > 100 ? "overflow-auto overscroll-contain" : "overflow-hidden"}`}
+            tabIndex={zoom > 100 ? 0 : undefined} aria-label="Vùng ảnh có thể cuộn khi phóng to">
+            <div className="relative" style={{ width: `${zoom}%`, height: `${zoom}%` }}>
+              {"file" in source
+                ? <LocalImage file={source.file} alt="Lá cà chua được phân tích" onDimensions={setMeasured} />
+                : <PrivateImage id={source.id} alt="Lá cà chua được phân tích" className="size-full object-contain" onDimensions={setMeasured} />}
+              {boxesVisible && aligned && detections.length > 0 &&
+                <DetectionOverlay detections={detections} dimensions={size} selected={selected} onSelect={onSelect} classFilter={classFilter} />}
+            </div>
           </div>
           {detections.length > 0 && <Button type="button" variant="secondary" className="absolute top-2 left-2 bg-white"
             aria-label="Hiện khung phát hiện" aria-pressed={boxesVisible} onClick={() => onBoxesVisibilityChange(!boxesVisible)}>
@@ -68,7 +93,7 @@ export function ResultMetadata({ result }: { result: PredictionResult }) {
             <dd className="mt-0.5 break-words text-xs text-muted">{result.model.version} · {result.model.taskType === "classification" ? "Phân loại" : "Phát hiện"}</dd>
           </div>
         </dl>
-        {result.prediction && <p className="mt-3 wrap-anywhere text-xs text-muted">Mã lớp <code>{result.prediction.className}</code>{result.detections.length > 0 && ` · Số vùng phát hiện ${result.detections.length}`}</p>}
+        {result.prediction && <p className="mt-3 wrap-anywhere text-xs text-muted">Mã lớp <code>{result.prediction.className}</code></p>}
       </section>
   );
 }

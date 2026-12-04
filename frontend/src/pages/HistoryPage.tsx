@@ -43,6 +43,7 @@ export function HistoryPage() {
   const deleteTrigger = useRef<HTMLButtonElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const catalog = useDiseases();
+  const appliedClass = catalog.data?.find((item) => item.id === filter.diseaseId);
   const hasFilters = Object.values(filter).some(Boolean);
   const history = useQuery({
     queryKey: ["private", user, "history", page, filter],
@@ -102,11 +103,11 @@ export function HistoryPage() {
           <div className="min-w-0 text-sm font-semibold">
             <label htmlFor="history-mode">Chế độ</label>
             <select id="history-mode" value={draft.mode} onChange={(event) => setDraft({ ...draft, mode: event.target.value })} className={field}>
-              <option value="">Tất cả</option><option value="mock">Mô phỏng</option><option value="model">Model</option>
+              <option value="">Tất cả</option><option value="mock">Mô phỏng</option><option value="model">Mô hình thật</option>
             </select>
           </div>
           <div className="min-w-0 text-sm font-semibold">
-            <label htmlFor="history-disease">Danh mục bệnh</label>
+            <label htmlFor="history-disease">Lớp nhận diện</label>
             <select id="history-disease" value={draft.diseaseId} onChange={(event) => setDraft({ ...draft, diseaseId: event.target.value })}
               disabled={!catalog.data} className={field}>
               <option value="">Tất cả</option>
@@ -127,6 +128,9 @@ export function HistoryPage() {
           <Button type="submit">Áp dụng bộ lọc</Button>
           <Button type="button" variant="ghost" disabled={!hasFilters && !Object.values(draft).some(Boolean)} onClick={clear}>Xóa bộ lọc</Button>
         </div>
+        {filter.diseaseId && <p className="text-xs text-secondary">{appliedClass
+          ? <>Kết quả có ít nhất một vùng thuộc lớp <strong>{appliedClass.info.displayNameVi}</strong>.</>
+          : "Kết quả có vùng thuộc lớp đã chọn."}</p>}
       </form>
       {history.data && <p role="status" className="text-sm font-semibold text-secondary">
         {history.data.total} {hasFilters ? "kết quả phù hợp" : "kết quả đã lưu"}

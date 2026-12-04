@@ -23,9 +23,23 @@ Khi cổng 5173 bận, Vite có thể chọn cổng kế tiếp. Thêm đúng or
 Máy được kiểm tra chạy macOS 26.5.1 trên Apple Silicon.
 
 - Nếu thiếu SDK portable, tải **SDK .NET 10 LTS** cho macOS Arm64 rồi kiểm tra bằng `dotnet --list-sdks`. [Trang tải chính thức của Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
-- Để chạy model thật, đặt artifact vào `backend/models/YOLO26-M_FP32.onnx`, xác minh SHA-256 và chọn `Prediction__Mode=onnx`. [Hướng dẫn khởi chạy](docs/ONNX_INTEGRATION.md)
+- Đặt artifact vào `backend/models/YOLO26-M_FP32.onnx`. ONNX là mặc định của API và frontend mặc định dùng API. [Hướng dẫn cài model](docs/ONNX_INTEGRATION.md)
 
-## Chạy giao diện
+## Chạy toàn bộ local với AI thật
+
+Khởi động Docker và stack Supabase local đã thiết lập. Cài dependency frontend, restore backend rồi chạy launcher từ thư mục gốc.
+
+```sh
+npm --prefix frontend ci
+dotnet restore backend/TomatoCare.slnx --locked-mode
+sh scripts/start-local.sh
+```
+
+Launcher dùng cấu hình local hiện có trong `.tools/phase4/local.env` nếu tệp tồn tại. Đặt `TOMATOCARE_LOCAL_ENV_FILE` để chỉ định một tệp cấu hình shell tin cậy khác, hoặc export các biến local trước khi chạy. Tệp cần có URL và khóa Supabase cùng DSN PostgreSQL của runtime role. [Thiết lập Supabase local](docs/SUPABASE_SETUP.md)
+
+Launcher in các URL sau khi API xác nhận model ready. Nếu 5173 đã có ứng dụng khác, launcher thử 5186. Ctrl+C dừng hai tiến trình ứng dụng của launcher. Xem [biến cấu hình, kiểm tra model và Studio](docs/ONNX_INTEGRATION.md).
+
+## Chạy riêng frontend
 
 ```bash
 cd frontend
@@ -57,12 +71,14 @@ Sao chép từng file `.env.example` thành `.env` trong đúng service. Fronten
 
 | Biến frontend | Mặc định | Ý nghĩa |
 |---|---|---|
-| `VITE_PREDICTION_MODE` | `mock` | Dùng `api` để gửi multipart đến backend. |
+| `VITE_PREDICTION_MODE` | `api` | Gửi multipart đến backend. Đặt `mock` khi chủ động kiểm thử giao diện mô phỏng. |
 | `VITE_API_URL` | `http://localhost:5080/api` | URL HTTP(S) gốc của API, dùng trong chế độ `api`. |
 | `VITE_MAX_UPLOAD_MB` | `5` | Giới hạn client lớn hơn 0 và tối đa 5 MiB, theo giới hạn API hiện tại. |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | bỏ trống | Cấu hình tài khoản trong API mode. |
 
 Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá khỏe, độ tin cậy thấp, rỗng, lỗi API hoặc timeout. Ở mock mode, mỗi ảnh mẫu chạy kịch bản tương ứng, còn ảnh từ thiết bị dùng kịch bản bệnh mặc định. Tải lại hoặc rời trang kết quả sẽ kết thúc phiên nhận diện. Chế độ `api` dùng kết quả backend. API trả `mode=model` chỉ sau khi chạy ONNX thật. API Development/Testing cũng có thể chạy `mode=mock`.
+
+Để chủ động chạy mock, dùng `sh scripts/start-dev.sh frontend --mock` hoặc `sh scripts/start-dev.sh api --mock`. PowerShell dùng `-Mock` cùng `-Service frontend` hoặc `-Service api`.
 
 Có thể thử nhanh bằng ba ảnh chụp JPEG và một bản làm mờ trong trang Nhận diện bệnh. Chế độ API gửi các tệp này qua cùng luồng upload với ảnh từ thiết bị. Thư viện đọc các bản ghi công khai từ backend và hiển thị trạng thái rỗng khi cơ sở dữ liệu local chưa có bản ghi.
 

@@ -47,7 +47,7 @@ Auth bắt buộc. `multipart/form-data`: gửi lại `image`, `intent` và `rec
 
 ### Lịch sử
 
-- `GET /predictions?page=1&pageSize=12&query=&mode=&diseaseId=&from=&to=`: auth, chỉ dữ liệu chính chủ. `query` tìm tên bệnh hoặc mã lớp. Ngày lọc chuyển thành mốc UTC. Mỗi dòng có `hasStoredImage`, `mode`, `diseaseName`, `modelVersion`, `status`, `taskType`, `diseaseCategory` và cờ `isLowConfidence` đã lưu từ backend.
+- `GET /predictions?page=1&pageSize=12&query=&mode=&diseaseId=&from=&to=`: auth, chỉ dữ liệu chính chủ. `query` tìm theo tên hoặc mã lớp của kết quả chính. `diseaseId` lọc theo mục danh mục được lưu trên kết quả hoặc lớp của bất kỳ vùng đã lưu nào khi mục danh mục đó đang công khai. Bộ lọc áp dụng trên server trước khi đếm và phân trang. Ngày lọc chuyển thành mốc UTC. Mỗi dòng có `hasStoredImage`, `mode`, `diseaseName`, `modelVersion`, `status`, `taskType`, `diseaseCategory` và cờ `isLowConfidence` đã lưu từ backend.
 - `GET /predictions/{id}`: metadata cho chính chủ hoặc admin.
 - `GET /predictions/{id}/report`: chính chủ, trả `{ item, result, feedback }` để mở lại báo cáo.
 - `GET /predictions/{id}/image`: chính chủ, HTTP 200 trả `{ url, expiresIn: 120 }`. URL có thời hạn ngắn.

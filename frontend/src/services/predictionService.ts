@@ -24,6 +24,8 @@ export async function predict(file: File, scenario: MockScenario, signal: AbortS
     const reason = apiProblemCode(error);
     if (reason === "model_busy") throw new Error("Model đang xử lý ảnh khác. Hãy thử lại.");
     if (reason === "model_inference_failed") throw new Error("Model tạm thời không xử lý được ảnh.");
+    if (reason === "model_missing") throw new Error("Máy chủ chưa có tệp model YOLO26-M ONNX.");
+    if (reason === "model_checksum_invalid") throw new Error("Tệp model YOLO26-M không vượt qua bước kiểm tra toàn vẹn.");
     if (reason?.startsWith("model_")) throw new Error("Model nhận diện chưa sẵn sàng.");
     if (error.response?.status === 413) throw new Error("Ảnh vượt quá giới hạn của máy chủ.");
     if (error.response?.status === 400) throw new Error("Máy chủ không đọc được ảnh đã chọn.");

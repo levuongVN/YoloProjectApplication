@@ -42,7 +42,7 @@ builder.Services.AddHttpClient<PredictionStorage>().ConfigurePrimaryHttpMessageH
     new HttpClientHandler { AllowAutoRedirect = false }).RemoveAllLoggers();
 if (supabase is not null) builder.Services.AddSingleton(supabase);
 builder.Services.AddSingleton<ImageValidator>();
-var predictionMode = builder.Configuration["Prediction:Mode"] ?? (development ? "mock" : "onnx");
+var predictionMode = builder.Configuration["Prediction:Mode"] ?? "onnx";
 if (predictionMode == "onnx") builder.Services.AddSingleton<IPredictionService, OnnxPredictionService>();
 else if (predictionMode == "mock" && development) builder.Services.AddSingleton<IPredictionService, MockPredictionService>();
 else throw new InvalidOperationException("Prediction:Mode must be onnx, or mock in Development/Testing.");
