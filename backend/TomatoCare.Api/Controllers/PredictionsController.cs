@@ -21,7 +21,7 @@ public sealed class PredictionsController(
     private static readonly Expression<Func<Prediction, HistoryItem>> History = row =>
         new HistoryItem(row.Id, row.DiseaseId, row.ModelId, row.PredictedClass, row.Confidence, row.InferenceTimeMs,
             row.Status, row.CreatedAt, row.ImagePath != null, row.Mode, row.Disease == null ? null : row.Disease.DisplayNameVi,
-            row.Model.Version);
+            row.Model.Version, row.IsLowConfidence);
 
     [HttpPost, AllowAnonymous, EnableRateLimiting("prediction")]
     [Consumes("multipart/form-data")]
@@ -70,8 +70,10 @@ public sealed class PredictionsController(
     {
         if (!storage.Available) return Problem(statusCode: 503, title: "Chưa cấu hình lưu ảnh.");
         var user = User.UserId();
-        var receipt = receipts.Read(upload.Receipt, user, upload.Intent);
-        if (receipt is null) return Problem(statusCode: 400, title: "Phiếu nhận diện đã hết hạn hoặc không hợp lệ.");
+        var receipt = receipts.Read(upload.Receipt, user, upload.Intent, out var expired);
+        if (receipt is null) return expired
+            ? SaveProblem(400, "receipt_expired", "Phiếu lưu đã hết hạn. Hãy nhận diện lại ảnh để có kết quả mới.")
+            : SaveProblem(400, "receipt_invalid", "Phiếu lưu không hợp lệ. Hãy nhận diện lại ảnh.");
         if (upload.Image!.Length > ImageValidator.MaxImageBytes)
             return Problem(statusCode: 413, title: "Ảnh vượt quá 5 MB.");
         if (await PredictionReceipts.ImageHashAsync(upload.Image, cancellation) != receipt.ImageHash)
@@ -80,11 +82,16 @@ public sealed class PredictionsController(
         {
             var result = await saved.SaveAsync(receipt, user, upload.Image);
             if (result == 200) return Ok(new { id = receipt.Id });
-            return Problem(statusCode: result, title: result == 409 ? "Phiếu đang được xử lý hoặc không còn khả dụng." : "Chưa thể lưu kết quả.");
+            return result switch
+            {
+                423 => SaveProblem(423, "save_in_progress", "Yêu cầu lưu đang được xử lý. Hãy đợi rồi thử lại."),
+                409 => SaveProblem(409, "receipt_unavailable", "Phiếu lưu không còn khả dụng. Hãy nhận diện lại ảnh."),
+                _ => SaveProblem(503, "save_unavailable", "Dịch vụ lưu ảnh tạm thời gián đoạn. Hãy thử lại."),
+            };
         }
         catch (Exception error) when (IsStorageFailure(error))
         {
-            return Problem(statusCode: 503, title: "Chưa xác nhận được việc lưu ảnh. Hãy thử lưu lại.");
+            return SaveProblem(503, "save_unavailable", "Chưa xác nhận được việc lưu ảnh. Hãy thử lưu lại.");
         }
     }
 
@@ -144,7 +151,7 @@ public sealed class PredictionsController(
         var feedback = await db.Feedbacks.AsNoTracking().Where(item => item.PredictionId == id && item.UserId == user)
             .Select(item => new FeedbackResponseData(item.IsCorrect, item.SuggestedClass, item.Comment)).SingleOrDefaultAsync(cancellation);
         var item = new HistoryItem(row.Id, row.DiseaseId, row.ModelId, row.PredictedClass, row.Confidence, row.InferenceTimeMs,
-            row.Status, row.CreatedAt, row.ImagePath != null, row.Mode, row.Disease?.DisplayNameVi, row.Model.Version);
+            row.Status, row.CreatedAt, row.ImagePath != null, row.Mode, row.Disease?.DisplayNameVi, row.Model.Version, row.IsLowConfidence);
         return Ok(new SavedPredictionDetail(item, result, feedback));
     }
 
@@ -186,6 +193,9 @@ public sealed class PredictionsController(
 
     private static bool IsStorageFailure(Exception error) =>
         error is StorageUnavailableException or HttpRequestException or OperationCanceledException;
+
+    private ObjectResult SaveProblem(int status, string code, string title) =>
+        Problem(statusCode: status, title: title, extensions: new Dictionary<string, object?> { ["code"] = code });
 }
 
 public sealed class HistoryQuery : PageQuery

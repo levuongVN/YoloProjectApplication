@@ -22,11 +22,12 @@ export default function App() {
   const location = useLocation();
   const reducedMotion = useReducedMotion();
   const [session, setSession] = useState<PredictionSession | null>(null);
-  const { session: account } = useAuth();
+  const { session: account, loading: accountLoading } = useAuth();
   const heldForLogin = location.state?.from === "/ket-qua" &&
     ["/dang-nhap", "/dang-ky", "/quen-mat-khau"].includes(location.pathname);
   const retainPrediction = location.pathname === "/ket-qua" || heldForLogin;
   const accessible = session && (!session.owner || session.owner === account?.user.id) ? session : null;
+  if (session?.owner && !accountLoading && session.owner !== account?.user.id) setSession(null);
   const main = useRef<HTMLElement>(null);
   const previousPath = useRef(location.pathname);
 

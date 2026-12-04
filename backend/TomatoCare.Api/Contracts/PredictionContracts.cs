@@ -32,7 +32,7 @@ public sealed record PredictionResponse(
 public sealed record HistoryItem(
     Guid Id, Guid? DiseaseId, Guid ModelId, string? PredictedClass, decimal? Confidence,
     int InferenceTimeMs, string Status, DateTimeOffset CreatedAt, bool HasStoredImage,
-    string Mode, string? DiseaseName, string ModelVersion);
+    string Mode, string? DiseaseName, string ModelVersion, bool IsLowConfidence);
 
 public sealed record SavedPredictionDetail(HistoryItem Item, PredictionResponse Result, FeedbackResponseData? Feedback);
 public sealed record FeedbackResponseData(bool IsCorrect, string? SuggestedClass, string? Comment);

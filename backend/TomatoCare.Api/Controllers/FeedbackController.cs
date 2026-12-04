@@ -6,6 +6,7 @@ using Npgsql;
 using TomatoCare.Api.Contracts;
 using TomatoCare.Api.Data;
 using TomatoCare.Api.Infrastructure;
+using TomatoCare.Api.Services;
 
 namespace TomatoCare.Api.Controllers;
 
@@ -25,13 +26,15 @@ public sealed class FeedbackController(TomatoCareDb db, TimeProvider clock) : Co
             return NotFound();
         if (await db.Feedbacks.AnyAsync(row => row.PredictionId == input.PredictionId, cancellation))
             return Problem(statusCode: 409, title: "Kết quả này đã có phản hồi.");
+        var proposed = input.SuggestedClass is null ? null : DiseaseCatalog.NormalizeClass(input.SuggestedClass);
+        if (!await IsPublishedAsync(proposed, cancellation)) return SuggestionUnavailable();
         var row = new Feedback
         {
             Id = Guid.NewGuid(),
             PredictionId = input.PredictionId,
             UserId = userId,
             IsCorrect = input.IsCorrect!.Value,
-            SuggestedClass = input.SuggestedClass,
+            SuggestedClass = proposed,
             Comment = input.Comment?.Trim(),
             CreatedAt = clock.GetUtcNow(),
         };
@@ -57,8 +60,10 @@ public sealed class FeedbackController(TomatoCareDb db, TimeProvider clock) : Co
         var row = await db.Feedbacks.SingleOrDefaultAsync(item =>
             item.PredictionId == predictionId && item.UserId == userId, cancellation);
         if (row is null) return NotFound();
+        var proposed = input.SuggestedClass is null ? null : DiseaseCatalog.NormalizeClass(input.SuggestedClass);
+        if (!await IsPublishedAsync(proposed, cancellation)) return SuggestionUnavailable();
         row.IsCorrect = input.IsCorrect!.Value;
-        row.SuggestedClass = input.SuggestedClass;
+        row.SuggestedClass = proposed;
         row.Comment = input.Comment?.Trim();
         await db.SaveChangesAsync(cancellation);
         return Ok(new FeedbackResponse(row.Id, row.PredictionId, row.UserId, row.IsCorrect, row.SuggestedClass, row.Comment, row.CreatedAt));
@@ -66,6 +71,13 @@ public sealed class FeedbackController(TomatoCareDb db, TimeProvider clock) : Co
 
     private Task<bool> CanReviewAsync(Guid predictionId, Guid userId, CancellationToken cancellation) =>
         db.Predictions.AnyAsync(row => row.Id == predictionId && row.UserId == userId && row.Status == "completed", cancellation);
+
+    private async Task<bool> IsPublishedAsync(string? proposed, CancellationToken cancellation) =>
+        proposed is null || await db.Diseases.AnyAsync(item => item.ClassName == proposed && item.IsPublished, cancellation);
+
+    private ObjectResult SuggestionUnavailable() =>
+        Problem(statusCode: 400, title: "Mục đề xuất đã ngừng công khai. Hãy chọn mục khác hoặc chọn Không xác định được bệnh.",
+            extensions: new Dictionary<string, object?> { ["code"] = "suggestion_unavailable" });
 
     [HttpGet("api/admin/feedbacks"), Authorize(Policy = "Admin")]
     public async Task<PageResult<FeedbackResponse>> List(

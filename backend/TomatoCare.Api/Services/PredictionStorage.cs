@@ -36,6 +36,29 @@ public sealed class PredictionStorage(HttpClient client, SupabaseSettings? setti
         if (!response.IsSuccessStatusCode) throw new StorageUnavailableException();
     }
 
+    public async Task<bool> ExistsAsync(string path, CancellationToken cancellation)
+    {
+        using var request = Request(HttpMethod.Get, $"object/info/{settings!.Bucket}/{path}");
+        using var response = await client.SendAsync(request, cancellation);
+        if (response.IsSuccessStatusCode) return true;
+        // Storage can return HTTP 400 with NoSuchKey for a missing object.
+        if (response.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.NotFound)
+        {
+            try
+            {
+                using var body = await response.Content.ReadFromJsonAsync<JsonDocument>(cancellation);
+                if (body?.RootElement.ValueKind == JsonValueKind.Object &&
+                    body.RootElement.TryGetProperty("code", out var code) &&
+                    code.ValueKind == JsonValueKind.String && code.GetString() == "NoSuchKey") return false;
+            }
+            catch (JsonException)
+            {
+                throw new StorageUnavailableException();
+            }
+        }
+        throw new StorageUnavailableException();
+    }
+
     public async Task<string> SignAsync(string path, CancellationToken cancellation)
     {
         using var request = Request(HttpMethod.Post, $"object/sign/{settings!.Bucket}/{path}");

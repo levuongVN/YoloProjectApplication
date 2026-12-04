@@ -4,6 +4,8 @@
 
 Phase 4 bổ sung tài khoản Supabase, hồ sơ, ảnh private, lịch sử và phản hồi trên chế độ API. Xem [bàn giao và kiểm thử](docs/PHASE_4.md), [thiết lập Supabase](docs/SUPABASE_SETUP.md) và [bảo mật](docs/SECURITY.md).
 
+Phase 4.1 hoàn thiện giao diện tài khoản, bộ lọc lịch sử và chọn bệnh trong phản hồi. [Bàn giao Phase 4.1](docs/PHASE_4_1.md) · [Bảo trì Storage local](docs/STORAGE_MAINTENANCE.md)
+
 ## Trạng thái môi trường đã kiểm tra
 
 | Thành phần | Yêu cầu | Máy hiện tại | Trạng thái |

@@ -6,7 +6,7 @@ export function useProfile() {
   const { session } = useAuth();
   return useQuery({
     queryKey: ["private", session?.user.id, "profile"],
-    queryFn: ({ signal }) => getProfile(signal),
+    queryFn: ({ signal }) => getProfile(signal, session?.user.id),
     enabled: !!session,
     retry: false,
   });

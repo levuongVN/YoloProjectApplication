@@ -28,6 +28,7 @@
 - Enforce ownership and Admin authorization in the .NET API even when the database connection can bypass RLS.
 - Enable RLS on exposed tables, grant least privilege and use `auth.uid()` ownership checks. Roles must come from trusted app metadata/server-side data, not editable user metadata.
 - Supabase SQL migrations in `database/supabase/migrations` own the PostgreSQL schema. ASP.NET Core supplies the verified user subject to its dedicated PostgreSQL session. Keep direct browser grants closed on business tables and use the private Storage API through .NET.
+- Bind private requests and callbacks to the initiating account. Storage maintenance uses the same prediction advisory lock as save/delete and a separate local maintenance credential.
 
 ## Frontend design reference
 

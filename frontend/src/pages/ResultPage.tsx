@@ -11,7 +11,7 @@ import { authConfigured } from "../features/auth/supabase";
 import { PredictionSummary, TopPredictions } from "../features/prediction/PredictionSummary";
 import { ResultImageViewer, ResultMetadata, type ResultImageSource } from "../features/prediction/ResultImageViewer";
 import { savePrediction, writeFeedback, type Feedback } from "../services/accountService";
-import { apiError } from "../services/apiClient";
+import { apiError, apiProblemCode, needsSignIn } from "../services/apiClient";
 import type { PredictionDraft, PredictionResult, PredictionSession } from "../types/prediction";
 
 const desktopQuery = "(min-width: 64rem)";
@@ -42,14 +42,15 @@ export function ResultPage({ session, onDraftChange, onClaim }: {
     );
   }
 
-  return <ResultReport result={session.result} source={session} live={session} onDraftChange={onDraftChange} onClaim={onClaim} />;
+  return <ResultReport key={session.intent} result={session.result} source={session} live={session} onDraftChange={onDraftChange} onClaim={onClaim} />;
 }
 
 export function ResultReport({ result, source, live, stored, onDraftChange, onClaim }: {
   result: PredictionResult; source: ResultImageSource; live?: PredictionSession;
   stored?: { id: string; feedback: Feedback | null }; onDraftChange?: (draft: PredictionDraft) => void; onClaim?: (owner: string) => void;
 }) {
-  const { session: account, loading } = useAuth();
+  const { session: account, loading, isCurrentAccount } = useAuth();
+  const accountId = account?.user.id;
   const navigate = useNavigate();
   const cache = useQueryClient();
   const desktop = useSyncExternalStore(subscribeToDesktopLayout, isDesktopLayout);
@@ -58,38 +59,41 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
     choice: stored.feedback.isCorrect ? "yes" : "no", note: stored.feedback.comment ?? "",
   } : live?.draft ?? { note: "" });
   const [suggestedClass, setSuggestedClass] = useState(stored?.feedback?.suggestedClass ?? "");
-  const [validationError, setValidationError] = useState("");
   const [knowledgeTab, setKnowledgeTab] = useState("overview");
   const save = useMutation({
-    mutationFn: savePrediction,
-    onSuccess: () => { void cache.invalidateQueries({ queryKey: ["private", account?.user.id, "history"] }); },
+    mutationKey: ["private", accountId, "save"],
+    mutationFn: ({ session, owner }: { session: PredictionSession; owner: string }) => savePrediction(session, owner),
+    onSuccess: (_, { owner }) => {
+      if (isCurrentAccount(owner)) void cache.invalidateQueries({ queryKey: ["private", owner, "history"] });
+    },
   });
   const savedId = stored?.id ?? save.data?.id;
   const send = useMutation({
-    mutationFn: ({ id, value, existing }: { id: string; value: Feedback; existing: boolean }) =>
-      writeFeedback(id, value, existing),
-    onSuccess: (feedback, { id }) => {
-      cache.setQueryData(["private", account?.user.id, "report", id], (old: object | undefined) => old && ({ ...old, feedback }));
+    mutationKey: ["private", accountId, "feedback", savedId],
+    mutationFn: ({ id, value, existing, owner }: { id: string; value: Feedback; existing: boolean; owner: string }) =>
+      writeFeedback(id, value, existing, owner),
+    onSuccess: (feedback, { id, owner }) => {
+      if (isCurrentAccount(owner)) cache.setQueryData(["private", owner, "report", id], (old: object | undefined) => old && ({ ...old, feedback }));
+    },
+    onError: (error) => {
+      if (apiProblemCode(error) === "suggestion_unavailable") void cache.invalidateQueries({ queryKey: ["disease-catalog"] });
     },
   });
   const updateDraft = (value: PredictionDraft) => { setDraft(value); onDraftChange?.(value); };
   const readyToSave = authConfigured && !!live?.intent && !!result.receipt;
+  const saveCode = apiProblemCode(save.error);
+  const requiresNewResult = saveCode === "receipt_expired" || saveCode === "receipt_unavailable" || saveCode === "receipt_invalid";
   const handleSave = () => {
-    if (!live || !readyToSave || loading || save.isPending) return;
-    if (!account) { navigate("/dang-nhap", { state: { from: "/ket-qua" } }); return; }
-    onClaim?.(account.user.id);
-    save.mutate(live);
+    if (!live || !readyToSave || loading || save.isPending || requiresNewResult) return;
+    if (!accountId) { navigate("/dang-nhap", { state: { from: "/ket-qua" } }); return; }
+    onClaim?.(accountId);
+    save.mutate({ session: live, owner: accountId });
   };
   const handleSend = () => {
-    if (!savedId || !draft.choice || !account || send.isPending) return;
-    const candidate = draft.choice === "no" ? suggestedClass.trim() : "";
-    if (candidate && !/^[a-zA-Z0-9_-]{1,100}$/.test(candidate)) {
-      setValidationError("Mã lớp chỉ gồm chữ cái Latin, số, dấu gạch ngang hoặc gạch dưới.");
-      return;
-    }
-    setValidationError("");
+    if (!savedId || !draft.choice || !accountId || send.isPending) return;
+    const candidate = draft.choice === "no" ? suggestedClass : "";
     send.mutate({ id: savedId, value: { isCorrect: draft.choice === "yes", comment: draft.note.trim() || null,
-      suggestedClass: candidate || null }, existing: !!stored?.feedback || !!send.data });
+      suggestedClass: candidate || null }, existing: !!stored?.feedback || !!send.data, owner: accountId });
   };
   const showKnowledge = result.prediction && !result.prediction.isLowConfidence && result.disease;
   const summary = <PredictionSummary result={result} />;
@@ -98,12 +102,16 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
   const metadata = <ResultMetadata result={result} />;
   const feedback = (result.prediction || readyToSave || savedId) && (
     <FeedbackDraft choice={draft.choice} note={draft.note} onChoiceChange={(choice) => updateDraft({ ...draft, choice })}
-      onNoteChange={(note) => updateDraft({ ...draft, note })} canSave={readyToSave && !loading}
+      onNoteChange={(note) => updateDraft({ ...draft, note })} canSave={readyToSave && !loading && !requiresNewResult}
       saving={save.isPending} saved={!!savedId} onSave={handleSave}
       sending={send.isPending} sent={!!stored?.feedback || !!send.data} onSend={handleSend}
-      suggestedClass={suggestedClass} onSuggestedClassChange={setSuggestedClass}
+      suggestedClass={suggestedClass} onSuggestedClassChange={(value) => { setSuggestedClass(value); if (send.isError) send.reset(); }}
       message={send.isSuccess ? "Đã lưu phản hồi." : save.isSuccess ? "Kết quả đã có trong lịch sử." : undefined}
-      error={validationError || (send.isError ? apiError(send.error) : save.isError ? apiError(save.error) : undefined)} />
+      error={send.isError ? apiError(send.error) : save.isError ? apiError(save.error) : undefined}
+      recovery={requiresNewResult ? <Button asChild variant="secondary"><Link to="/nhan-dien">Nhận diện lại ảnh</Link></Button>
+        : needsSignIn(save.error ?? send.error) ? <Button asChild variant="secondary">
+          <Link to="/dang-nhap" state={{ from: stored ? `/lich-su/${stored.id}` : "/ket-qua" }}>Đăng nhập lại</Link>
+        </Button> : undefined} />
   );
   const knowledge = showKnowledge && (
     <div className="panel min-w-0 overflow-hidden">

@@ -58,3 +58,7 @@ CLI quản lý migration và seed idempotent. EF Core ánh xạ SQL khi chạy v
 
 Phiếu gắn hash ảnh với kết quả server trong 20 phút. PostgreSQL ghi nhận lần dùng phiếu và dự đoán pending trước khi gọi Storage. Sau upload hoặc xóa, backend xác nhận trạng thái trước khi báo thành công. [Các trường hợp retry](SECURITY.md)
 
+## ADR-015 – Bảo trì Storage thủ công
+
+Bảo trì Phase 4.1 dùng dry-run mặc định, xác nhận rõ ràng và cùng khóa advisory với API. Lệnh dùng Storage API, credential local riêng và kiểm tra lại trạng thái trong transaction. [Runbook](STORAGE_MAINTENANCE.md)
+

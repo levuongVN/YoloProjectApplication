@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import { mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { chromium, expect } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 
@@ -13,6 +15,14 @@ const page = await browser.newPage({ baseURL });
 const email = `mail-${randomUUID()}@example.test`;
 const password = `Phase4-${randomUUID()}`;
 const newPassword = `Phase4-${randomUUID()}`;
+const stage = process.env.PHASE41_CAPTURE_STAGE;
+async function capture(name) {
+  if (stage !== "before" && stage !== "after") return;
+  const folder = fileURLToPath(new URL(`../../docs/screenshots/phase-4.1/${stage}/`, import.meta.url));
+  await mkdir(folder, { recursive: true });
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: `${folder}${name}.jpg`, quality: 85, animations: "disabled" });
+}
 
 async function followEmail(type) {
   let link;
@@ -38,6 +48,7 @@ try {
   await expect(page.getByText(/hãy kiểm tra email để xác nhận tài khoản/)).toBeVisible();
   await followEmail("signup");
   await expect(page.getByText("Email đã được xác nhận.")).toBeVisible();
+  await capture("email-confirmation");
   await page.getByRole("link", { name: "Mở hồ sơ" }).click();
   await expect(page.getByLabel("Họ và tên")).toHaveValue("Tài khoản email thử nghiệm");
   await page.reload();
@@ -52,6 +63,8 @@ try {
   await page.getByRole("button", { name: "Gửi liên kết đặt lại" }).click();
   await expect(page.getByText(/hãy kiểm tra email để đặt lại mật khẩu/)).toBeVisible();
   await followEmail("recovery");
+  await expect(page.getByLabel("Mật khẩu", { exact: true })).toBeVisible();
+  await capture("reset-password");
   await page.getByLabel("Mật khẩu", { exact: true }).fill(newPassword);
   await page.getByLabel("Xác nhận mật khẩu", { exact: true }).fill(newPassword);
   await page.getByRole("button", { name: "Đặt lại mật khẩu", exact: true }).click();

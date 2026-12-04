@@ -7,13 +7,13 @@ export function PrivateImage({ id, alt, className }: { id: string; alt: string; 
   const { session } = useAuth();
   const image = useQuery({
     queryKey: ["private", session?.user.id, "image", id],
-    queryFn: ({ signal }) => getImageUrl(id, signal),
+    queryFn: ({ signal }) => getImageUrl(id, signal, session?.user.id),
     enabled: !!session, staleTime: 90_000, gcTime: 0, retry: false,
   });
   if (image.data) return <img className={className} src={image.data.url} alt={alt} referrerPolicy="no-referrer" />;
   if (image.isError) return (
     <div className="grid h-full place-items-center">
-      <Button type="button" variant="ghost" onClick={() => void image.refetch()}>Tải lại ảnh</Button>
+      <Button type="button" variant="ghost" className="h-auto px-1 text-center text-xs" onClick={() => void image.refetch()}>Tải lại ảnh</Button>
     </div>
   );
   return <div role="status" className="grid h-full place-items-center text-xs text-muted">Đang tải ảnh…</div>;

@@ -62,6 +62,12 @@
 - [x] Kiểm chứng migration và quyền truy cập bằng PostgreSQL local. Hướng dẫn cấu hình [Supabase](SUPABASE_SETUP.md) và [bảo mật](SECURITY.md).
 - [ ] Xác minh và áp dụng vào project hosted do chủ dự án chọn.
 
+## Phase 4.1 – Hoàn thiện tài khoản và lịch sử
+
+- [x] Auth layout, dropdown tài khoản và hồ sơ.
+- [x] Bộ lọc và phân trang server, trạng thái độ tin cậy và combobox phản hồi.
+- [x] Xử lý phiếu hết hạn, tách cache theo tài khoản và đối soát Storage local.
+
 ## Phase 5–8
 
 - [ ] FastAPI, model thật, giao diện quản trị và các bước sau theo phạm vi từng phase.

@@ -91,6 +91,7 @@ public sealed class ApiTests
         using var admin = app.SignedClient(app.AdminId);
         var index = await user.GetFromJsonAsync<JsonElement>("/api/predictions?query=healthy");
         Assert.Equal(1, index.GetProperty("total").GetInt32());
+        Assert.False(index.GetProperty("items")[0].GetProperty("isLowConfidence").GetBoolean());
         Assert.Equal(HttpStatusCode.NotFound, (await user.GetAsync($"/api/predictions/{app.OtherPredictionId}")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await user.DeleteAsync($"/api/predictions/{app.OtherPredictionId}")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await admin.GetAsync($"/api/predictions/{app.OtherPredictionId}")).StatusCode);

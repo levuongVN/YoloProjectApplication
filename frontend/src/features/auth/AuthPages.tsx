@@ -1,10 +1,11 @@
-import { Eye, EyeOff } from "lucide-react";
+import { CircleAlert, CircleCheck, Eye, EyeOff, KeyRound, LoaderCircle, LogIn, MailCheck, MailPlus } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Button } from "../../components/ui/Button";
 import { useAuth } from "./authContext";
 import { authClient, authConfigured } from "./supabase";
+import { AuthLayout } from "./AuthLayout";
 
 const field = "min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm";
 const modes = {
@@ -14,9 +15,17 @@ const modes = {
   reset: "Đặt lại mật khẩu",
   confirm: "Xác nhận email",
 };
+const screen = {
+  login: { title: "Chào mừng trở lại", description: "Đăng nhập để mở lịch sử và lưu kết quả kiểm tra lá.", icon: LogIn },
+  register: { title: "Tạo tài khoản TomatoCare AI", description: "Dùng email để quản lý các kết quả đã lưu của bạn.", icon: MailPlus },
+  forgot: { title: "Quên mật khẩu", description: "Nhập email bạn dùng cho TomatoCare AI để nhận hướng dẫn đặt lại mật khẩu.", icon: KeyRound },
+  reset: { title: "Đặt lại mật khẩu", description: "Chọn một mật khẩu mới cho tài khoản của bạn.", icon: KeyRound },
+  confirm: { title: "Xác nhận email", description: "Xác nhận địa chỉ email để hoàn tất đăng ký.", icon: MailCheck },
+};
+export const passwordHint = "Mật khẩu cần ít nhất 8 ký tự.";
 
-export function PasswordField({ label = "Mật khẩu", name = "password", autoComplete = "new-password", minLength = 8 }: {
-  label?: string; name?: string; autoComplete?: string; minLength?: number;
+export function PasswordField({ label = "Mật khẩu", name = "password", autoComplete = "new-password", minLength = 8, describedBy }: {
+  label?: string; name?: string; autoComplete?: string; minLength?: number; describedBy?: string;
 }) {
   const [shown, setShown] = useState(false);
   const id = `auth-${name}`;
@@ -25,7 +34,7 @@ export function PasswordField({ label = "Mật khẩu", name = "password", autoC
       <label htmlFor={id} className="text-sm font-semibold">{label}</label>
       <div className="relative">
         <input id={id} name={name} required type={shown ? "text" : "password"} autoComplete={autoComplete}
-          minLength={minLength} maxLength={128} className={`${field} pr-12`} />
+          minLength={minLength} maxLength={128} aria-describedby={describedBy} className={`${field} pr-12`} />
         <Button type="button" variant="ghost" size="icon" className="absolute inset-y-0 right-0"
           aria-label={`${shown ? "Ẩn" : "Hiện"} ${label.toLowerCase()}`} aria-pressed={shown}
           onClick={() => setShown((value) => !value)}>{shown ? <EyeOff /> : <Eye />}</Button>
@@ -63,6 +72,8 @@ export function AuthPage({ mode }: { mode: keyof typeof modes }) {
   const [verified, setVerified] = useState(false);
   const callback = useRef<Promise<void> | null>(null);
   const callbackMode = mode === "confirm" || mode === "reset";
+  const params = new URLSearchParams(location.search);
+  const linkError = params.get("error_code") ?? new URLSearchParams(location.hash.slice(1)).get("error_code");
   const safeReturn = typeof location.state?.from === "string" &&
     /^(\/ket-qua|\/ho-so|\/lich-su(?:\/[0-9a-f-]+)?)$/i.test(location.state.from) ? location.state.from : "/ho-so";
 
@@ -137,17 +148,31 @@ export function AuthPage({ mode }: { mode: keyof typeof modes }) {
   }
 
   const showForm = authConfigured && (!callbackMode || mode === "reset" && verified);
+  const { title, description, icon: Icon } = screen[mode];
+  const callbackError = error || (linkError === "otp_expired" ? "Liên kết đã hết hạn." : linkError ? "Liên kết xác thực không hợp lệ." : "");
+  const needsPasswordHint = mode === "register" || mode === "reset";
   return (
-    <section className="workbench max-w-xl py-8 sm:py-12">
-      <div className="panel space-y-5 p-5 sm:p-7">
-        <h1 className="page-title">{modes[mode]}</h1>
+    <AuthLayout>
+      <div className="space-y-5">
+        <header>
+          <span className="icon-tile mb-3"><Icon className="size-5" aria-hidden="true" /></span>
+          <h1 className="page-title">{title}</h1>
+          <p className="mt-2 text-sm leading-6 text-secondary">{description}</p>
+        </header>
+        {location.state?.from === "/ket-qua" && (mode === "login" || mode === "register") &&
+          <p className="rounded-xl bg-mist p-3 text-sm text-forest">Sau khi đăng nhập, bạn sẽ quay lại kết quả để xác nhận lưu.</p>}
         {!authConfigured && <p className="text-sm text-secondary">Môi trường này chưa cấu hình tài khoản Supabase.</p>}
-        {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-alert">{error}</p>}
-        {notice && <p role="status" className="rounded-xl bg-mist p-3 text-sm text-forest">{notice}</p>}
-        {authConfigured && callbackMode && !verified && !error && (
-          <p role="status" className="text-sm text-secondary">{location.search ? "Đang kiểm tra liên kết…" : "Hãy mở liên kết trong email trên trình duyệt đã gửi yêu cầu."}</p>
+        {callbackError && <p role="alert" className="preview-enter flex gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-alert">
+          <CircleAlert className="size-4 shrink-0" aria-hidden="true" /><span>{callbackError}{callbackMode && " Hãy yêu cầu liên kết mới nếu cần."}</span></p>}
+        {notice && <div role="status" className="preview-enter flex gap-2 rounded-xl border border-green-100 bg-mist p-3 text-sm leading-6 text-forest">
+          <MailCheck className="mt-1 size-4 shrink-0" aria-hidden="true" /><p>{notice}</p></div>}
+        {authConfigured && callbackMode && !verified && !callbackError && (
+          <p role="status" className="flex gap-2 rounded-xl bg-paper p-3 text-sm leading-6 text-secondary">
+            {params.has("code") && <LoaderCircle className="mt-1 size-4 shrink-0 motion-safe:animate-spin" aria-hidden="true" />}
+            {params.has("code") ? "Đang xác minh liên kết…" : "Hãy mở liên kết trong email trên trình duyệt đã gửi yêu cầu."}</p>
         )}
-        {mode === "confirm" && verified && <><p role="status">Email đã được xác nhận.</p><Button asChild><Link to="/ho-so">Mở hồ sơ</Link></Button></>}
+        {mode === "confirm" && verified && <><p role="status" className="flex items-center gap-2 rounded-xl bg-mist p-3 text-sm font-semibold text-forest">
+          <CircleCheck className="size-5" aria-hidden="true" />Email đã được xác nhận.</p><Button asChild><Link to="/ho-so">Mở hồ sơ</Link></Button></>}
         {showForm && (
           <form onSubmit={(event) => void submit(event)} className="space-y-4">
             {mode === "register" && <label className="block space-y-1.5 text-sm font-semibold">Họ và tên
@@ -156,7 +181,9 @@ export function AuthPage({ mode }: { mode: keyof typeof modes }) {
             {mode !== "reset" && <label className="block space-y-1.5 text-sm font-semibold">Email
               <input className={field} name="email" type="email" required maxLength={254} autoComplete="email" />
             </label>}
-            {mode !== "forgot" && <PasswordField autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={mode === "login" ? 1 : 8} />}
+            {mode !== "forgot" && <PasswordField autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={mode === "login" ? 1 : 8}
+              describedBy={needsPasswordHint ? "auth-password-hint" : undefined} />}
+            {needsPasswordHint && <p id="auth-password-hint" className="text-xs text-secondary">{passwordHint}</p>}
             {(mode === "register" || mode === "reset") && <PasswordField label="Xác nhận mật khẩu" name="confirmation" />}
             <Button type="submit" className="w-full" disabled={pending || loading}>
               {pending ? "Đang xử lý…" : mode === "forgot" ? "Gửi liên kết đặt lại" : modes[mode]}
@@ -166,10 +193,11 @@ export function AuthPage({ mode }: { mode: keyof typeof modes }) {
         <nav aria-label="Tùy chọn tài khoản" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-forest">
           {mode !== "login" && <Link to="/dang-nhap" state={{ from: safeReturn }} className="underline">Đăng nhập</Link>}
           {mode !== "register" && <Link to="/dang-ky" state={{ from: safeReturn }} className="underline">Đăng ký</Link>}
-          {mode === "login" && <Link to="/quen-mat-khau" className="underline">Quên mật khẩu?</Link>}
+          {mode === "login" && <Link to="/quen-mat-khau" state={{ from: safeReturn }} className="underline">Quên mật khẩu?</Link>}
+          {mode === "reset" && !verified && <Link to="/quen-mat-khau" className="underline">Yêu cầu liên kết mới</Link>}
         </nav>
       </div>
-    </section>
+    </AuthLayout>
   );
 }
 

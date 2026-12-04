@@ -18,7 +18,9 @@ Phiếu Data Protection hết hạn sau 20 phút, chứa UUID, mã ngẫu nhiên
 
 Ghi bản ghi `pending` và dấu nhận phiếu trong cùng transaction trước khi gọi Storage. Advisory lock theo ID tuần tự hóa các thao tác ghi và xóa. Sau upload thành công, cho bản ghi sang `completed`. Nếu tiến trình hoặc phản hồi bị gián đoạn, retry dùng đường dẫn cố định, nhận ra object đã tồn tại và hoàn tất bản ghi. Lịch sử chỉ trả kết quả hoàn tất hoặc đang chờ xóa cùng trạng thái rõ ràng. Khi xóa, dữ liệu chuyển sang `deleting`, object bị xóa qua Storage API, sau đó mới xóa prediction và feedback. Bản ghi nhận phiếu ngăn lưu lại cùng phiếu đã dùng. Quản trị có thể dọn dấu nhận đã hết hạn theo lịch bảo trì database.
 
-Các dòng `pending` bị bỏ dở sau khi phiếu hết hạn vẫn chứa đường dẫn để vận hành đối soát. Khi xử lý sự cố, người vận hành dùng Storage API để xóa object tương ứng trước khi dọn dòng pending. Việc dọn tự động dài hạn và xoay vòng key ring cho cụm production cần quy trình vận hành riêng.
+Lệnh bảo trì Phase 4.1 đối soát `pending` quá hạn và `deleting` trên stack local. Mặc định dry-run. Lệnh dùng cùng khóa advisory với API và kiểm tra lại trạng thái trước khi gọi Storage. Credential bảo trì tách khỏi quyền runtime. [Runbook](STORAGE_MAINTENANCE.md)
+
+Frontend đối chiếu tài khoản đã khởi tạo request riêng tư với phiên SDK trước khi gửi JWT. Khi đổi tài khoản, cache truy vấn và mutation cũ được loại bỏ. Callback hoàn tất của phiên trước không cập nhật giao diện phiên mới. Sau xóa, history được làm mới và report cùng URL ảnh bị loại khỏi cache.
 
 ## Cấu hình và giới hạn
 

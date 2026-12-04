@@ -16,7 +16,7 @@ public sealed class SavedPredictions(TomatoCareDb db, PredictionStorage storage,
         var acquired = await LockAsync(receipt.Id, cancellation);
         try
         {
-            if (!acquired) return 409;
+            if (!acquired) return 423;
             var row = await db.Predictions.SingleOrDefaultAsync(item => item.Id == receipt.Id && item.UserId == user, cancellation);
             if (row?.Status == "completed") return 200;
             if (row?.Status == "deleting") return 409;
@@ -86,7 +86,7 @@ public sealed class SavedPredictions(TomatoCareDb db, PredictionStorage storage,
         finally { await UnlockAsync(id, acquired); }
     }
 
-    private static long LockKey(Guid id) => BinaryPrimitives.ReadInt64LittleEndian(id.ToByteArray());
+    internal static long LockKey(Guid id) => BinaryPrimitives.ReadInt64LittleEndian(id.ToByteArray());
 
     private async Task<bool> LockAsync(Guid id, CancellationToken cancellation)
     {

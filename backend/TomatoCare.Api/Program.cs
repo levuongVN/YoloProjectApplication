@@ -8,6 +8,11 @@ using TomatoCare.Api.Data;
 using TomatoCare.Api.Infrastructure;
 using TomatoCare.Api.Services;
 
+if (args.FirstOrDefault() == "storage-maintenance")
+{
+    Environment.ExitCode = await StorageMaintenance.RunAsync(args[1..]);
+    return;
+}
 var builder = WebApplication.CreateBuilder(args);
 var development = builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Testing");
 var connection = builder.Configuration.GetConnectionString("DefaultConnection");

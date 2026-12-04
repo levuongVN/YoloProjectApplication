@@ -13,13 +13,17 @@ public sealed class PredictionReceipts(IDataProtectionProvider provider, TimePro
         _protector.Protect(JsonSerializer.Serialize(new PredictionReceipt(Guid.NewGuid(), owner, intent, imageHash,
             mediaType, diseaseId, clock.GetUtcNow().AddMinutes(20), result with { Receipt = null, Disease = null })));
 
-    public PredictionReceipt? Read(string value, Guid owner, Guid intent)
+    public PredictionReceipt? Read(string value, Guid owner, Guid intent) => Read(value, owner, intent, out _);
+
+    public PredictionReceipt? Read(string value, Guid owner, Guid intent, out bool expired)
     {
+        expired = false;
         try
         {
             var ticket = JsonSerializer.Deserialize<PredictionReceipt>(_protector.Unprotect(value));
-            return ticket is not null && ticket.ExpiresAt > clock.GetUtcNow() && ticket.Intent == intent &&
-                (ticket.Owner is null || ticket.Owner == owner) ? ticket : null;
+            if (ticket is null || ticket.Intent != intent || ticket.Owner is { } knownOwner && knownOwner != owner) return null;
+            expired = ticket.ExpiresAt <= clock.GetUtcNow();
+            return expired ? null : ticket;
         }
         catch (Exception error) when (error is CryptographicException or JsonException or FormatException)
         {

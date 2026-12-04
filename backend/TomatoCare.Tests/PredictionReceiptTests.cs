@@ -36,7 +36,10 @@ public sealed class PredictionReceiptTests
         var receipt = receiptService.Issue(null, intent, "photo", "image/jpeg", null, Report);
         Assert.NotNull(receiptService.Read(receipt, user, intent));
         clock.Now = clock.Now.AddMinutes(20);
-        Assert.Null(receiptService.Read(receipt, user, intent));
+        Assert.Null(receiptService.Read(receipt, user, intent, out var expired));
+        Assert.True(expired);
+        Assert.Null(receiptService.Read(receipt, user, Guid.NewGuid(), out var wrongIntentExpired));
+        Assert.False(wrongIntentExpired);
     }
 
     private sealed class TestClock : TimeProvider

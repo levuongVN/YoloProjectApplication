@@ -40,11 +40,11 @@ Frontend dùng cùng schema runtime `frontend/src/types/prediction.ts` cho mock 
 
 ### `POST /predictions/save`
 
-Auth bắt buộc. `multipart/form-data`: gửi lại `image`, `intent` và `receipt` cùng phiên. API kiểm chữ ký, thời hạn và hash của ảnh. HTTP 200 trả `{ id }` sau khi ảnh và kết quả đã lưu, bao gồm retry của một lần lưu đã thành công. Phiếu hết hạn hoặc ảnh sai trả 400. Phiếu đã xóa, trùng khác chủ hoặc đang xử lý trả 409. Storage gián đoạn trả 503 và có thể thử lại.
+Auth bắt buộc. `multipart/form-data`: gửi lại `image`, `intent` và `receipt` cùng phiên. API kiểm chữ ký, thời hạn và hash của ảnh. HTTP 200 trả `{ id }` sau khi ảnh và kết quả đã lưu, bao gồm retry. HTTP 400 trả `receipt_expired` với phiếu quá hạn hoặc `receipt_invalid` với phiếu không hợp lệ. Ảnh sai cũng trả 400. Phiếu đã dùng rồi xóa hoặc trùng khác chủ trả 409 `receipt_unavailable`. Nếu thao tác đang giữ khóa, API trả 423 `save_in_progress`. Storage gián đoạn trả 503 `save_unavailable` và có thể thử lại.
 
 ### Lịch sử
 
-- `GET /predictions?page=1&pageSize=12&query=&mode=&diseaseId=&from=&to=`: auth, chỉ dữ liệu chính chủ. `mode` chấp nhận `mock` hoặc `model`. Mỗi dòng có `hasStoredImage`, `mode`, `diseaseName`, `modelVersion` và trạng thái.
+- `GET /predictions?page=1&pageSize=12&query=&mode=&diseaseId=&from=&to=`: auth, chỉ dữ liệu chính chủ. `query` tìm tên bệnh hoặc mã lớp. Ngày lọc chuyển thành mốc UTC. Mỗi dòng có `hasStoredImage`, `mode`, `diseaseName`, `modelVersion`, `status` và `isLowConfidence` đã lưu từ backend.
 - `GET /predictions/{id}`: metadata cho chính chủ hoặc admin.
 - `GET /predictions/{id}/report`: chính chủ, trả `{ item, result, feedback }` để mở lại báo cáo.
 - `GET /predictions/{id}/image`: chính chủ, HTTP 200 trả `{ url, expiresIn: 120 }`. URL có thời hạn ngắn.
@@ -61,6 +61,7 @@ Auth bắt buộc. `multipart/form-data`: gửi lại `image`, `intent` và `rec
 
 - `POST /feedbacks`: auth, prediction đã lưu thuộc chính chủ; `{ predictionId, isCorrect, suggestedClass?, comment? }`. Một phản hồi mỗi kết quả, gửi trùng trả 409.
 - `PUT /feedbacks/{predictionId}`: chính chủ cập nhật phản hồi đã có bằng `{ isCorrect, suggestedClass?, comment? }`.
+- `suggestedClass` nhận mã của mục đang công khai hoặc `null` khi chưa xác định. Nếu mục ngừng công khai, API trả HTTP 400 với `code=suggestion_unavailable`.
 - `GET /admin/feedbacks`: Admin, phân trang/lọc.
 - `GET /users/me`, `PUT /users/me`: auth; DTO update không có role.
 - `GET /admin/dashboard?period=30d&mode=mock`: Admin, hỗ trợ `7d`, `30d`, `90d`. `mode` tùy chọn. Trả tổng số kết quả đã lưu, chuỗi đếm theo ngày UTC, số lần theo class và phân bố mock/model trong `byMode`.
