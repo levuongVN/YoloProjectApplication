@@ -15,7 +15,7 @@ erDiagram
   PROFILES { uuid id PK, text full_name, text avatar_url, text role, timestamptz created_at, timestamptz updated_at }
   DISEASES { uuid id PK, text class_name UK, text display_name_vi, text display_name_en, text category, text description, text[] symptoms, text[] causes, text[] conditions, text[] treatment, text[] prevention, text image_url, jsonb reference_sources, boolean is_published }
   AI_MODELS { uuid id PK, text model_name, text version, text task_type, jsonb metrics, boolean is_active, timestamptz created_at }
-  PREDICTIONS { uuid id PK, uuid user_id FK, uuid disease_id FK, uuid model_id FK, text image_path, text predicted_class, numeric confidence, jsonb top_predictions, jsonb detections, integer inference_time_ms, text mode, boolean is_low_confidence, text status, timestamptz created_at }
+  PREDICTIONS { uuid id PK, uuid user_id FK, uuid disease_id FK, uuid model_id FK, text image_path, text predicted_class, numeric confidence, jsonb top_predictions, jsonb detections, integer image_width, integer image_height, integer inference_time_ms, text mode, boolean is_low_confidence, text status, timestamptz created_at }
   FEEDBACKS { uuid id PK, uuid prediction_id FK, uuid user_id FK, boolean is_correct, text suggested_class, text comment, timestamptz created_at }
   PREDICTION_RECEIPTS { uuid id PK, uuid user_id FK, timestamptz expires_at }
 ```
@@ -39,14 +39,14 @@ Index dự kiến: prediction `(user_id, created_at desc)`, `(disease_id, create
 - `profiles`: login của backend đọc hồ sơ theo subject và quyền admin đã lưu, cập nhật cột hồ sơ của chính chủ.
 - `diseases`: backend phục vụ bản ghi công khai cho khách. Ghi hoặc đọc bản nháp qua backend Admin.
 - `predictions` và `feedbacks`: RLS áp dụng subject xác minh từ JWT do backend đặt trên phiên Npgsql; API kiểm tra riêng quyền sở hữu.
-- `ai_models`: runtime đọc metadata cần cho kết quả và quản trị. Seed model mock có metrics rỗng.
+- `ai_models`: runtime đọc metadata cần cho kết quả và quản trị. Model mock giữ metrics rỗng. YOLO26-M có metadata artifact và đánh giá offline trong `metrics`.
 - Role admin lấy từ dữ liệu tin cậy/app metadata do server quản lý, không lấy từ `user_metadata` có thể tự sửa.
 
 Supabase từ 2026 không còn tự expose bảng mới ra Data API trong mọi cấu hình. Migration Phase 4 phải explicit `GRANT` đúng operations bên cạnh RLS. Storage dùng bucket private `prediction-images`, path `{user_id}/{prediction_id}/original.ext`, policy ownership trên `storage.objects`; signed URL ngắn hạn do backend cấp.
 
 ## Migration
 
-Phase 3 có mapping EF Core cho các bảng, khóa ngoại truy vấn và index dự kiến. Mapping backend liên kết `user_id` với `profiles.id`, đại diện cho UUID người dùng trong `auth.users`. Tạo profile, ràng buộc với `auth.users`, migration và xử lý xóa tài khoản sẽ được kiểm chứng cùng Supabase ở Phase 4. API không tự tạo schema khi khởi động.
+Áp dụng migration theo thứ tự bằng Supabase CLI local. API ánh xạ schema có sẵn qua EF Core. Phase 5 thêm hai chiều ảnh đã xoay EXIF, giữ null cho lịch sử cũ. Cột `detections` giữ JSON đầy đủ của từng vùng.
 
-Phase 4 sẽ dùng Supabase CLI hiện hành để tạo migration, chạy local database, pgTAP test RLS và advisors trước khi áp dụng project thật. Không có migration giả trong Phase 1 vì chưa có Supabase CLI/project local để kiểm chứng.
+Migration Phase 5 đăng ký `YOLO26-M / fp32-500087cc5768 / detection` một lần. Luồng lưu tra đúng model name, version và task type. Readiness đến từ native session của instance API. Danh mục thêm `leaf_miner`, `leaf_mold`, `mosaic_virus` và `spider_mites`. Giữ `tomato_yellow_leaf_curl_virus` để tương thích lịch sử và giữ mục Bacterial Spot để tra cứu. Role và RLS Phase 4 tiếp tục áp dụng.
 

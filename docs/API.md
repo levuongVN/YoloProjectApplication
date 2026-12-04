@@ -25,7 +25,7 @@ Response `200`:
 }
 ```
 
-`400` invalid image, `413` too large, `429` rate limited, `502/504` AI unavailable/timeout. Classification không trả bounding box giả.
+`400` ảnh không hợp lệ, `413` quá dung lượng, `429` vượt rate limit hoặc `model_busy` khi hết slot ONNX. `503` kèm mã lỗi model (`model_missing`, `model_unreadable`, `model_checksum_invalid`, `model_tensor_mismatch`, `model_metadata_mismatch`, `model_runtime_unavailable`, `model_inference_failed`). `504 model_timeout` khi hết deadline inference. Classification trả mảng detections rỗng.
 
 API giải mã JPEG, PNG và WebP tĩnh với giới hạn 20 MP. Mock qua API trả `id=null` và `inferenceTimeMs=0` ở bước xem trước. Trường `disease` lấy mục đã công khai theo class chuẩn hóa. Mã chưa ánh xạ hoặc chưa công khai trả `null`.
 
@@ -35,16 +35,19 @@ Frontend dùng cùng schema runtime `frontend/src/types/prediction.ts` cho mock 
 - `prediction` là `null` khi dịch vụ xử lý xong nhưng không tìm thấy kết quả phù hợp. Khi `isLowConfidence=true`, màn hình hiện hướng dẫn chụp lại và ẩn thông tin bệnh.
 - Confidence nằm trong `[0,1]`. `topPredictions` có tối đa ba mục và `displayName` là tùy chọn. `inferenceTimeMs` không âm.
 - `disease` là `null` hoặc object gồm `displayNameVi`, `displayNameEn`, `description`, các mảng chuỗi `symptoms`, `causes`, `treatment`, `prevention` và `referenceSources` gồm `{ title, url }` với URL HTTP(S). Backend chỉ trả nội dung đã duyệt.
-- Mỗi `detection` có dạng `{ className, confidence, box: [x1, y1, x2, y2] }` với tọa độ chuẩn hóa theo chiều rộng/chiều cao ảnh. UI Phase 2 hiển thị số vùng, giữ tọa độ để mở rộng lớp phủ trên ảnh sau khi tích hợp model.
+- YOLO26-M trả `mode=model`, `model={name:"YOLO26-M",version:"fp32-500087cc5768",taskType:"detection"}`, `imageWidth` và `imageHeight` sau khi định hướng EXIF. `inferenceTimeMs` chỉ đo native ONNX run. Lịch sử dùng mili giây nguyên.
+- Mỗi detection có `classId` (0–8), `className` chuẩn, `confidence`, `box: [x1, y1, x2, y2]`, cùng `displayNameVi` và `category`. Tọa độ chuẩn hóa [0,1] theo ảnh gốc đã định hướng, điểm gốc trên trái. Tối đa 300 bbox.
+- Summary chọn vùng ngoài Healthy có confidence cao nhất, hoặc vùng Healthy cao nhất nếu chỉ có lớp Healthy. `topPredictions` gồm tối đa ba lớp khác nhau, lấy confidence cao nhất của từng lớp. Nếu không phát hiện vùng đạt ngưỡng, cả hai mảng rỗng, `prediction` và `disease` là null, mode vẫn là model.
+- Các field bổ sung là tùy chọn trong báo cáo cũ. Frontend kiểm tra shape và kích thước ảnh trước khi gắn lớp phủ.
 - UI gửi `saveResult=false`. Hết thời gian chờ Axios sau 40 giây hoặc HTTP 504 được hiển thị dưới dạng timeout. Tệp xem trước thuộc trạng thái React.
 
 ### `POST /predictions/save`
 
-Auth bắt buộc. `multipart/form-data`: gửi lại `image`, `intent` và `receipt` cùng phiên. API kiểm chữ ký, thời hạn và hash của ảnh. HTTP 200 trả `{ id }` sau khi ảnh và kết quả đã lưu, bao gồm retry. HTTP 400 trả `receipt_expired` với phiếu quá hạn hoặc `receipt_invalid` với phiếu không hợp lệ. Ảnh sai cũng trả 400. Phiếu đã dùng rồi xóa hoặc trùng khác chủ trả 409 `receipt_unavailable`. Nếu thao tác đang giữ khóa, API trả 423 `save_in_progress`. Storage gián đoạn trả 503 `save_unavailable` và có thể thử lại.
+Auth bắt buộc. `multipart/form-data`: gửi lại `image`, `intent` và `receipt` cùng phiên. API kiểm chữ ký, thời hạn và hash của ảnh. Giới hạn receipt là 128 KiB, ảnh 5 MiB, tổng request 6 MiB. Phiếu lưu đầy đủ tối đa 300 detections. HTTP 200 trả `{ id }` sau khi ảnh và kết quả đã lưu, bao gồm retry. HTTP 400 trả `receipt_expired` với phiếu quá hạn hoặc `receipt_invalid` với phiếu không hợp lệ. Ảnh sai cũng trả 400. Phiếu đã dùng rồi xóa hoặc trùng khác chủ trả 409 `receipt_unavailable`. Nếu thao tác đang giữ khóa, API trả 423 `save_in_progress`. Storage gián đoạn trả 503 `save_unavailable` và có thể thử lại.
 
 ### Lịch sử
 
-- `GET /predictions?page=1&pageSize=12&query=&mode=&diseaseId=&from=&to=`: auth, chỉ dữ liệu chính chủ. `query` tìm tên bệnh hoặc mã lớp. Ngày lọc chuyển thành mốc UTC. Mỗi dòng có `hasStoredImage`, `mode`, `diseaseName`, `modelVersion`, `status` và `isLowConfidence` đã lưu từ backend.
+- `GET /predictions?page=1&pageSize=12&query=&mode=&diseaseId=&from=&to=`: auth, chỉ dữ liệu chính chủ. `query` tìm tên bệnh hoặc mã lớp. Ngày lọc chuyển thành mốc UTC. Mỗi dòng có `hasStoredImage`, `mode`, `diseaseName`, `modelVersion`, `status`, `taskType`, `diseaseCategory` và cờ `isLowConfidence` đã lưu từ backend.
 - `GET /predictions/{id}`: metadata cho chính chủ hoặc admin.
 - `GET /predictions/{id}/report`: chính chủ, trả `{ item, result, feedback }` để mở lại báo cáo.
 - `GET /predictions/{id}/image`: chính chủ, HTTP 200 trả `{ url, expiresIn: 120 }`. URL có thời hạn ngắn.
@@ -66,30 +69,6 @@ Auth bắt buộc. `multipart/form-data`: gửi lại `image`, `intent` và `rec
 - `GET /users/me`, `PUT /users/me`: auth; DTO update không có role.
 - `GET /admin/dashboard?period=30d&mode=mock`: Admin, hỗ trợ `7d`, `30d`, `90d`. `mode` tùy chọn. Trả tổng số kết quả đã lưu, chuỗi đếm theo ngày UTC, số lần theo class và phân bố mock/model trong `byMode`.
 - `GET /admin/users`, `GET /admin/models`: Admin.
-- `GET /health`: liveness của API; không lộ secret.
+- `GET /health`: HTTP 200 khi API đang chạy. Các trường `predictionMode`, `modelLoaded`, `modelReady`, `model` và `failureCode` phân biệt readiness của ONNX với liveness của API.
 
-## AI service nội bộ
-
-Các danh sách API phân trang trả `{ items, page, pageSize, total }`, với `pageSize` tối đa 100.
-
-- `GET /health`
-- `GET /model/info`
-- `POST /predict` multipart field `image`
-
-Response chuẩn:
-
-```json
-{
-  "model_name": "string",
-  "model_version": "string",
-  "task_type": "classification",
-  "predicted_class": "string",
-  "confidence": 0.87,
-  "top_predictions": [{ "class_name": "string", "confidence": 0.87 }],
-  "inference_time_ms": 148,
-  "detections": []
-}
-```
-
-API phải có `X-Correlation-ID`, cancellation token, timeout cấu hình và không public AI service ra Internet.
-
+Các danh sách phân trang trả `{ items, page, pageSize, total }` với `pageSize` tối đa 100.

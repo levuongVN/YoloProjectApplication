@@ -5,8 +5,10 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TomatoCare.Api.Data;
+using TomatoCare.Api.Contracts;
 using TomatoCare.Api.Infrastructure;
 using TomatoCare.Api.Services;
+using TomatoCare.Api.Services.Onnx;
 
 if (args.FirstOrDefault() == "storage-maintenance")
 {
@@ -40,7 +42,10 @@ builder.Services.AddHttpClient<PredictionStorage>().ConfigurePrimaryHttpMessageH
     new HttpClientHandler { AllowAutoRedirect = false }).RemoveAllLoggers();
 if (supabase is not null) builder.Services.AddSingleton(supabase);
 builder.Services.AddSingleton<ImageValidator>();
-builder.Services.AddSingleton<IPredictionService, MockPredictionService>();
+var predictionMode = builder.Configuration["Prediction:Mode"] ?? (development ? "mock" : "onnx");
+if (predictionMode == "onnx") builder.Services.AddSingleton<IPredictionService, OnnxPredictionService>();
+else if (predictionMode == "mock" && development) builder.Services.AddSingleton<IPredictionService, MockPredictionService>();
+else throw new InvalidOperationException("Prediction:Mode must be onnx, or mock in Development/Testing.");
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddTomatoCareAuth(builder.Configuration, supabase);
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
@@ -58,7 +63,11 @@ builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 });
 builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = context =>
     context.ProblemDetails.Extensions["traceId"] = context.HttpContext.TraceIdentifier);
-builder.Services.Configure<FormOptions>(options => options.MultipartBodyLengthLimit = ImageValidator.MaxRequestBytes);
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = ImageValidator.MaxRequestBytes;
+    options.ValueLengthLimit = SavePredictionUpload.MaxReceiptCharacters;
+});
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = ImageValidator.MaxRequestBytes);
 builder.Services.AddOpenApi(options => options.AddDocumentTransformer<BearerOpenApi>());
 var origins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ??
@@ -90,6 +99,7 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+var onnx = app.Services.GetRequiredService<IPredictionService>() as OnnxPredictionService;
 app.Use(async (context, next) =>
 {
     context.Response.Headers["X-Correlation-ID"] = context.TraceIdentifier;
@@ -114,7 +124,8 @@ if (development)
     app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "TomatoCare API v1"));
 }
 
-app.MapGet("/api/health", () => TypedResults.Ok(new { status = "ok" })).WithTags("Health");
+app.MapGet("/api/health", () => TypedResults.Ok(onnx?.Health ??
+    new PredictionHealth("ok", "mock", false, false, null, null))).WithTags("Health");
 app.MapControllers();
 app.Run();
 

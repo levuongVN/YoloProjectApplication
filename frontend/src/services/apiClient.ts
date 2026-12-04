@@ -35,7 +35,8 @@ export function apiError(error: unknown) {
     if (error.response?.status === 403) return "Bạn không có quyền thực hiện thao tác này.";
     if (error.response?.status === 404) return "Dữ liệu này không còn khả dụng.";
     const title = error.response?.data?.title;
-    if (typeof title === "string" && (error.response!.status < 500 || apiProblemCode(error) === "save_unavailable")) return title;
+    const code = apiProblemCode(error);
+    if (typeof title === "string" && (error.response!.status < 500 || code === "save_unavailable" || code?.startsWith("model_"))) return title;
   }
   return "Chưa thể hoàn tất thao tác. Vui lòng thử lại.";
 }

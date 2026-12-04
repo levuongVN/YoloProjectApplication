@@ -1,7 +1,7 @@
 import axios from "axios";
 import { env } from "../config/env";
 import { predictionResponse } from "../types/prediction";
-import { apiClient } from "./apiClient";
+import { apiClient, apiProblemCode } from "./apiClient";
 import { mockPredict, type MockScenario } from "./mockPredictionService";
 
 export async function predict(file: File, scenario: MockScenario, signal: AbortSignal, intent?: string) {
@@ -21,6 +21,10 @@ export async function predict(file: File, scenario: MockScenario, signal: AbortS
     if (["ECONNABORTED", "ETIMEDOUT"].includes(error.code ?? "") || error.response?.status === 504) {
       throw new Error("Quá thời gian xử lý ảnh. Vui lòng thử lại.");
     }
+    const reason = apiProblemCode(error);
+    if (reason === "model_busy") throw new Error("Model đang xử lý ảnh khác. Hãy thử lại.");
+    if (reason === "model_inference_failed") throw new Error("Model tạm thời không xử lý được ảnh.");
+    if (reason?.startsWith("model_")) throw new Error("Model nhận diện chưa sẵn sàng.");
     if (error.response?.status === 413) throw new Error("Ảnh vượt quá giới hạn của máy chủ.");
     if (error.response?.status === 400) throw new Error("Máy chủ không đọc được ảnh đã chọn.");
     if (error.response?.status === 429) throw new Error("Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.");

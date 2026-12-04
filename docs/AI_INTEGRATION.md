@@ -1,35 +1,11 @@
 # Tích hợp AI
 
-Hiện chưa có `best.pt`. Giao diện dùng mock adapter có nhãn rõ ràng; không khẳng định đó là kết quả model.
+React gửi multipart qua ASP.NET Core .NET 10. `IPredictionService` chọn `OnnxPredictionService` hoặc `MockPredictionService` theo cấu hình backend. ONNX Runtime CPU nạp YOLO26-M FP32 khi API khởi động và tái sử dụng session. Python phục vụ mục đích nghiên cứu và chạy reference độc lập.
 
-## Thiết kế service
+Inference trả raw candidates đã lọc, chạy NMS và quy đổi sang bbox theo ảnh gốc. Ứng dụng chọn vùng ngoài Healthy có confidence cao nhất để tóm tắt. Nếu chỉ còn vùng Healthy, báo cáo hiển thị trạng thái lá khỏe cho vùng được phát hiện. Ảnh không có bbox đạt chính sách vẫn nhận báo cáo `mode=model` với danh sách rỗng.
 
-`PredictionService` là interface với hai implementation: `MockPredictionService` và `YoloPredictionService`. Factory chọn bằng `PREDICTION_MODE=mock|model`. Model được load đúng một lần trong FastAPI lifespan, không load theo request. Một semaphore giới hạn inference đồng thời.
+Biến `VITE_PREDICTION_MODE` điều khiển nguồn gọi của trình duyệt. `Prediction__Mode` điều khiển bộ suy luận trên API. Readiness xác nhận phiên native đã nạp và warm-up. Báo cáo lưu cả model identity và detections để mở lại trực tiếp từ PostgreSQL và Storage.
 
-Biến cấu hình dự kiến:
-
-```text
-PREDICTION_MODE=mock
-MODEL_PATH=./models/best.pt
-MODEL_VERSION=unassigned
-DEVICE=auto
-IMAGE_SIZE=640
-CONFIDENCE_THRESHOLD=0.65
-MAX_UPLOAD_MB=5
-MAX_CONCURRENT_INFERENCES=1
-```
-
-`DEVICE=auto` chọn CUDA/MPS nếu đã kiểm thử, nếu không dùng CPU. Service đọc `model.task` và `model.names`; không hardcode class index. Classification trả top-k; detection trả danh sách box thực từ model. Không tạo box cho classification.
-
-## Khi nhận model thật
-
-1. Đặt weight vào `ai-service/models/best.pt` (bị Git ignore) và ghi checksum ngoài Git.
-2. Dùng Python 3.11+ tạo `.venv`, cài version đã pin.
-3. Inspect task, names, input size và metadata training.
-4. Chạy ảnh đối chứng từ notebook; so sánh preprocessing và output.
-5. Benchmark CPU/GPU, memory, warm-up và concurrency.
-6. Chuyển `PREDICTION_MODE=model`, kiểm thử `/health`, `/model/info`, `/predict` và integration backend.
-7. Chỉ cập nhật model active sau khi metadata/metrics được phê duyệt.
-
-Thông tin độ tin cậy của một ảnh không phải accuracy của model. Ngưỡng low-confidence là cấu hình sản phẩm và cần hiệu chỉnh từ validation set.
-
+- [Cài đặt, contract tensor và vận hành](ONNX_INTEGRATION.md)
+- [Model card và thông số đánh giá offline](MODEL_CARD.md)
+- [Kiểm thử tương đồng với Ultralytics](MODEL_PARITY_REPORT.md)

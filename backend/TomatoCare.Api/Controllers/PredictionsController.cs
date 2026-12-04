@@ -21,7 +21,7 @@ public sealed class PredictionsController(
     private static readonly Expression<Func<Prediction, HistoryItem>> History = row =>
         new HistoryItem(row.Id, row.DiseaseId, row.ModelId, row.PredictedClass, row.Confidence, row.InferenceTimeMs,
             row.Status, row.CreatedAt, row.ImagePath != null, row.Mode, row.Disease == null ? null : row.Disease.DisplayNameVi,
-            row.Model.Version, row.IsLowConfidence);
+            row.Model.Version, row.IsLowConfidence, row.Model.TaskType, row.Disease == null ? null : row.Disease.Category);
 
     [HttpPost, AllowAnonymous, EnableRateLimiting("prediction")]
     [Consumes("multipart/form-data")]
@@ -29,6 +29,8 @@ public sealed class PredictionsController(
     [ProducesResponseType<ValidationProblemDetails>(400)]
     [ProducesResponseType<ProblemDetails>(413)]
     [ProducesResponseType<ProblemDetails>(429)]
+    [ProducesResponseType<ProblemDetails>(503)]
+    [ProducesResponseType<ProblemDetails>(504)]
     public async Task<ActionResult<PredictionResponse>> Predict(
         [FromForm] PredictionUpload upload, CancellationToken cancellation)
     {
@@ -53,7 +55,13 @@ public sealed class PredictionsController(
         if (failure == 429) return Problem(statusCode: 429, title: "Bộ xử lý ảnh đang bận. Vui lòng thử lại.");
 
         using var stream = image.OpenReadStream();
-        var result = await predictionService.PredictAsync(stream, cancellation);
+        PredictionResponse result;
+        try { result = await predictionService.PredictAsync(stream, cancellation); }
+        catch (PredictionFailure error)
+        {
+            return Problem(statusCode: error.Status, title: error.Message,
+                extensions: new Dictionary<string, object?> { ["code"] = error.Code });
+        }
         var disease = result.Prediction is null ? null : await catalog.GetPublishedAsync(result.Prediction.ClassName, cancellation);
         result = result with { Disease = disease?.Info };
         if (!storage.Available || upload.Intent is not Guid intent || intent == Guid.Empty)
@@ -147,11 +155,13 @@ public sealed class PredictionsController(
             ? new PredictionCandidate(name, (double)confidence, row.IsLowConfidence) : null;
         var result = new PredictionResponse(row.Id, row.Mode, new(row.Model.ModelName, row.Model.Version, row.Model.TaskType),
             prediction, JsonSerializer.Deserialize<TopPrediction[]>(row.TopPredictions) ?? [], row.InferenceTimeMs,
-            disease?.Info, JsonSerializer.Deserialize<Detection[]>(row.Detections) ?? []);
+            disease?.Info, JsonSerializer.Deserialize<Detection[]>(row.Detections) ?? [],
+            ImageWidth: row.ImageWidth, ImageHeight: row.ImageHeight);
         var feedback = await db.Feedbacks.AsNoTracking().Where(item => item.PredictionId == id && item.UserId == user)
             .Select(item => new FeedbackResponseData(item.IsCorrect, item.SuggestedClass, item.Comment)).SingleOrDefaultAsync(cancellation);
         var item = new HistoryItem(row.Id, row.DiseaseId, row.ModelId, row.PredictedClass, row.Confidence, row.InferenceTimeMs,
-            row.Status, row.CreatedAt, row.ImagePath != null, row.Mode, row.Disease?.DisplayNameVi, row.Model.Version, row.IsLowConfidence);
+            row.Status, row.CreatedAt, row.ImagePath != null, row.Mode, row.Disease?.DisplayNameVi, row.Model.Version,
+            row.IsLowConfidence, row.Model.TaskType, row.Disease?.Category);
         return Ok(new SavedPredictionDetail(item, result, feedback));
     }
 

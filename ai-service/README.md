@@ -1,4 +1,3 @@
-# AI service scaffold
+# Host suy luận
 
-FastAPI implementation is scheduled for Phase 5. Use Python 3.11+ and create `.venv` inside this directory. Python 3.8.20 on the current machine is intentionally not used because modern PyTorch/Ultralytics support must be verified and pinned before installation.
-
+Phase 5 chạy YOLO26-M qua ONNX Runtime CPU trong ASP.NET Core. Các công cụ Python chỉ dùng để tái tạo reference và đối chiếu bounding box. Xem [hướng dẫn tích hợp](../docs/ONNX_INTEGRATION.md) và [báo cáo parity](../docs/MODEL_PARITY_REPORT.md).

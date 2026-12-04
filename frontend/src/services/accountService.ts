@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { env } from "../config/env";
-import { predictionResponse, type PredictionSession } from "../types/prediction";
+import { detectionCategory, predictionResponse, type PredictionSession } from "../types/prediction";
 import { apiClient } from "./apiClient";
 
 const profile = z.object({
@@ -12,6 +12,7 @@ const historyItem = z.object({
   confidence: z.number().min(0).max(1).nullable(), modelVersion: z.string(),
   mode: z.enum(["mock", "model"]), createdAt: z.iso.datetime({ offset: true }),
   status: z.enum(["completed", "deleting"]), hasStoredImage: z.boolean(), isLowConfidence: z.boolean(),
+  taskType: predictionResponse.shape.model.shape.taskType.nullish(), diseaseCategory: detectionCategory.nullish(),
 });
 const historyPage = z.object({
   items: z.array(historyItem), page: z.number(), pageSize: z.number(), total: z.number(),

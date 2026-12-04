@@ -39,6 +39,7 @@ public sealed class SavedPredictions(TomatoCareDb db, PredictionStorage storage,
                     Mode = result.Mode, InferenceTimeMs = (int)Math.Round(result.InferenceTimeMs),
                     TopPredictions = JsonSerializer.Serialize(result.TopPredictions),
                     Detections = JsonSerializer.Serialize(result.Detections),
+                    ImageWidth = result.ImageWidth, ImageHeight = result.ImageHeight,
                     Status = "pending", CreatedAt = clock.GetUtcNow(),
                 };
                 db.ReceiptClaims.Add(new ReceiptClaim { Id = row.Id, UserId = user, ExpiresAt = receipt.ExpiresAt });

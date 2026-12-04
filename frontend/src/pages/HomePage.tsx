@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Camera, Cpu, Info, Layers, Leaf, ScanLine, Server, Stethoscope } from "lucide-react";
+import { ArrowRight, BookOpen, Camera, Cpu, Database, Info, Layers, Leaf, ScanLine, Server, Stethoscope } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "../components/ui/Button";
 import { Skeleton } from "../components/ui/Skeleton";
@@ -6,21 +6,25 @@ import { env } from "../config/env";
 import { DiseaseCard } from "../features/disease-library/DiseaseCard";
 import { LazyLeafInspector } from "../features/leaf-inspector/LazyLeafInspector";
 import { useDiseases } from "../hooks/useDiseases";
+import { usePredictionHealth } from "../hooks/usePredictionHealth";
 
 const steps = [
   { icon: Camera, title: "Tải hoặc chụp ảnh lá", description: "Chọn một lá rõ nét trong ảnh JPEG, PNG hoặc WebP. Giữ lá ở giữa khung hình." },
   { icon: Cpu, title: "Phân tích ảnh", description: "Hệ thống kiểm tra ảnh và chuẩn hóa kết quả để bạn có thể xem lớp dự đoán và độ tin cậy." },
-  { icon: Stethoscope, title: "Đọc kết quả", description: "Xem các khả năng hàng đầu, hướng dẫn chụp lại khi tín hiệu yếu và kiến thức có nguồn." },
-];
-
-const architecture = [
-  { icon: Layers, title: "React Frontend", status: "Đã triển khai", description: "Chọn ảnh, đọc báo cáo và tra cứu thư viện." },
-  { icon: Server, title: "ASP.NET Core API", status: "Đã triển khai", description: "Kiểm tra ảnh và trả kết quả theo hợp đồng API." },
-  { icon: Cpu, title: "FastAPI AI Service", status: "Dự kiến", description: "Chạy suy luận khi model YOLO đã sẵn sàng tích hợp." },
+  { icon: Stethoscope, title: "Đọc kết quả", description: "Xem những vùng được phát hiện và đối chiếu với kiến thức có nguồn." },
 ];
 
 export function HomePage() {
   const catalog = useDiseases();
+  const health = usePredictionHealth().data;
+  const activeModel = health?.modelReady && health.modelLoaded ? health.model : null;
+  const simulated = env.mode === "mock" || health?.predictionMode === "mock";
+  const architecture = [
+    { icon: Layers, title: "React Frontend", description: "Chọn ảnh, đọc báo cáo và tra cứu thư viện." },
+    { icon: Server, title: "ASP.NET Core + ONNX Runtime", status: activeModel ? `${activeModel.name} đang sẵn sàng` : undefined,
+      description: "API kiểm tra ảnh và chạy Object Detection trực tiếp qua ONNX Runtime khi model sẵn sàng." },
+    { icon: Database, title: "Supabase", description: "Xác thực tài khoản, lưu lịch sử PostgreSQL và quản lý ảnh riêng tư." },
+  ];
   return (
     <div className="space-y-10 pb-12 sm:space-y-15 sm:pb-16">
       <section className="botanical-hero border-b border-green-950/10">
@@ -33,7 +37,10 @@ export function HomePage() {
               <Button asChild size="lg"><Link to="/nhan-dien"><ScanLine />Bắt đầu nhận diện</Link></Button>
               <Button asChild size="lg" variant="secondary"><Link to="/thu-vien-benh"><BookOpen />Xem thư viện bệnh</Link></Button>
             </div>
-            <p className="flex items-start gap-2 text-sm leading-6 text-muted"><Info className="mt-1 size-4 shrink-0" aria-hidden="true" />{env.mode === "mock" ? "Giao diện đang chạy mô phỏng. Model thật đang được đánh giá." : "Chế độ API dùng kết quả từ máy chủ. Mỗi báo cáo cho biết model và chế độ đã xử lý ảnh."}</p>
+            <p className="flex items-start gap-2 text-sm leading-6 text-muted"><Info className="mt-1 size-4 shrink-0" aria-hidden="true" />{simulated
+              ? "Chế độ mô phỏng – chưa sử dụng AI thật." : activeModel
+                ? `${activeModel.name} đang sẵn sàng phát hiện vùng trên ảnh qua API.`
+                : "Trạng thái sẵn sàng của model sẽ hiển thị sau khi API xác nhận."}</p>
           </div>
           <LazyLeafInspector compact />
         </div>
@@ -71,19 +78,18 @@ export function HomePage() {
       <section className="shell">
         <div className="panel p-5 sm:p-7">
           <h2 className="section-title">Kiến trúc hệ thống</h2>
-          <p className="mt-2 leading-7 text-secondary">Từ giao diện nhận ảnh đến API nghiệp vụ và dịch vụ nhận diện.</p>
+          <p className="mt-2 leading-7 text-secondary">React gửi ảnh đến API .NET. Khi lưu kết quả, API kết nối PostgreSQL và Storage riêng tư.</p>
           <ol className="mt-5 grid gap-4 md:grid-cols-3 md:gap-8">
             {architecture.map(({ icon: Icon, title, description, status }, index) => (
               <li key={title} className="relative rounded-xl border border-line bg-paper p-4">
                 <span className="icon-tile"><Icon className="size-5" aria-hidden="true" /></span>
                 {index < architecture.length - 1 && <ArrowRight className="absolute top-1/2 -right-6 hidden size-5 -translate-y-1/2 text-forest md:block" aria-hidden="true" />}
                 <h3 className="mt-3 text-sm font-bold">{title}</h3>
-                <p className="mt-1 text-xs font-semibold text-forest">{status}</p>
+                {status && <p className="mt-1 text-xs font-semibold text-forest">{status}</p>}
                 <p className="mt-1.5 text-sm leading-6 text-secondary">{description}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-4 text-sm text-muted">Supabase dự kiến hỗ trợ dữ liệu và xác thực.</p>
         </div>
       </section>
 

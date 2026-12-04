@@ -9,7 +9,9 @@ export function DiseaseArtwork({ disease, fit = "cover" }: { disease: CatalogDis
   const url = disease.imageUrl ?? getDiseasePhoto(disease.className)?.url;
   if (url) return <img src={url} alt={`Ảnh tham khảo: ${disease.info.displayNameVi}`} loading="lazy" decoding="async" className={`size-full ${fit === "contain" ? "object-contain" : "object-cover"}`} />;
   if (disease.visual) return <LeafIllustration type={disease.visual} decorative />;
-  return <div className="grid size-full place-items-center text-forest"><Leaf className="size-10" aria-hidden="true" /></div>;
+  return <div className="flex size-full flex-col items-center justify-center gap-1 p-2 text-center text-xs font-semibold text-forest">
+    <Leaf className="size-8" aria-hidden="true" /><span>Minh họa</span>
+  </div>;
 }
 
 export function DiseaseCard({ disease, onSelect }: { disease: CatalogDisease; onSelect?: (trigger: HTMLButtonElement) => void }) {

@@ -10,7 +10,6 @@
 - [x] Tạo quy tắc agent, README, env examples và tài liệu.
 - [x] Tạo scaffold monorepo có nội dung thực tế.
 - [x] Tạo ASP.NET Core API và project test dùng .NET 10.
-- [ ] Tạo Python environment AI (blocker: Python 3.8.20; thực hiện ở Phase 5 với 3.11+).
 
 ## Phase 2 – Frontend
 
@@ -53,7 +52,7 @@
 - [x] JWT Supabase qua JWKS và policy phân quyền dựa trên hồ sơ trong database.
 - [x] 12 test backend qua TestServer và kiểm tra dịch SQL bằng Npgsql. Smoke test HTTP với PNG hợp lệ đã xác minh Swagger, CORS và schema Zod của frontend.
 - [ ] Xác minh Supabase Auth/PostgreSQL, migration và thao tác private Storage trên project thật (Phase 4).
-- [ ] Đổi implementation nhận diện từ mock sang FastAPI (Phase 5).
+- [x] Chọn implementation ONNX trực tiếp trong ASP.NET Core ở Phase 5.
 
 ## Phase 4 – Supabase
 
@@ -68,7 +67,10 @@
 - [x] Bộ lọc và phân trang server, trạng thái độ tin cậy và combobox phản hồi.
 - [x] Xử lý phiếu hết hạn, tách cache theo tài khoản và đối soát Storage local.
 
-## Phase 5–8
+## Phase 5 – YOLO26-M Object Detection
 
-- [ ] FastAPI, model thật, giao diện quản trị và các bước sau theo phạm vi từng phase.
+- [x] Model chính thức và phiên ONNX Runtime CPU dùng chung.
+- [x] Hợp đồng detection, registry và catalog, lưu toàn bộ vùng vào lịch sử.
+- [x] Overlay SVG, chọn vùng, zoom, kiến thức theo vùng và tương thích classification.
+- Xem [bàn giao Phase 5](PHASE_5.md) và [đối chiếu parity](MODEL_PARITY_REPORT.md).
 

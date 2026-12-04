@@ -1,10 +1,12 @@
 # TomatoCare AI
 
-Ứng dụng web hỗ trợ nhận diện bệnh trên lá cà chua từ ảnh. Frontend Phase 2.2 dùng Be Vietnam Pro, có thư viện ảnh bệnh có nguồn và mô hình lá 3D minh họa tương tác. Backend .NET 10 Phase 3 cung cấp API mô phỏng trên localhost.
+Ứng dụng web hỗ trợ nhận diện bệnh trên lá cà chua từ ảnh. Frontend Phase 2.2 dùng Be Vietnam Pro, có thư viện ảnh bệnh có nguồn và mô hình lá 3D minh họa tương tác. Backend .NET 10 chạy YOLO26-M FP32 Object Detection qua ONNX Runtime trên CPU.
 
 Phase 4 bổ sung tài khoản Supabase, hồ sơ, ảnh private, lịch sử và phản hồi trên chế độ API. Xem [bàn giao và kiểm thử](docs/PHASE_4.md), [thiết lập Supabase](docs/SUPABASE_SETUP.md) và [bảo mật](docs/SECURITY.md).
 
 Phase 4.1 hoàn thiện giao diện tài khoản, bộ lọc lịch sử và chọn bệnh trong phản hồi. [Bàn giao Phase 4.1](docs/PHASE_4_1.md) · [Bảo trì Storage local](docs/STORAGE_MAINTENANCE.md)
+
+Phase 5 nối nhận diện thật với phiên đăng nhập, lưu ảnh và lịch sử. [Bàn giao](docs/PHASE_5.md) · [Cài model](docs/ONNX_INTEGRATION.md) · [Model card](docs/MODEL_CARD.md) · [Parity](docs/MODEL_PARITY_REPORT.md)
 
 ## Trạng thái môi trường đã kiểm tra
 
@@ -13,15 +15,15 @@ Phase 4.1 hoàn thiện giao diện tài khoản, bộ lọc lịch sử và ch�
 | Node.js | phiên bản được Vite hỗ trợ | 26.5.0 | Sẵn sàng |
 | npm | đi cùng Node.js | 11.17.0 | Sẵn sàng |
 | .NET SDK | 10 LTS | 8.0.417 và 9.0.305 trong PATH | Script có thể dùng SDK 10 tại `.tools/dotnet/dotnet` |
-| Python | 3.11+ khuyến nghị | 3.8.20 | Cần nâng cấp trước Phase 5 |
+| Python | Chỉ dùng cho parity | 3.12 trong môi trường nghiên cứu riêng | Tùy chọn |
 | Git | hiện đại | 2.51.1 | Sẵn sàng |
 
-Khi kiểm tra ngày 04/12/2026, cổng 5173 đang được một tiến trình Node khác sử dụng; Vite sẽ tự chọn cổng kế tiếp nếu chạy mà không giải phóng cổng. Cổng 5080 và 8000 đang trống.
+Khi cổng 5173 bận, Vite có thể chọn cổng kế tiếp. Thêm đúng origin của frontend vào cấu hình CORS của API.
 
 Máy được kiểm tra chạy macOS 26.5.1 trên Apple Silicon.
 
 - Nếu thiếu SDK portable, tải **SDK .NET 10 LTS** cho macOS Arm64 rồi kiểm tra bằng `dotnet --list-sdks`. [Trang tải chính thức của Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
-- Phase 5: chọn bản Python tương thích với phiên bản PyTorch và Ultralytics sẽ pin. Có thể dùng Python 3.11+ qua pyenv hoặc trình cài macOS; kiểm tra đúng interpreter bằng `python3 --version` trước khi chạy `python3 -m venv .venv` trong `ai-service/`. [Python cho macOS](https://www.python.org/downloads/macos/)
+- Để chạy model thật, đặt artifact vào `backend/models/YOLO26-M_FP32.onnx`, xác minh SHA-256 và chọn `Prediction__Mode=onnx`. [Hướng dẫn khởi chạy](docs/ONNX_INTEGRATION.md)
 
 ## Chạy giao diện
 
@@ -44,11 +46,10 @@ npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-## Các service dự kiến
+## Dịch vụ local
 
 - Frontend: `http://localhost:5173`
 - Backend: `http://localhost:5080`, chạy bằng `sh scripts/start-dev.sh api`. Swagger ở `/swagger`. [Hướng dẫn backend](backend/README.md)
-- AI service: `http://127.0.0.1:8000` (hợp đồng và cấu hình mẫu, triển khai ở Phase 5)
 
 ## Cấu hình
 
@@ -61,7 +62,7 @@ Sao chép từng file `.env.example` thành `.env` trong đúng service. Fronten
 | `VITE_MAX_UPLOAD_MB` | `5` | Giới hạn client lớn hơn 0 và tối đa 5 MiB, theo giới hạn API hiện tại. |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | bỏ trống | Cấu hình tài khoản trong API mode. |
 
-Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá khỏe, độ tin cậy thấp, rỗng, lỗi API hoặc timeout. Ở mock mode, mỗi ảnh mẫu chạy kịch bản tương ứng, còn ảnh từ thiết bị dùng kịch bản bệnh mặc định. Tải lại hoặc rời trang kết quả sẽ kết thúc phiên nhận diện. Chế độ `api` cần backend thực hiện đúng contract và cho phép origin của Vite.
+Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá khỏe, độ tin cậy thấp, rỗng, lỗi API hoặc timeout. Ở mock mode, mỗi ảnh mẫu chạy kịch bản tương ứng, còn ảnh từ thiết bị dùng kịch bản bệnh mặc định. Tải lại hoặc rời trang kết quả sẽ kết thúc phiên nhận diện. Chế độ `api` dùng kết quả backend. API trả `mode=model` chỉ sau khi chạy ONNX thật. API Development/Testing cũng có thể chạy `mode=mock`.
 
 Có thể thử nhanh bằng ba ảnh chụp JPEG và một bản làm mờ trong trang Nhận diện bệnh. Chế độ API gửi các tệp này qua cùng luồng upload với ảnh từ thiết bị. Thư viện đọc các bản ghi công khai từ backend và hiển thị trạng thái rỗng khi cơ sở dữ liệu local chưa có bản ghi.
 

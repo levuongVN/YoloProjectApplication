@@ -1,26 +1,42 @@
-import { Clock3, SlidersHorizontal, ZoomIn, ZoomOut } from "lucide-react";
+import { Clock3, ScanLine, SlidersHorizontal, ZoomIn, ZoomOut } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../components/ui/Button";
 import { LocalImage, type ImageDimensions } from "../../components/ui/LocalImage";
 import { formatFileSize } from "../../lib/utils";
-import type { PredictionResult, PredictionSession } from "../../types/prediction";
+import type { Detection, PredictionResult, PredictionSession } from "../../types/prediction";
 import { PrivateImage } from "./PrivateImage";
+import { DetectionOverlay } from "./DetectionRegions";
 
 export type ResultImageSource = Pick<PredictionSession, "file" | "dimensions"> | { id: string };
 
-export function ResultImageViewer({ source, zoom, onZoomChange }: { source: ResultImageSource;
+export function ResultImageViewer({ source, zoom, onZoomChange, detections, selected, onSelect, dimensions,
+  boxesVisible, onBoxesVisibilityChange }: { source: ResultImageSource;
   zoom: number;
   onZoomChange: (zoom: number) => void;
+  detections: Detection[];
+  selected: number | null;
+  onSelect: (index: number) => void;
+  dimensions?: ImageDimensions;
+  boxesVisible: boolean;
+  onBoxesVisibilityChange: (visible: boolean) => void;
 }) {
-  const [measured, setMeasured] = useState<ImageDimensions | undefined>("file" in source ? source.dimensions : undefined);
+  const [measured, setMeasured] = useState<ImageDimensions>();
+  const size = dimensions ?? measured ?? ("file" in source ? source.dimensions : undefined);
+  const aligned = !!measured && !!size && measured.width === size.width && measured.height === size.height;
   return (
       <section className="panel min-w-0 overflow-hidden" aria-label="Ảnh nhận diện">
         <div className="relative aspect-[16/11] overflow-hidden bg-paper">
           <div className="size-full transition-transform duration-200" style={{ transform: `scale(${zoom / 100})` }}>
             {"file" in source
               ? <LocalImage file={source.file} alt="Lá cà chua được phân tích" onDimensions={setMeasured} />
-              : <PrivateImage id={source.id} alt="Lá cà chua được phân tích" className="size-full object-contain" />}
+              : <PrivateImage id={source.id} alt="Lá cà chua được phân tích" className="size-full object-contain" onDimensions={setMeasured} />}
+            {boxesVisible && aligned && detections.length > 0 &&
+              <DetectionOverlay detections={detections} dimensions={size} selected={selected} onSelect={onSelect} />}
           </div>
+          {detections.length > 0 && <Button type="button" variant="secondary" className="absolute top-2 left-2 bg-white"
+            aria-label="Hiện khung phát hiện" aria-pressed={boxesVisible} onClick={() => onBoxesVisibilityChange(!boxesVisible)}>
+            <ScanLine />{boxesVisible ? "Ẩn khung" : "Hiện khung"}
+          </Button>}
           <div className="absolute right-2 bottom-2 flex items-center gap-1 rounded-lg border border-line bg-white p-1 shadow-sm" role="group" aria-label="Thu phóng ảnh">
             <Button type="button" variant="ghost" size="icon" aria-label="Phóng to ảnh" disabled={zoom >= 250} onClick={() => onZoomChange(zoom + 25)}><ZoomIn /></Button>
             <Button type="button" variant="ghost" size="icon" aria-label="Thu nhỏ ảnh" disabled={zoom <= 100} onClick={() => onZoomChange(zoom - 25)}><ZoomOut /></Button>
@@ -29,7 +45,9 @@ export function ResultImageViewer({ source, zoom, onZoomChange }: { source: Resu
         </div>
         <div className="border-t border-line px-4 py-3">
           <p className="break-all text-sm font-semibold">{"file" in source ? source.file.name : "Ảnh đã lưu"}</p>
-          {"file" in source && <p className="mt-1 text-sm text-muted">{formatFileSize(source.file.size)}{measured && ` · ${measured.width} × ${measured.height} px`}</p>}
+          <p className="mt-1 text-sm text-muted">{("file" in source) && formatFileSize(source.file.size)}
+            {size && `${"file" in source ? " · " : ""}${size.width} × ${size.height} px`}</p>
+          {measured && !aligned && detections.length > 0 && <p role="status" className="mt-1 text-sm text-alert">Kích thước ảnh khác kết quả đã phân tích. Khung phát hiện đang được ẩn.</p>}
         </div>
       </section>
   );

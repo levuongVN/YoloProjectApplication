@@ -99,6 +99,8 @@ public sealed class Prediction
     public decimal? Confidence { get; set; }
     public string TopPredictions { get; set; } = "[]";
     public string Detections { get; set; } = "[]";
+    public int? ImageWidth { get; set; }
+    public int? ImageHeight { get; set; }
     public int InferenceTimeMs { get; set; }
     public string Mode { get; set; } = "mock";
     public bool IsLowConfidence { get; set; }

@@ -13,7 +13,7 @@ const catalogRow = z.object({
   conditions: z.array(z.string()),
   info: predictionResponse.shape.disease.unwrap(),
 });
-const categoryLabels = {
+export const categoryLabels = {
   fungal: "Nấm", oomycete: "Nấm giả", bacterial: "Vi khuẩn", viral: "Virus",
   healthy: "Khỏe mạnh", pest: "Sâu hại", other: "Khác",
 } as const;

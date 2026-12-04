@@ -9,6 +9,7 @@ import { useAuth } from "../features/auth/authContext";
 import { loadSample, type SampleImage } from "../features/prediction/sampleImages";
 import { SamplePicker } from "../features/prediction/SamplePicker";
 import { usePrediction } from "../hooks/usePrediction";
+import { usePredictionHealth } from "../hooks/usePredictionHealth";
 import { formatFileSize } from "../lib/utils";
 import { mockScenarios, type MockScenario } from "../services/mockPredictionService";
 import type { PredictionSession } from "../types/prediction";
@@ -38,6 +39,8 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
   const [dragging, setDragging] = useState(false);
   const [sampleLoading, setSampleLoading] = useState(false);
   const mutation = usePrediction();
+  const health = usePredictionHealth().data;
+  const model = health?.modelReady && health.modelLoaded ? health.model : null;
 
   useEffect(() => () => { sampleRequest.current?.abort(); }, []);
 
@@ -112,7 +115,8 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
 
   return (
     <div className="workbench space-y-6 py-8 sm:py-10">
-      {isMock && <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber-700" aria-hidden="true" /><p><strong>Chế độ mô phỏng – chưa sử dụng AI thật.</strong> Kết quả dùng để kiểm thử quy trình nhận diện.</p></div>}
+      {(isMock || health?.predictionMode === "mock") && <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber-700" aria-hidden="true" /><p><strong>Chế độ mô phỏng – chưa sử dụng AI thật.</strong> Kết quả dùng để kiểm thử quy trình nhận diện.</p></div>}
+      {model && <p className="flex items-center gap-2 text-sm text-forest"><ScanLine className="size-4" aria-hidden="true" />{model.name} · Phát hiện vùng trên ảnh qua ONNX Runtime</p>}
       <header>
         <h1 className="page-title">Nhận diện bệnh trên lá cà chua</h1>
         <p className="mt-2 leading-7 text-secondary">Tải ảnh chụp rõ nét một chiếc lá hoặc chọn ảnh mẫu bên dưới để thử.</p>

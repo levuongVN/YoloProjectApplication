@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;
@@ -19,6 +20,9 @@ public sealed class ApiTests
         using var health = await client.GetAsync("/api/health");
         Assert.Equal(HttpStatusCode.OK, health.StatusCode);
         Assert.True(health.Headers.Contains("X-Correlation-ID"));
+        var status = await health.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal("mock", status.GetProperty("predictionMode").GetString());
+        Assert.False(status.GetProperty("modelReady").GetBoolean());
         using var swagger = await client.GetAsync("/swagger/index.html");
         Assert.Equal(HttpStatusCode.OK, swagger.StatusCode);
         using var document = JsonDocument.Parse(await client.GetStringAsync("/openapi/v1.json"));
@@ -29,6 +33,36 @@ public sealed class ApiTests
             .GetProperty("Bearer").GetProperty("scheme").GetString());
         Assert.True(paths.GetProperty("/api/admin/dashboard").GetProperty("get").GetProperty("security")[0]
             .TryGetProperty("Bearer", out _));
+    }
+
+    [Theory]
+    [InlineData(false, "model_missing")]
+    [InlineData(true, "model_checksum_invalid")]
+    public async Task UnavailableOnnxArtifactLeavesApiLiveAndDoesNotReturnMock(bool createInvalidFile, string code)
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"tomatocare-{Guid.NewGuid():N}.onnx");
+        try
+        {
+            if (createInvalidFile) await File.WriteAllBytesAsync(path, [1, 2, 3]);
+            using var baseline = new ApiFactory();
+            using var app = baseline.WithWebHostBuilder(builder =>
+            {
+                builder.UseSetting("Prediction:Mode", "onnx");
+                builder.UseSetting("Prediction:ModelPath", path);
+            });
+            using var client = app.CreateClient();
+            var health = await client.GetFromJsonAsync<JsonElement>("/api/health");
+            Assert.Equal("onnx", health.GetProperty("predictionMode").GetString());
+            Assert.False(health.GetProperty("modelLoaded").GetBoolean());
+            Assert.False(health.GetProperty("modelReady").GetBoolean());
+            Assert.Equal(code, health.GetProperty("failureCode").GetString());
+            Assert.DoesNotContain(path, health.GetRawText());
+            using var form = ImageForm(MakeImage(SKEncodedImageFormat.Png));
+            using var result = await client.PostAsync("/api/predictions", form);
+            Assert.Equal(HttpStatusCode.ServiceUnavailable, result.StatusCode);
+            Assert.Equal(code, (await result.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("code").GetString());
+        }
+        finally { File.Delete(path); }
     }
 
     [Theory]

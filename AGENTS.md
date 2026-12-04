@@ -3,7 +3,7 @@
 ## Workspace
 
 - This directory is the single monorepo root. Never create a nested `YoloProjectApplication` or a second Git repository.
-- Keep frontend, backend, AI service, SQL, documentation, tests and scripts inside this workspace.
+- Keep frontend, backend, model tooling, SQL, documentation, tests and scripts inside this workspace.
 - Reuse existing files and preserve working code and user changes.
 - Use relative paths in code, scripts and documentation. Never commit secrets, `.env` files, model weights or machine-specific paths.
 
@@ -11,8 +11,8 @@
 
 - Frontend: React, Vite, TypeScript, Tailwind CSS, shadcn/ui Radix components adapted to project tokens, React Router, Axios, TanStack Query, Lucide, Recharts and Motion.
 - Backend: ASP.NET Core Web API on .NET 10 LTS, EF Core, Npgsql, REST, OpenAPI/Swagger and Supabase-compatible JWT validation.
-- AI service: Python, FastAPI, Uvicorn, PyTorch and Ultralytics. Read model location from `MODEL_PATH`; never substitute or download a model without approval.
-- Runtime flow: React -> .NET API -> FastAPI. The browser must not call the AI service directly.
+- AI: ASP.NET Core runs the official YOLO26-M FP32 artifact through Microsoft ONNX Runtime CPU. Validate artifact identity and tensor metadata at startup. Python and Ultralytics are optional parity tools.
+- Runtime flow: React -> .NET API + ONNX Runtime. Production defaults to ONNX and fails closed if the model is unavailable.
 - Supabase provides PostgreSQL, Auth and private Storage. Never expose a service-role/secret key in frontend code.
 - Keep the architecture layered but pragmatic. Do not add Kubernetes, Redis, queues or unrelated infrastructure.
 
@@ -42,5 +42,5 @@
 - After each phase, run the relevant build, lint and tests. Never claim completion while known errors remain.
 - Frontend checks: `npm ci`, `npm run lint`, `npm run build`, `npm test`, and `npm run test:e2e` with Chromium.
 - Maintain `README.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/API.md`, `docs/AI_INTEGRATION.md`, `docs/TASKS.md` and `docs/DECISIONS.md`.
-- Local defaults: frontend 5173, backend HTTP 5080, AI service 8000 bound to localhost. Document any fallback port.
+- Local defaults: frontend 5173, backend HTTP 5080 bound to localhost. Document any fallback port.
 

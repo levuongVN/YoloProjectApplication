@@ -1,12 +1,12 @@
 # Architecture Decision Records
 
-## ADR-001 – Modular monolith trước microservices
+## ADR-001 – Modular monolith trước microservices (cập nhật ở ADR-016)
 
 Chọn một .NET API làm ranh giới nghiệp vụ và một FastAPI process riêng chỉ vì runtime AI khác biệt. Cách này dễ giải thích, deploy và debug cho đồ án cá nhân; chưa cần queue/Redis/Kubernetes.
 
 ## ADR-002 – Contract ổn định giữa mock và model
 
-Frontend nhận cùng response dù AI classification hay detection. Mock trả `mode=mock`; UI luôn hiển thị banner mô phỏng. Khi thay `best.pt`, frontend không cần sửa luồng.
+Frontend nhận cùng response dù AI classification hay detection. Mock trả `mode=mock`; UI luôn hiển thị banner mô phỏng. Phase 5 mở rộng hợp đồng với bbox theo ảnh gốc và metadata model, đồng thời đọc được báo cáo cũ.
 
 ## ADR-003 – Backend sở hữu nghiệp vụ và dữ liệu
 
@@ -22,7 +22,7 @@ Giao diện dùng nền giấy sáng, đường viền thực vật, typography 
 
 ## ADR-006 – Chờ đúng runtime thay vì scaffold sai framework
 
-Máy hiện có .NET 9 và Python 3.8. Không tạo project nhắm sai target rồi nâng cấp mơ hồ. Phase 1 tạo contract/cấu trúc/env; Phase 3 tạo project bằng .NET 10 và Phase 5 dùng Python 3.11+.
+Máy hiện có .NET 9 và Python 3.8. Không tạo project nhắm sai target rồi nâng cấp mơ hồ. Phase 1 tạo contract/cấu trúc/env; Phase 3 tạo project bằng .NET 10 và Phase 5 chạy inference trực tiếp trong .NET. Python chỉ phục vụ parity.
 
 ## ADR-007 – Giữ phiên nhận diện trong bộ nhớ
 
@@ -62,3 +62,7 @@ Phiếu gắn hash ảnh với kết quả server trong 20 phút. PostgreSQL ghi
 
 Bảo trì Phase 4.1 dùng dry-run mặc định, xác nhận rõ ràng và cùng khóa advisory với API. Lệnh dùng Storage API, credential local riêng và kiểm tra lại trạng thái trong transaction. [Runbook](STORAGE_MAINTENANCE.md)
 
+
+## ADR-016 – ONNX Runtime nằm trong ASP.NET Core
+
+YOLO26-M FP32 chạy trực tiếp trên một native session CPU của .NET. Release gắn với SHA-256 và thứ tự lớp đã đăng ký. API giữ schema chung và dữ liệu mock cũ. Tách mức sẵn sàng của model khỏi liveness của API. Session giữ slot inference cho đến khi native code đã thoát. Bbox lưu theo ảnh gốc đã định hướng và dùng lại khi xem lịch sử.

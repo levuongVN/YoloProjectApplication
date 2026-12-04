@@ -1,6 +1,6 @@
 # Nguồn ảnh lá cà chua
 
-Ảnh được lưu trong `frontend/src/assets/photos/`. Các bản dùng trên web được đổi kích thước tối đa 960 px ở cạnh dài và nén JPEG. Thẻ thư viện cắt theo khung hiển thị. Dialog giữ tỷ lệ ảnh gốc và cung cấp nguồn. Các ảnh chỉ phục vụ tra cứu và kiểm tra luồng giao diện. Dataset huấn luyện và tập đánh giá độc lập không tham gia bước này.
+Ảnh được lưu trong `frontend/src/assets/photos/`. Các bản dùng trên web được đổi kích thước tối đa 960 px ở cạnh dài và nén JPEG. Thẻ thư viện cắt theo khung hiển thị. Dialog giữ tỷ lệ ảnh gốc và cung cấp nguồn. Các ảnh chỉ phục vụ tra cứu và kiểm tra luồng giao diện. Phase 5 gửi các ảnh này qua ONNX thật trong bộ screenshot và dùng ảnh Validation riêng cho parity. Bbox và nhãn trong ảnh chụp là output của model, có thể khác nhãn nguồn. Các mục catalog mới chưa có ảnh chụp dùng minh họa có nhãn.
 
 | Tệp | Nhãn | Tác giả và nguồn | Giấy phép |
 |---|---|---|---|

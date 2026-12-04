@@ -2,6 +2,12 @@ using TomatoCare.Api.Contracts;
 
 namespace TomatoCare.Api.Services;
 
+internal sealed class PredictionFailure(int status, string code, string title) : Exception(title)
+{
+    public int Status { get; } = status;
+    public string Code { get; } = code;
+}
+
 public interface IPredictionService
 {
     Task<PredictionResponse> PredictAsync(Stream image, CancellationToken cancellation);

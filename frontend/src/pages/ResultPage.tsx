@@ -8,10 +8,12 @@ import { MockBadge } from "../components/ui/MockBadge";
 import { FeedbackDraft } from "../features/prediction/FeedbackDraft";
 import { useAuth } from "../features/auth/authContext";
 import { authConfigured } from "../features/auth/supabase";
+import { DetectionRegions } from "../features/prediction/DetectionRegions";
 import { PredictionSummary, TopPredictions } from "../features/prediction/PredictionSummary";
 import { ResultImageViewer, ResultMetadata, type ResultImageSource } from "../features/prediction/ResultImageViewer";
 import { savePrediction, writeFeedback, type Feedback } from "../services/accountService";
 import { apiError, apiProblemCode, needsSignIn } from "../services/apiClient";
+import { useDiseases } from "../hooks/useDiseases";
 import type { PredictionDraft, PredictionResult, PredictionSession } from "../types/prediction";
 
 const desktopQuery = "(min-width: 64rem)";
@@ -55,6 +57,8 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
   const cache = useQueryClient();
   const desktop = useSyncExternalStore(subscribeToDesktopLayout, isDesktopLayout);
   const [zoom, setZoom] = useState(100);
+  const [boxesVisible, setBoxesVisible] = useState(true);
+  const [selected, setSelected] = useState<number | null>(null);
   const [draft, setDraft] = useState<PredictionDraft>(() => stored?.feedback ? {
     choice: stored.feedback.isCorrect ? "yes" : "no", note: stored.feedback.comment ?? "",
   } : live?.draft ?? { note: "" });
@@ -95,10 +99,21 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
     send.mutate({ id: savedId, value: { isCorrect: draft.choice === "yes", comment: draft.note.trim() || null,
       suggestedClass: candidate || null }, existing: !!stored?.feedback || !!send.data, owner: accountId });
   };
-  const showKnowledge = result.prediction && !result.prediction.isLowConfidence && result.disease;
+  const detection = result.model.taskType === "detection";
+  const catalog = useDiseases(detection && result.detections.length > 0);
+  const selectedRegion = selected === null ? undefined : result.detections[selected];
+  const selectedDisease = catalog.data?.find((item) => item.className === selectedRegion?.className)?.info;
+  const primaryKnowledge = result.prediction && !result.prediction.isLowConfidence && result.disease;
+  const showKnowledge = selectedRegion && selectedRegion.className !== result.prediction?.className
+    ? selectedDisease : primaryKnowledge ?? selectedDisease;
+  const select = (index: number) => { setSelected(index); setKnowledgeTab("overview"); };
+  const dimensions = result.imageWidth && result.imageHeight ? { width: result.imageWidth, height: result.imageHeight } : undefined;
   const summary = <PredictionSummary result={result} />;
-  const image = <ResultImageViewer source={source} zoom={zoom} onZoomChange={setZoom} />;
+  const image = <ResultImageViewer source={source} zoom={zoom} onZoomChange={setZoom}
+    detections={detection ? result.detections : []} dimensions={dimensions} selected={selected} onSelect={select}
+    boxesVisible={boxesVisible} onBoxesVisibilityChange={setBoxesVisible} />;
   const topPredictions = <TopPredictions result={result} />;
+  const regions = detection && <DetectionRegions detections={result.detections} selected={selected} onSelect={select} />;
   const metadata = <ResultMetadata result={result} />;
   const feedback = (result.prediction || readyToSave || savedId) && (
     <FeedbackDraft choice={draft.choice} note={draft.note} onChoiceChange={(choice) => updateDraft({ ...draft, choice })}
@@ -115,10 +130,13 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
   );
   const knowledge = showKnowledge && (
     <div className="panel min-w-0 overflow-hidden">
+      {detection && <h2 className="px-5 pt-4 text-base font-bold">Kiến thức · {showKnowledge.displayNameVi}</h2>}
       <DiseaseKnowledgeTabs disease={showKnowledge} value={knowledgeTab} onValueChange={setKnowledgeTab} />
       <p className="border-t border-line px-5 py-3 text-sm leading-6 text-muted">Thông tin dùng để tham khảo. Hãy nhờ cán bộ nông nghiệp xác nhận trước khi quyết định xử lý.</p>
     </div>
-  );
+  ) || (selectedRegion && <p role="status" className="panel p-4 text-sm text-secondary">
+    {catalog.isPending ? "Đang tải kiến thức cho vùng đã chọn…" : "Chưa có thông tin công khai cho vùng đã chọn."}
+  </p>);
   return (
     <div className="shell space-y-6 py-8 sm:py-10">
       <header className="flex flex-wrap items-end justify-between gap-3">
@@ -133,12 +151,12 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
         <>
           <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-5">
             <div className="min-w-0 space-y-4">{image}{metadata}</div>
-            <div className="min-w-0 space-y-4">{summary}{topPredictions}{feedback}</div>
+            <div className="min-w-0 space-y-4">{summary}{regions}{topPredictions}{feedback}</div>
           </div>
           {knowledge}
         </>
       ) : (
-        <div className="space-y-4">{summary}{image}{topPredictions}{metadata}{knowledge}{feedback}</div>
+        <div className="space-y-4">{summary}{image}{regions}{topPredictions}{metadata}{knowledge}{feedback}</div>
       )}
     </div>
   );

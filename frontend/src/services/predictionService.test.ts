@@ -48,6 +48,17 @@ describe("frontend configuration", () => {
 });
 
 describe("prediction contract", () => {
+  it("reads oriented YOLO26 boxes and keeps legacy classification responses", () => {
+    const yolo = { ...fixture, model: { name: "YOLO26-M", version: "fp32-500087cc5768", taskType: "detection" },
+      imageWidth: 320, imageHeight: 640, detections: [{ classId: 1, className: "healthy", confidence: .93,
+        displayNameVi: "Lá khỏe", category: "healthy", box: [.1, .2, .7, .9] }] };
+    expect(predictionResponse.parse(yolo)).toEqual(yolo);
+    expect(predictionResponse.safeParse({ ...yolo, detections: [{ ...yolo.detections[0], box: [200, .2, .7, .9] }] }).success).toBe(false);
+    expect(predictionResponse.safeParse({ ...yolo, imageHeight: undefined }).success).toBe(false);
+    expect(predictionResponse.safeParse({ ...yolo, detections: [{ ...yolo.detections[0], classId: undefined }] }).success).toBe(false);
+    expect(predictionResponse.parse(fixture)).toEqual(fixture);
+  });
+
   it("sends multipart to the API, with storage disabled and an abort signal", async () => {
     const post = vi.spyOn(apiClient, "post").mockResolvedValue({ data: fixture });
     const { signal } = new AbortController();

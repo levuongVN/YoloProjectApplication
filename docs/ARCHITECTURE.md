@@ -2,7 +2,7 @@
 
 ## Phạm vi MVP
 
-MVP gồm trang chủ, upload/kéo-thả/chụp ảnh, validate ảnh phía client và server, dự đoán qua backend, kết quả có độ tin cậy/top 3/thời gian/model, thư viện bệnh, đăng nhập Supabase, lưu/xóa lịch sử cá nhân và phản hồi đúng/sai. Admin tối thiểu xem thống kê thực, quản lý bệnh, phản hồi và metadata model.
+MVP gồm trang chủ, upload/kéo-thả/chụp ảnh, validate ảnh phía client và server, dự đoán qua backend, kết quả có bounding box/độ tin cậy/thời gian/model, thư viện bệnh, đăng nhập Supabase, lưu/xóa lịch sử cá nhân và phản hồi đúng/sai. Admin tối thiểu xem thống kê thực, quản lý bệnh, phản hồi và metadata model.
 
 Ngoài MVP: social login, xuất báo cáo, đối chiếu model, phân tích vùng bệnh nâng cao, đa ngôn ngữ và PWA/offline. Huấn luyện model trên web không nằm trong phạm vi.
 
@@ -16,30 +16,28 @@ Browser
             └─ ASP.NET Core Web API
                  ├─ PostgreSQL (EF Core/Npgsql)
                  ├─ Supabase Storage (private bucket, signed URL)
-                 └─ HTTP nội bộ + timeout
-                      └─ FastAPI AI Service
-                           └─ PredictionService
-                                ├─ MockPredictionService
-                                └─ YoloPredictionService -> best.pt
+                 └─ IPredictionService
+                      ├─ MockPredictionService (Development/Testing)
+                      └─ ONNX Runtime CPU → YOLO26-M FP32
 ```
 
-Frontend không gọi FastAPI. Backend là ranh giới nghiệp vụ: xác thực token, quyền sở hữu, validate nội dung ảnh, điều phối upload/inference và ghép kết quả với kiến thức bệnh.
+Backend xác thực token, kiểm tra quyền sở hữu và nội dung ảnh, chạy inference trong process .NET và ghép kết quả với kiến thức bệnh.
 
 ## Frontend
 
-Tổ chức theo page + feature nhỏ. `pages/` điều phối route, `features/prediction/` chứa luồng upload, `components/ui/` là design system, `lib/` chứa API client và mock adapter. TanStack Query quản lý server state; local state chỉ giữ preview và bước UI. Khi backend sẵn sàng, mock adapter được thay bằng Axios mà không đổi contract màn hình.
+Tổ chức theo page + feature nhỏ. `pages/` điều phối route, `features/prediction/` chứa luồng upload, `components/ui/` là design system, `lib/` chứa API client và mock adapter. TanStack Query quản lý server state; local state chỉ giữ preview và bước UI. API mode dùng Axios và cùng schema Zod với mock.
 
-## Backend (Phase 4)
+## Backend
 
 Một Web API duy nhất, phân lớp vừa đủ:
 
 ```text
-Controllers -> Application services -> EF Core / AI client / Storage client
+Controllers -> Application services -> EF Core / ONNX Runtime / Storage client
                 ↕ DTOs + validation
 Entities + DbContext
 ```
 
-Áp dụng Problem Details thống nhất, rate limit cho prediction, authorization policy `Admin`, kiểm tra ownership tại service và cancellation/timeout khi gọi AI.
+Áp dụng Problem Details thống nhất, rate limit cho prediction, authorization policy `Admin`, kiểm tra ownership tại service và cancellation và timeout cho ONNX Runtime.
 
 Supabase Auth xử lý đăng ký, đăng nhập và refresh. API xác minh JWT qua JWKS, đặt UUID đã xác minh vào phiên PostgreSQL dành cho runtime và kiểm tra quyền trước khi gọi Storage. Demo InMemory là cấu hình riêng. [Phân quyền và lưu trữ](SECURITY.md)
 
@@ -47,12 +45,12 @@ Supabase Auth xử lý đăng ký, đăng nhập và refresh. API xác minh JWT 
 
 1. Client kiểm tra định dạng/dung lượng và gửi multipart tới backend.
 2. Backend đọc magic bytes, decode ảnh trong giới hạn, chuẩn hóa metadata và không lưu ảnh khách nếu chưa đồng ý.
-3. Phase 4 giữ MockPredictionService. Backend sẽ gọi FastAPI bằng stream với timeout và correlation ID ở Phase 5.
+3. ONNX Runtime chạy một session CPU dùng chung. Mỗi request có tensor, bộ đệm và RunOptions riêng.
 4. Hợp đồng suy luận hỗ trợ classification và detection.
-5. Backend ánh xạ `predicted_class` sang `diseases`, áp dụng ngưỡng cấu hình và trả kiến thức đã duyệt.
+5. Backend lọc ngưỡng, chạy class-aware NMS, hoàn tác letterbox rồi liên kết lớp chuẩn hóa với mục đã công khai trong `diseases`.
 6. API cấp phiếu gắn hash ảnh và kết quả. Người dùng chủ động lưu ảnh private sau khi đăng nhập. Lịch sử và phản hồi đọc qua API.
 
 ## Khả năng mở rộng có kiểm soát
 
-Scale frontend tĩnh độc lập; tăng instance API khi cần; AI service ban đầu chạy một máy và giới hạn semaphore. Không thêm queue/cache phân tán cho tới khi đo tải chứng minh cần thiết.
+Frontend tĩnh triển khai độc lập. Mỗi instance API giữ một native session và giới hạn inference đồng thời bằng semaphore. Đo CPU và bộ nhớ trước khi tăng số instance.
 
