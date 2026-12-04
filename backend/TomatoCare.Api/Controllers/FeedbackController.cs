@@ -21,7 +21,7 @@ public sealed class FeedbackController(TomatoCareDb db, TimeProvider clock) : Co
             return ValidationProblem(ModelState);
         }
         var userId = User.UserId();
-        if (!await db.Predictions.AnyAsync(row => row.Id == input.PredictionId && row.UserId == userId, cancellation))
+        if (!await CanReviewAsync(input.PredictionId, userId, cancellation))
             return NotFound();
         if (await db.Feedbacks.AnyAsync(row => row.PredictionId == input.PredictionId, cancellation))
             return Problem(statusCode: 409, title: "Kết quả này đã có phản hồi.");
@@ -49,6 +49,24 @@ public sealed class FeedbackController(TomatoCareDb db, TimeProvider clock) : Co
             row.IsCorrect, row.SuggestedClass, row.Comment, row.CreatedAt));
     }
 
+    [HttpPut("api/feedbacks/{predictionId:guid}")]
+    public async Task<IActionResult> Update(Guid predictionId, FeedbackUpdate input, CancellationToken cancellation)
+    {
+        var userId = User.UserId();
+        if (!await CanReviewAsync(predictionId, userId, cancellation)) return NotFound();
+        var row = await db.Feedbacks.SingleOrDefaultAsync(item =>
+            item.PredictionId == predictionId && item.UserId == userId, cancellation);
+        if (row is null) return NotFound();
+        row.IsCorrect = input.IsCorrect!.Value;
+        row.SuggestedClass = input.SuggestedClass;
+        row.Comment = input.Comment?.Trim();
+        await db.SaveChangesAsync(cancellation);
+        return Ok(new FeedbackResponse(row.Id, row.PredictionId, row.UserId, row.IsCorrect, row.SuggestedClass, row.Comment, row.CreatedAt));
+    }
+
+    private Task<bool> CanReviewAsync(Guid predictionId, Guid userId, CancellationToken cancellation) =>
+        db.Predictions.AnyAsync(row => row.Id == predictionId && row.UserId == userId && row.Status == "completed", cancellation);
+
     [HttpGet("api/admin/feedbacks"), Authorize(Policy = "Admin")]
     public async Task<PageResult<FeedbackResponse>> List(
         [FromQuery] PageQuery page, [FromQuery] bool? isCorrect, CancellationToken cancellation)
@@ -65,6 +83,10 @@ public sealed class FeedbackController(TomatoCareDb db, TimeProvider clock) : Co
 }
 
 public sealed record FeedbackInput(Guid PredictionId, [Required] bool? IsCorrect,
+    [StringLength(100), RegularExpression("^[a-zA-Z0-9_-]+$")] string? SuggestedClass,
+    [StringLength(1000)] string? Comment);
+
+public sealed record FeedbackUpdate([Required] bool? IsCorrect,
     [StringLength(100), RegularExpression("^[a-zA-Z0-9_-]+$")] string? SuggestedClass,
     [StringLength(1000)] string? Comment);
 

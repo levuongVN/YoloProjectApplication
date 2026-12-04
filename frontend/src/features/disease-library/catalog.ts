@@ -2,7 +2,7 @@ import type { LeafVisual } from "../../components/ui/LeafIllustration";
 import type { PredictionResult } from "../../types/prediction";
 
 export type DiseaseInfo = NonNullable<PredictionResult["disease"]>;
-export type Category = "Nấm" | "Nấm giả" | "Vi khuẩn" | "Virus" | "Khỏe mạnh" | "Khác";
+export type Category = "Nấm" | "Nấm giả" | "Vi khuẩn" | "Virus" | "Khỏe mạnh" | "Sâu hại" | "Khác";
 export type CatalogDisease = {
   id: string;
   className: string;

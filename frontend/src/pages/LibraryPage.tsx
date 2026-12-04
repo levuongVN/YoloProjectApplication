@@ -13,7 +13,7 @@ import { getDiseasePhoto } from "../features/disease-library/diseasePhotos";
 import { LazyLeafInspector } from "../features/leaf-inspector/LazyLeafInspector";
 import { useDiseases } from "../hooks/useDiseases";
 
-const filters: (Category | "Tất cả")[] = ["Tất cả", "Nấm", "Nấm giả", "Vi khuẩn", "Virus", "Khỏe mạnh", "Khác"];
+const filters: (Category | "Tất cả")[] = ["Tất cả", "Nấm", "Nấm giả", "Vi khuẩn", "Virus", "Khỏe mạnh", "Sâu hại", "Khác"];
 
 export function LibraryPage() {
   const [query, setQuery] = useState("");
@@ -47,7 +47,7 @@ export function LibraryPage() {
           {query && <Button type="button" variant="ghost" size="icon" className="absolute right-0 top-0" aria-label="Xóa nội dung tìm kiếm" onClick={() => { setQuery(""); search.current?.focus(); }}><X /></Button>}
         </div>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Lọc theo nhóm tác nhân">
-          {filters.filter((item) => item !== "Khác" || catalog.data?.some((row) => row.category === item)).map((item) => (
+          {filters.filter((item) => (item !== "Khác" && item !== "Sâu hại") || catalog.data?.some((row) => row.category === item)).map((item) => (
             <button key={item} type="button" onClick={() => setCategory(item)} aria-pressed={category === item}
               className="min-h-11 rounded-full border border-line bg-white px-3 text-sm font-semibold text-secondary transition-colors hover:bg-mist aria-pressed:border-forest aria-pressed:bg-forest aria-pressed:text-white">{item}</button>
           ))}

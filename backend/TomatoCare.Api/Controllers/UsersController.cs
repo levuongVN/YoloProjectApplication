@@ -58,13 +58,17 @@ public sealed class AdminController(TomatoCareDb db, TimeProvider clock) : Contr
 
     [HttpGet("dashboard")]
     public async Task<DashboardResponse> Dashboard(
-        CancellationToken cancellation, [FromQuery, RegularExpression("^(7d|30d|90d)$")] string period = "30d")
+        CancellationToken cancellation, [FromQuery, RegularExpression("^(7d|30d|90d)$")] string period = "30d",
+        [FromQuery, RegularExpression("^(mock|model)$")] string? mode = null)
     {
         var days = period switch { "7d" => 7, "90d" => 90, _ => 30 };
         var today = clock.GetUtcNow().UtcDateTime.Date;
         var start = new DateTimeOffset(today.AddDays(1 - days), TimeSpan.Zero);
         var end = new DateTimeOffset(today.AddDays(1), TimeSpan.Zero);
-        var all = db.Predictions.AsNoTracking();
+        var all = db.Predictions.AsNoTracking().Where(row => row.Status == "completed");
+        var counts = await all.GroupBy(row => row.Mode)
+            .Select(group => new PredictionModeCount(group.Key, group.Count())).ToListAsync(cancellation);
+        if (mode is not null) all = all.Where(row => row.Mode == mode);
         var rows = all.Where(row => row.CreatedAt >= start && row.CreatedAt < end);
         var total = await all.CountAsync(cancellation);
         var byDay = await rows.GroupBy(row => DateOnly.FromDateTime(row.CreatedAt.UtcDateTime))
@@ -78,7 +82,7 @@ public sealed class AdminController(TomatoCareDb db, TimeProvider clock) : Contr
             return new PredictionDay(date, byDay.GetValueOrDefault(date));
         }).ToArray();
         return new DashboardResponse(period, total, timeline,
-            byClass.Select(item => new PredictionCount(item.ClassName, item.Count)).ToArray());
+            byClass.Select(item => new PredictionCount(item.ClassName, item.Count)).ToArray(), counts, mode);
     }
 }
 
@@ -96,5 +100,7 @@ public sealed record AdminModelResponse(Guid Id, string Name, string Version, st
     System.Text.Json.JsonElement Metrics, bool IsActive, DateTimeOffset CreatedAt);
 public sealed record PredictionCount(string ClassName, int Count);
 public sealed record PredictionDay(DateOnly Date, int Count);
+public sealed record PredictionModeCount(string Mode, int Count);
 public sealed record DashboardResponse(string Period, int TotalPredictions,
-    IReadOnlyList<PredictionDay> ByDay, IReadOnlyList<PredictionCount> ByClass);
+    IReadOnlyList<PredictionDay> ByDay, IReadOnlyList<PredictionCount> ByClass,
+    IReadOnlyList<PredictionModeCount> ByMode, string? Mode);

@@ -25,10 +25,15 @@ export const predictionResponse = z.object({
     prevention: z.array(z.string()),
     referenceSources: z.array(z.object({ title: z.string(), url: z.httpUrl() })),
   }).nullable(),
+  receipt: z.string().min(1).optional(),
   detections: z.array(candidate.extend({
     box: z.tuple([box, box, box, box]).refine(([x1, y1, x2, y2]) => x1 < x2 && y1 < y2),
   })),
 }).refine((result) => result.model.taskType === "detection" || result.detections.length === 0);
 
 export type PredictionResult = z.infer<typeof predictionResponse>;
-export type PredictionSession = { file: File; dimensions?: { width: number; height: number }; result: PredictionResult };
+export type PredictionDraft = { choice?: "yes" | "no"; note: string };
+export type PredictionSession = {
+  file: File; dimensions?: { width: number; height: number }; result: PredictionResult;
+  intent?: string; owner?: string; draft?: PredictionDraft;
+};

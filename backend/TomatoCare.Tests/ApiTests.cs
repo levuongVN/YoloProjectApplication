@@ -117,8 +117,13 @@ public sealed class ApiTests
         using var user = app.SignedClient(app.UserId);
         using var expired = app.SignedClient(app.UserId, expired: true);
         using var wrongAudience = app.SignedClient(app.UserId, audience: "test-other");
+        using var unrelatedIssuerKey = new ApiFactory();
+        using var forged = unrelatedIssuerKey.SignedClient(app.UserId);
+        using var wrongSignature = app.CreateClient();
+        wrongSignature.DefaultRequestHeaders.Authorization = forged.DefaultRequestHeaders.Authorization;
         Assert.Equal(HttpStatusCode.Unauthorized, (await expired.GetAsync("/api/users/me")).StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await wrongAudience.GetAsync("/api/users/me")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await wrongSignature.GetAsync("/api/users/me")).StatusCode);
         using var updated = await user.PutAsJsonAsync("/api/users/me", new { fullName = "Sample", role = "admin" });
         Assert.Equal(HttpStatusCode.OK, updated.StatusCode);
         Assert.Equal("user", (await updated.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("role").GetString());

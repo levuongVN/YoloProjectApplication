@@ -1,0 +1,28 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "tomatocare-phase4",
+  "api": { "port": 54321, "auto_expose_new_tables": false },
+  "db": {
+    "port": 54322,
+    "major_version": 17,
+    "seed": { "enabled": false }
+  },
+  "studio": { "enabled": false },
+  "realtime": { "enabled": false },
+  "local_smtp": { "enabled": true, "port": 54324 },
+  "storage": { "enabled": true, "file_size_limit": "5MiB" },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:5173",
+    "additional_redirect_urls": [
+      "http://127.0.0.1:5173/xac-nhan-email",
+      "http://127.0.0.1:5173/dat-lai-mat-khau",
+      "http://127.0.0.1:5186/xac-nhan-email",
+      "http://127.0.0.1:5186/dat-lai-mat-khau"
+    ],
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 8,
+    "signing_keys_path": "./signing_keys.json",
+    "email": { "enable_confirmations": true }
+  }
+}

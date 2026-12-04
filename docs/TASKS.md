@@ -55,7 +55,14 @@
 - [ ] Xác minh Supabase Auth/PostgreSQL, migration và thao tác private Storage trên project thật (Phase 4).
 - [ ] Đổi implementation nhận diện từ mock sang FastAPI (Phase 5).
 
-## Phase 4–8
+## Phase 4 – Supabase
 
-- [ ] Supabase, AI service, MVP nâng cao, kiểm thử toàn luồng và model thật theo kế hoạch trong prompt.
+- [x] Migration PostgreSQL, role runtime, RLS, bucket private và seed danh mục đã review.
+- [x] Tài khoản, hồ sơ, receipt, lưu và xóa ảnh, lịch sử, phản hồi và bảo vệ API quản trị.
+- [x] Kiểm chứng migration và quyền truy cập bằng PostgreSQL local. Hướng dẫn cấu hình [Supabase](SUPABASE_SETUP.md) và [bảo mật](SECURITY.md).
+- [ ] Xác minh và áp dụng vào project hosted do chủ dự án chọn.
+
+## Phase 5–8
+
+- [ ] FastAPI, model thật, giao diện quản trị và các bước sau theo phạm vi từng phase.
 

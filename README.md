@@ -2,6 +2,8 @@
 
 Ứng dụng web hỗ trợ nhận diện bệnh trên lá cà chua từ ảnh. Frontend Phase 2.2 dùng Be Vietnam Pro, có thư viện ảnh bệnh có nguồn và mô hình lá 3D minh họa tương tác. Backend .NET 10 Phase 3 cung cấp API mô phỏng trên localhost.
 
+Phase 4 bổ sung tài khoản Supabase, hồ sơ, ảnh private, lịch sử và phản hồi trên chế độ API. Xem [bàn giao và kiểm thử](docs/PHASE_4.md), [thiết lập Supabase](docs/SUPABASE_SETUP.md) và [bảo mật](docs/SECURITY.md).
+
 ## Trạng thái môi trường đã kiểm tra
 
 | Thành phần | Yêu cầu | Máy hiện tại | Trạng thái |
@@ -55,6 +57,7 @@ Sao chép từng file `.env.example` thành `.env` trong đúng service. Fronten
 | `VITE_PREDICTION_MODE` | `mock` | Dùng `api` để gửi multipart đến backend. |
 | `VITE_API_URL` | `http://localhost:5080/api` | URL HTTP(S) gốc của API, dùng trong chế độ `api`. |
 | `VITE_MAX_UPLOAD_MB` | `5` | Giới hạn client lớn hơn 0 và tối đa 5 MiB, theo giới hạn API hiện tại. |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | bỏ trống | Cấu hình tài khoản trong API mode. |
 
 Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá khỏe, độ tin cậy thấp, rỗng, lỗi API hoặc timeout. Ở mock mode, mỗi ảnh mẫu chạy kịch bản tương ứng, còn ảnh từ thiết bị dùng kịch bản bệnh mặc định. Tải lại hoặc rời trang kết quả sẽ kết thúc phiên nhận diện. Chế độ `api` cần backend thực hiện đúng contract và cho phép origin của Vite.
 
@@ -73,8 +76,7 @@ Có thể thử nhanh bằng ba ảnh chụp JPEG và một bản làm mờ tron
 
 ## Giới hạn hiện tại
 
-- Chưa kết nối Supabase, chưa có Auth/Storage/database thật.
-- Backend có API và EF Core. Bản local dùng database trong bộ nhớ, hồ sơ và lịch sử cần cấu hình xác thực và dữ liệu. FastAPI thuộc Phase 5.
+- Demo dùng database trong bộ nhớ. Hồ sơ, ảnh private và lịch sử cần cấu hình Supabase theo hướng dẫn ở trên.
 - Chưa có `best.pt`; không có suy luận AI thật.
 - Nội dung bệnh ở giao diện là dữ liệu minh họa được đánh dấu và cần được chuyên gia/nguồn đáng tin cậy duyệt trước production.
 

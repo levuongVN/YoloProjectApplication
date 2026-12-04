@@ -31,12 +31,19 @@ afterEach(() => {
 
 describe("frontend configuration", () => {
   it("uses defaults and validates overrides", () => {
-    expect(parseEnvironment({})).toEqual({ apiUrl: "http://localhost:5080/api", maxUploadMb: 5, mode: "mock" });
+    expect(parseEnvironment({})).toEqual({ apiUrl: "http://localhost:5080/api", maxUploadMb: 5, mode: "mock", supabase: null });
     expect(parseEnvironment({ VITE_API_URL: "https://api.example.test/api/", VITE_MAX_UPLOAD_MB: "2.5", VITE_PREDICTION_MODE: "api" }))
-      .toEqual({ apiUrl: "https://api.example.test/api", maxUploadMb: 2.5, mode: "api" });
+      .toEqual({ apiUrl: "https://api.example.test/api", maxUploadMb: 2.5, mode: "api", supabase: null });
     expect(() => parseEnvironment({ VITE_PREDICTION_MODE: "other" })).toThrow("VITE_PREDICTION_MODE");
     expect(() => parseEnvironment({ VITE_MAX_UPLOAD_MB: "6" })).toThrow("VITE_MAX_UPLOAD_MB");
     expect(() => parseEnvironment({ VITE_API_URL: "ftp://example.test" })).toThrow("VITE_API_URL");
+  });
+  it("requires the public key and rejects a Supabase backend credential in Vite configuration", () => {
+    const values = { VITE_SUPABASE_URL: "https://project.example.test", VITE_PREDICTION_MODE: "api" };
+    expect(() => parseEnvironment(values)).toThrow("publishable key");
+    expect(() => parseEnvironment({ ...values, VITE_SUPABASE_PUBLISHABLE_KEY: "sb_secret_example" })).toThrow("publishable key");
+    expect(parseEnvironment({ ...values, VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_example" }).supabase)
+      .toEqual({ url: values.VITE_SUPABASE_URL, publishableKey: "sb_publishable_example" });
   });
 });
 

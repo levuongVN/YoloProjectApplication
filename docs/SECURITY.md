@@ -1,0 +1,25 @@
+# Bảo mật Phase 4
+
+## Xác thực và phân quyền
+
+Frontend dùng một Supabase client với PKCE, refresh và phiên do SDK quản lý. Axios đọc token từ SDK cho API .NET. Cache riêng có khóa theo UUID người dùng và được hủy khi đăng xuất hoặc đổi tài khoản. Màn hình private chờ phiên trước khi hiển thị. Backend kiểm tra chữ ký ES256/RS256 qua JWKS, issuer, audience, thời hạn và UUID subject. Token anonymous hoặc thiếu role Auth hợp lệ bị từ chối. Quyền admin được đọc từ `profiles`, nơi runtime chỉ được cập nhật cột tên, avatar và timestamp. Metadata đăng ký chỉ dùng để lấy tên.
+
+## PostgreSQL và RLS
+
+Role login của backend kế thừa nhóm `tomatocare_runtime`, không sở hữu bảng và không bypass RLS. Sau mỗi lần EF mở connection, interceptor đặt `tomatocare.subject` từ JWT đã xác minh, hoặc chuỗi rỗng cho khách. Npgsql reset session khi trả connection vào pool. Dùng direct hoặc Session pooler để giữ trạng thái. Đây là dấu hiệu phiên do backend tin cậy đặt, độc lập với `auth.uid()` của PostgREST. Backend tiếp tục lọc quyền sở hữu trong câu truy vấn. Hàm kiểm tra admin và trigger nằm ở schema riêng, có `search_path` rỗng và quyền thực thi giới hạn.
+
+`anon` và `authenticated` không có grants trên năm bảng nghiệp vụ. Guest chỉ đọc danh mục đã công khai qua .NET. User đọc hồ sơ, kết quả và phản hồi của chính mình qua .NET. Admin được đọc dữ liệu phục vụ quản trị, cập nhật danh mục và thống kê. Endpoint tạo URL ảnh và báo cáo cá nhân vẫn yêu cầu chính chủ. Một feedback mỗi kết quả với khóa ngoại kép gắn cùng chủ prediction. Cấp admin qua quyền quản trị database.
+
+## Ảnh riêng tư và phiếu nhận diện
+
+Backend xác minh giới hạn byte, định dạng thực và số pixel trước khi nhận diện. Chỉ ghi ảnh sau thao tác lưu rõ ràng. Bucket giới hạn kích thước và MIME, policy từ chối trực tiếp các role browser. API Storage dùng secret trong header `apikey` ở server. Đường dẫn do server sinh từ user UUID, prediction UUID và định dạng đã xác minh. URL ký chỉ cấp cho chính chủ, có hiệu lực 120 giây, và được giữ tạm trong bộ nhớ UI. Một người có URL ký có thể tải ảnh đến khi hết hạn hoặc object bị xóa. URL ký và token không lưu trong database hay log ứng dụng.
+
+Phiếu Data Protection hết hạn sau 20 phút, chứa UUID, mã ngẫu nhiên của lần nhận diện, SHA-256 ảnh, định dạng và kết quả do server sinh. Phiếu của người đã đăng nhập gắn với user; phiếu guest cần mã cùng phiên trong bộ nhớ trình duyệt khi đăng nhập để lưu. Backend kiểm hash và phiếu trước khi ghi ảnh. Kết quả không phải chạy suy luận lần hai. Khi chạy nhiều instance, cần chia sẻ và bảo vệ key ring Data Protection.
+
+Ghi bản ghi `pending` và dấu nhận phiếu trong cùng transaction trước khi gọi Storage. Advisory lock theo ID tuần tự hóa các thao tác ghi và xóa. Sau upload thành công, cho bản ghi sang `completed`. Nếu tiến trình hoặc phản hồi bị gián đoạn, retry dùng đường dẫn cố định, nhận ra object đã tồn tại và hoàn tất bản ghi. Lịch sử chỉ trả kết quả hoàn tất hoặc đang chờ xóa cùng trạng thái rõ ràng. Khi xóa, dữ liệu chuyển sang `deleting`, object bị xóa qua Storage API, sau đó mới xóa prediction và feedback. Bản ghi nhận phiếu ngăn lưu lại cùng phiếu đã dùng. Quản trị có thể dọn dấu nhận đã hết hạn theo lịch bảo trì database.
+
+Các dòng `pending` bị bỏ dở sau khi phiếu hết hạn vẫn chứa đường dẫn để vận hành đối soát. Khi xử lý sự cố, người vận hành dùng Storage API để xóa object tương ứng trước khi dọn dòng pending. Việc dọn tự động dài hạn và xoay vòng key ring cho cụm production cần quy trình vận hành riêng.
+
+## Cấu hình và giới hạn
+
+Giữ PostgreSQL password, secret key và key ring ở môi trường server hoặc kho bí mật. Chỉ URL dự án và publishable key dùng trong Vite. Các file ví dụ chỉ có placeholder. Dùng HTTPS ngoài localhost. Xác nhận các callback, SMTP, TLS và chính sách giữ dữ liệu thực tế trên project được chọn trước khi phát hành. Kết quả hiện tại dùng model mock, mỗi bản ghi có trường `mode`.

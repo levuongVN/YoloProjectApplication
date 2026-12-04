@@ -29,7 +29,7 @@ Frontend không gọi FastAPI. Backend là ranh giới nghiệp vụ: xác thự
 
 Tổ chức theo page + feature nhỏ. `pages/` điều phối route, `features/prediction/` chứa luồng upload, `components/ui/` là design system, `lib/` chứa API client và mock adapter. TanStack Query quản lý server state; local state chỉ giữ preview và bước UI. Khi backend sẵn sàng, mock adapter được thay bằng Axios mà không đổi contract màn hình.
 
-## Backend (Phase 3)
+## Backend (Phase 4)
 
 Một Web API duy nhất, phân lớp vừa đủ:
 
@@ -41,14 +41,16 @@ Entities + DbContext
 
 Áp dụng Problem Details thống nhất, rate limit cho prediction, authorization policy `Admin`, kiểm tra ownership tại service và cancellation/timeout khi gọi AI.
 
+Supabase Auth xử lý đăng ký, đăng nhập và refresh. API xác minh JWT qua JWKS, đặt UUID đã xác minh vào phiên PostgreSQL dành cho runtime và kiểm tra quyền trước khi gọi Storage. Demo InMemory là cấu hình riêng. [Phân quyền và lưu trữ](SECURITY.md)
+
 ## Luồng dự đoán
 
 1. Client kiểm tra định dạng/dung lượng và gửi multipart tới backend.
 2. Backend đọc magic bytes, decode ảnh trong giới hạn, chuẩn hóa metadata và không lưu ảnh khách nếu chưa đồng ý.
-3. Backend gọi FastAPI bằng stream với timeout và correlation ID.
-4. FastAPI giới hạn concurrency, dùng model đã load một lần, đo inference thực tế và trả contract trung lập classification/detection.
+3. Phase 4 giữ MockPredictionService. Backend sẽ gọi FastAPI bằng stream với timeout và correlation ID ở Phase 5.
+4. Hợp đồng suy luận hỗ trợ classification và detection.
 5. Backend ánh xạ `predicted_class` sang `diseases`, áp dụng ngưỡng cấu hình và trả kiến thức đã duyệt.
-6. Chỉ lưu prediction/ảnh khi người dùng đăng nhập và yêu cầu lưu.
+6. API cấp phiếu gắn hash ảnh và kết quả. Người dùng chủ động lưu ảnh private sau khi đăng nhập. Lịch sử và phản hồi đọc qua API.
 
 ## Khả năng mở rộng có kiểm soát
 

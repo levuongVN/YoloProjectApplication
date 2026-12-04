@@ -9,13 +9,13 @@ export function usePrediction() {
   return useMutation({
     gcTime: 0,
     retry: false,
-    async mutationFn({ file, scenario }: { file: File; scenario: MockScenario }) {
+    async mutationFn({ file, scenario, intent }: { file: File; scenario: MockScenario; intent?: string }) {
       active.current?.abort();
       const controller = new AbortController();
       active.current = controller;
       try {
         const { predict } = await import("../services/predictionService");
-        return await predict(file, scenario, controller.signal);
+        return await predict(file, scenario, controller.signal, intent);
       } finally {
         if (active.current === controller) active.current = null;
       }

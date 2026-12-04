@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "../components/ui/Button";
 import { LocalImage, type ImageDimensions } from "../components/ui/LocalImage";
 import { env } from "../config/env";
+import { useAuth } from "../features/auth/authContext";
 import { loadSample, type SampleImage } from "../features/prediction/sampleImages";
 import { SamplePicker } from "../features/prediction/SamplePicker";
 import { usePrediction } from "../hooks/usePrediction";
@@ -25,6 +26,7 @@ function validateFile(file: File) {
 
 export function DetectPage({ onComplete }: { onComplete: (session: PredictionSession) => void }) {
   const navigate = useNavigate();
+  const { session: account } = useAuth();
   const input = useRef<HTMLInputElement>(null);
   const camera = useRef<HTMLInputElement>(null);
   const sampleRequest = useRef<AbortController | null>(null);
@@ -95,9 +97,10 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
   const submit = () => {
     if (!file || !dimensions || sampleLoading || mutation.isPending) return;
     setError(null);
-    mutation.mutate({ file, scenario }, {
+    const intent = env.mode === "api" ? crypto.randomUUID() : undefined;
+    mutation.mutate({ file, scenario, intent }, {
       onSuccess(result) {
-        onComplete({ file, dimensions, result });
+        onComplete({ file, dimensions, result, intent, owner: account?.user.id });
         navigate("/ket-qua");
         if (result.prediction && !result.prediction.isLowConfidence) toast.success("Báo cáo đã sẵn sàng.");
       },

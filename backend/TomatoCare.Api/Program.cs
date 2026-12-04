@@ -11,20 +11,33 @@ using TomatoCare.Api.Services;
 var builder = WebApplication.CreateBuilder(args);
 var development = builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Testing");
 var connection = builder.Configuration.GetConnectionString("DefaultConnection");
-if (string.IsNullOrWhiteSpace(connection) && !development)
-    throw new InvalidOperationException("Configure ConnectionStrings:DefaultConnection outside Development or Testing.");
+var databaseMode = builder.Configuration["Database:Mode"];
+var postgres = databaseMode == "postgres";
+if (postgres && string.IsNullOrWhiteSpace(connection) ||
+    !postgres && (databaseMode != "demo" || !development || !string.IsNullOrWhiteSpace(connection)))
+    throw new InvalidOperationException("Configure Database:Mode and DefaultConnection for PostgreSQL, or use demo in local Development/Testing without a connection string.");
+var supabase = SupabaseSettings.Load(builder.Configuration, development, postgres);
+if (postgres) await SupabaseSettings.VerifyRuntimeAsync(connection!);
 
-builder.Services.AddDbContext<TomatoCareDb>(options =>
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<DatabaseIdentity>();
+builder.Services.AddDbContext<TomatoCareDb>((services, options) =>
 {
-    if (string.IsNullOrWhiteSpace(connection)) options.UseInMemoryDatabase("TomatoCare");
-    else options.UseNpgsql(connection);
+    if (postgres) options.UseNpgsql(connection).AddInterceptors(services.GetRequiredService<DatabaseIdentity>());
+    else options.UseInMemoryDatabase("TomatoCare");
 });
 builder.Services.AddScoped<DiseaseCatalog>();
-if (development) builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
+var protection = builder.Services.AddDataProtection().SetApplicationName("TomatoCare.Api");
+if (!postgres) protection.UseEphemeralDataProtectionProvider();
+builder.Services.AddSingleton<PredictionReceipts>();
+builder.Services.AddScoped<SavedPredictions>();
+builder.Services.AddHttpClient<PredictionStorage>().ConfigurePrimaryHttpMessageHandler(() =>
+    new HttpClientHandler { AllowAutoRedirect = false }).RemoveAllLoggers();
+if (supabase is not null) builder.Services.AddSingleton(supabase);
 builder.Services.AddSingleton<ImageValidator>();
 builder.Services.AddSingleton<IPredictionService, MockPredictionService>();
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddTomatoCareAuth(builder.Configuration);
+builder.Services.AddTomatoCareAuth(builder.Configuration, supabase);
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {
     options.InvalidModelStateResponseFactory = context =>
@@ -82,6 +95,11 @@ app.UseStatusCodePages();
 app.UseRouting();
 app.UseCors();
 app.UseAuthentication();
+app.Use(async (context, next) =>
+{
+    if (context.User.Identity?.IsAuthenticated == true) context.Response.Headers.CacheControl = "no-store";
+    await next(context);
+});
 app.UseAuthorization();
 app.UseRateLimiter();
 

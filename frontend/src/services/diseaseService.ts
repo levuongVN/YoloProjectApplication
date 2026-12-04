@@ -9,18 +9,22 @@ const catalogRow = z.object({
   className: z.string(),
   imageUrl: z.httpUrl().nullable(),
   isPublished: z.boolean(),
+  category: z.enum(["fungal", "oomycete", "bacterial", "viral", "healthy", "pest", "other"]),
+  conditions: z.array(z.string()),
   info: predictionResponse.shape.disease.unwrap(),
 });
+const categoryLabels = {
+  fungal: "Nấm", oomycete: "Nấm giả", bacterial: "Vi khuẩn", viral: "Virus",
+  healthy: "Khỏe mạnh", pest: "Sâu hại", other: "Khác",
+} as const;
 const catalogPage = z.object({
   items: z.array(catalogRow),
   total: z.number().int().nonnegative(),
 });
 
 export async function listDiseases(signal: AbortSignal): Promise<CatalogDisease[]> {
-  const { mockCatalog } = await import("../features/disease-library/mockCatalog");
-  if (env.mode === "mock") return mockCatalog;
+  if (env.mode === "mock") return (await import("../features/disease-library/mockCatalog")).mockCatalog;
 
-  const byClass = new Map(mockCatalog.map((row) => [row.className, row]));
   const pageSize = 48;
   const items: CatalogDisease[] = [];
   let page = 1;
@@ -29,8 +33,7 @@ export async function listDiseases(signal: AbortSignal): Promise<CatalogDisease[
     const result = catalogPage.parse(data);
     for (const row of result.items) {
       if (!row.isPublished) continue;
-      const example = byClass.get(row.className.toLowerCase().replace(/^tomato___/, ""));
-      items.push({ ...row, category: example?.category ?? "Khác", visual: example?.visual });
+      items.push({ ...row, category: categoryLabels[row.category] });
     }
     if (result.items.length < pageSize || page * pageSize >= result.total) return items;
     page += 1;

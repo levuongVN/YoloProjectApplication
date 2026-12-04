@@ -32,7 +32,7 @@ public sealed class DiseaseCatalog(TomatoCareDb db, TimeProvider clock)
         var rows = db.Diseases.AsNoTracking().Where(row => row.IsPublished);
         var row = Guid.TryParse(key, out var id)
             ? await rows.FirstOrDefaultAsync(item => item.Id == id || item.ClassName == key, cancellation)
-            : await rows.SingleOrDefaultAsync(item => item.ClassName == key.ToLower(), cancellation);
+            : await rows.SingleOrDefaultAsync(item => item.ClassName == NormalizeClass(key), cancellation);
         return row is null ? null : ToDetails(row);
     }
 
@@ -41,17 +41,19 @@ public sealed class DiseaseCatalog(TomatoCareDb db, TimeProvider clock)
     {
         var row = id is Guid key ? await db.Diseases.FindAsync([key], cancellation) : new Disease();
         if (row is null) return (null, false);
-        var className = input.ClassName.ToLowerInvariant();
+        var className = NormalizeClass(input.ClassName);
         if (await db.Diseases.AnyAsync(item => item.ClassName == className && item.Id != row.Id, cancellation))
             return (null, true);
 
         row.ClassName = className;
         row.DisplayNameVi = input.DisplayNameVi.Trim();
         row.DisplayNameEn = input.DisplayNameEn.Trim();
+        row.Category = input.Category;
         row.Description = input.Description.Trim();
         row.ImageUrl = input.ImageUrl;
         row.Symptoms = input.Symptoms;
         row.Causes = input.Causes;
+        row.Conditions = input.Conditions;
         row.Treatment = input.Treatment;
         row.Prevention = input.Prevention;
         row.ReferenceSources = JsonSerializer.Serialize(input.ReferenceSources, Json);
@@ -84,7 +86,10 @@ public sealed class DiseaseCatalog(TomatoCareDb db, TimeProvider clock)
         return true;
     }
 
-    private static DiseaseDetails ToDetails(Disease row) => new(row.Id, row.ClassName, row.ImageUrl, row.IsPublished,
+    public static string NormalizeClass(string key) =>
+        key.StartsWith("Tomato___", StringComparison.OrdinalIgnoreCase) ? key[9..].ToLowerInvariant() : key.ToLowerInvariant();
+
+    private static DiseaseDetails ToDetails(Disease row) => new(row.Id, row.ClassName, row.Category, row.ImageUrl, row.IsPublished,
         new DiseaseInfo(row.DisplayNameVi, row.DisplayNameEn, row.Description, row.Symptoms, row.Causes,
-            row.Treatment, row.Prevention, JsonSerializer.Deserialize<ReferenceSource[]>(row.ReferenceSources, Json) ?? []));
+            row.Treatment, row.Prevention, JsonSerializer.Deserialize<ReferenceSource[]>(row.ReferenceSources, Json) ?? []), row.Conditions);
 }

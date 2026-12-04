@@ -4,17 +4,22 @@ import { Button } from "../../components/ui/Button";
 import { LocalImage, type ImageDimensions } from "../../components/ui/LocalImage";
 import { formatFileSize } from "../../lib/utils";
 import type { PredictionResult, PredictionSession } from "../../types/prediction";
+import { PrivateImage } from "./PrivateImage";
 
-export function ResultImageViewer({ file, dimensions, zoom, onZoomChange }: Pick<PredictionSession, "file" | "dimensions"> & {
+export type ResultImageSource = Pick<PredictionSession, "file" | "dimensions"> | { id: string };
+
+export function ResultImageViewer({ source, zoom, onZoomChange }: { source: ResultImageSource;
   zoom: number;
   onZoomChange: (zoom: number) => void;
 }) {
-  const [measured, setMeasured] = useState<ImageDimensions | undefined>(dimensions);
+  const [measured, setMeasured] = useState<ImageDimensions | undefined>("file" in source ? source.dimensions : undefined);
   return (
       <section className="panel min-w-0 overflow-hidden" aria-label="Ảnh nhận diện">
         <div className="relative aspect-[16/11] overflow-hidden bg-paper">
           <div className="size-full transition-transform duration-200" style={{ transform: `scale(${zoom / 100})` }}>
-            <LocalImage file={file} alt="Lá cà chua được phân tích" onDimensions={setMeasured} />
+            {"file" in source
+              ? <LocalImage file={source.file} alt="Lá cà chua được phân tích" onDimensions={setMeasured} />
+              : <PrivateImage id={source.id} alt="Lá cà chua được phân tích" className="size-full object-contain" />}
           </div>
           <div className="absolute right-2 bottom-2 flex items-center gap-1 rounded-lg border border-line bg-white p-1 shadow-sm" role="group" aria-label="Thu phóng ảnh">
             <Button type="button" variant="ghost" size="icon" aria-label="Phóng to ảnh" disabled={zoom >= 250} onClick={() => onZoomChange(zoom + 25)}><ZoomIn /></Button>
@@ -23,8 +28,8 @@ export function ResultImageViewer({ file, dimensions, zoom, onZoomChange }: Pick
           </div>
         </div>
         <div className="border-t border-line px-4 py-3">
-          <p className="break-all text-sm font-semibold">{file.name}</p>
-          <p className="mt-1 text-sm text-muted">{formatFileSize(file.size)}{measured && ` · ${measured.width} × ${measured.height} px`}</p>
+          <p className="break-all text-sm font-semibold">{"file" in source ? source.file.name : "Ảnh đã lưu"}</p>
+          {"file" in source && <p className="mt-1 text-sm text-muted">{formatFileSize(source.file.size)}{measured && ` · ${measured.width} × ${measured.height} px`}</p>}
         </div>
       </section>
   );

@@ -34,7 +34,7 @@ test("thư viện API hiển thị lỗi, thử lại và dùng nội dung trả
     if (offline) return route.fulfill({ headers: cors, status: 503 });
     return route.fulfill({ headers: cors, json: {
       items: [{
-        id: "api-item", className: "early_blight", isPublished: true, imageUrl: null,
+        id: "api-item", className: "early_blight", category: "pest", conditions: [], isPublished: true, imageUrl: null,
         info: { displayNameVi: "Mục từ backend", displayNameEn: "API entry", description: "Thông tin từ máy chủ",
           symptoms: [], causes: [], treatment: [], prevention: [], referenceSources: [] },
       }], total: 1, page: 1, pageSize: 48,
@@ -44,6 +44,8 @@ test("thư viện API hiển thị lỗi, thử lại và dùng nội dung trả
   await expect(page.getByRole("alert")).toContainText("Không tải được thư viện bệnh");
   offline = false;
   await page.getByRole("button", { name: "Thử lại" }).click();
+  await expect(page.getByRole("heading", { name: "Mục từ backend" })).toBeVisible();
+  await page.getByRole("button", { name: "Sâu hại", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Mục từ backend" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Bệnh đốm vòng" })).toHaveCount(0);
 });

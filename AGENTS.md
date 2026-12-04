@@ -27,6 +27,7 @@
 - Use the shared response schema for mock and API mode. Add a contract test when changing it and update `docs/API.md`.
 - Enforce ownership and Admin authorization in the .NET API even when the database connection can bypass RLS.
 - Enable RLS on exposed tables, grant least privilege and use `auth.uid()` ownership checks. Roles must come from trusted app metadata/server-side data, not editable user metadata.
+- Supabase SQL migrations in `database/supabase/migrations` own the PostgreSQL schema. ASP.NET Core supplies the verified user subject to its dedicated PostgreSQL session. Keep direct browser grants closed on business tables and use the private Storage API through .NET.
 
 ## Frontend design reference
 

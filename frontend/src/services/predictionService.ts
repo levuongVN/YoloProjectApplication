@@ -4,12 +4,13 @@ import { predictionResponse } from "../types/prediction";
 import { apiClient } from "./apiClient";
 import { mockPredict, type MockScenario } from "./mockPredictionService";
 
-export async function predict(file: File, scenario: MockScenario, signal: AbortSignal) {
+export async function predict(file: File, scenario: MockScenario, signal: AbortSignal, intent?: string) {
   if (env.mode === "mock") return predictionResponse.parse(await mockPredict(scenario, signal));
 
   const form = new FormData();
   form.append("image", file);
   form.append("saveResult", "false");
+  if (intent) form.append("intent", intent);
   try {
     const response = await apiClient.post<unknown>("/predictions", form, { signal });
     const result = predictionResponse.safeParse(response.data);

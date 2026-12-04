@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.Linq.Expressions;
+using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
@@ -13,8 +15,14 @@ namespace TomatoCare.Api.Controllers;
 [ApiController, Route("api/predictions")]
 public sealed class PredictionsController(
     TomatoCareDb db, ImageValidator imageValidator, IPredictionService predictionService,
-    IWebHostEnvironment environment) : ControllerBase
+    IWebHostEnvironment environment, DiseaseCatalog catalog, PredictionReceipts receipts,
+    PredictionStorage storage, SavedPredictions saved) : ControllerBase
 {
+    private static readonly Expression<Func<Prediction, HistoryItem>> History = row =>
+        new HistoryItem(row.Id, row.DiseaseId, row.ModelId, row.PredictedClass, row.Confidence, row.InferenceTimeMs,
+            row.Status, row.CreatedAt, row.ImagePath != null, row.Mode, row.Disease == null ? null : row.Disease.DisplayNameVi,
+            row.Model.Version);
+
     [HttpPost, AllowAnonymous, EnableRateLimiting("prediction")]
     [Consumes("multipart/form-data")]
     [ProducesResponseType<PredictionResponse>(200)]
@@ -27,13 +35,15 @@ public sealed class PredictionsController(
         if (upload.SaveResult)
         {
             if (User.Identity?.IsAuthenticated != true) return Challenge();
+            if (storage.Available)
+                return Problem(statusCode: 400, title: "Hãy xem kết quả và dùng POST /api/predictions/save để xác nhận lưu.");
             return Problem(statusCode: 501, title: "Lưu ảnh sẽ khả dụng khi Storage được kết nối.");
         }
-        if (!environment.IsDevelopment() && !environment.IsEnvironment("Testing"))
+        if (!storage.Available && !environment.IsDevelopment() && !environment.IsEnvironment("Testing"))
             return Problem(statusCode: 503, title: "Dịch vụ nhận diện chưa được cấu hình.");
 
         var image = upload.Image!;
-        var failure = await imageValidator.CheckAsync(image, cancellation);
+        var (failure, mediaType) = await imageValidator.CheckAsync(image, cancellation);
         if (failure == 400)
         {
             ModelState.AddModelError("image", "Ảnh cần là JPEG, PNG hoặc WebP hợp lệ, một khung hình, tối đa 20 megapixel.");
@@ -43,7 +53,39 @@ public sealed class PredictionsController(
         if (failure == 429) return Problem(statusCode: 429, title: "Bộ xử lý ảnh đang bận. Vui lòng thử lại.");
 
         using var stream = image.OpenReadStream();
-        return Ok(await predictionService.PredictAsync(stream, cancellation));
+        var result = await predictionService.PredictAsync(stream, cancellation);
+        var disease = result.Prediction is null ? null : await catalog.GetPublishedAsync(result.Prediction.ClassName, cancellation);
+        result = result with { Disease = disease?.Info };
+        if (!storage.Available || upload.Intent is not Guid intent || intent == Guid.Empty)
+            return Ok(result);
+        var user = User.Identity?.IsAuthenticated == true ? User.UserId() : (Guid?)null;
+        var hash = await PredictionReceipts.ImageHashAsync(image, cancellation);
+        Response.Headers.CacheControl = "no-store";
+        return Ok(result with { Receipt = receipts.Issue(user, intent, hash, mediaType!, disease?.Id, result) });
+    }
+
+    [HttpPost("save"), Authorize, EnableRateLimiting("prediction")]
+    [Consumes("multipart/form-data")]
+    public async Task<IActionResult> Save([FromForm] SavePredictionUpload upload, CancellationToken cancellation)
+    {
+        if (!storage.Available) return Problem(statusCode: 503, title: "Chưa cấu hình lưu ảnh.");
+        var user = User.UserId();
+        var receipt = receipts.Read(upload.Receipt, user, upload.Intent);
+        if (receipt is null) return Problem(statusCode: 400, title: "Phiếu nhận diện đã hết hạn hoặc không hợp lệ.");
+        if (upload.Image!.Length > ImageValidator.MaxImageBytes)
+            return Problem(statusCode: 413, title: "Ảnh vượt quá 5 MB.");
+        if (await PredictionReceipts.ImageHashAsync(upload.Image, cancellation) != receipt.ImageHash)
+            return Problem(statusCode: 400, title: "Ảnh không khớp với kết quả nhận diện ban đầu.");
+        try
+        {
+            var result = await saved.SaveAsync(receipt, user, upload.Image);
+            if (result == 200) return Ok(new { id = receipt.Id });
+            return Problem(statusCode: result, title: result == 409 ? "Phiếu đang được xử lý hoặc không còn khả dụng." : "Chưa thể lưu kết quả.");
+        }
+        catch (Exception error) when (IsStorageFailure(error))
+        {
+            return Problem(statusCode: 503, title: "Chưa xác nhận được việc lưu ảnh. Hãy thử lưu lại.");
+        }
     }
 
     [HttpGet, Authorize]
@@ -56,20 +98,21 @@ public sealed class PredictionsController(
             return ValidationProblem(ModelState);
         }
         var userId = User.UserId();
-        var rows = db.Predictions.AsNoTracking().Where(row => row.UserId == userId);
+        var rows = db.Predictions.AsNoTracking().Where(row => row.UserId == userId && row.Status != "pending");
         if (!string.IsNullOrWhiteSpace(filter.Query))
         {
             var term = filter.Query.Trim().ToLowerInvariant();
-            rows = rows.Where(row => row.PredictedClass != null && row.PredictedClass.ToLower().Contains(term));
+            rows = rows.Where(row => row.PredictedClass != null && row.PredictedClass.ToLower().Contains(term) ||
+                row.Disease != null && row.Disease.DisplayNameVi.ToLower().Contains(term));
         }
+        if (filter.Mode is not null) rows = rows.Where(row => row.Mode == filter.Mode);
         if (filter.DiseaseId is Guid disease) rows = rows.Where(row => row.DiseaseId == disease);
         if (filter.From is DateTimeOffset from) rows = rows.Where(row => row.CreatedAt >= from.ToUniversalTime());
         if (filter.To is DateTimeOffset to) rows = rows.Where(row => row.CreatedAt <= to.ToUniversalTime());
         var total = await rows.CountAsync(cancellation);
         var items = await rows.OrderByDescending(row => row.CreatedAt).ThenBy(row => row.Id)
             .Skip((filter.Page - 1) * filter.PageSize).Take(filter.PageSize)
-            .Select(row => new HistoryItem(row.Id, row.DiseaseId, row.ModelId, row.PredictedClass, row.Confidence,
-                row.InferenceTimeMs, row.Status, row.CreatedAt, row.ImagePath != null))
+            .Select(History)
             .ToListAsync(cancellation);
         return Ok(new PageResult<HistoryItem>(items, filter.Page, filter.PageSize, total));
     }
@@ -77,36 +120,78 @@ public sealed class PredictionsController(
     [HttpGet("{id:guid}"), Authorize]
     public async Task<ActionResult<HistoryItem>> Detail(Guid id, CancellationToken cancellation)
     {
-        var row = await FindAccessibleAsync(id, cancellation);
+        var userId = User.UserId();
+        var isAdmin = await db.Profiles.AnyAsync(row => row.Id == userId && row.Role == "admin", cancellation);
+        var row = await db.Predictions.AsNoTracking().Where(item => item.Id == id && item.Status != "pending" &&
+            (item.UserId == userId || isAdmin)).Select(History).SingleOrDefaultAsync(cancellation);
         if (row is null) return NotFound();
-        return Ok(new HistoryItem(row.Id, row.DiseaseId, row.ModelId, row.PredictedClass, row.Confidence,
-            row.InferenceTimeMs, row.Status, row.CreatedAt, row.ImagePath != null));
+        return Ok(row);
+    }
+
+    [HttpGet("{id:guid}/report"), Authorize]
+    public async Task<ActionResult<SavedPredictionDetail>> Report(Guid id, CancellationToken cancellation)
+    {
+        var user = User.UserId();
+        var rows = db.Predictions.AsNoTracking().Where(row => row.Id == id && row.UserId == user && row.Status == "completed");
+        var row = await rows.Include(item => item.Model).Include(item => item.Disease).SingleOrDefaultAsync(cancellation);
+        if (row is null) return NotFound();
+        var disease = row.DiseaseId is Guid key ? await catalog.GetPublishedAsync(key.ToString(), cancellation) : null;
+        var prediction = row.PredictedClass is { } name && row.Confidence is decimal confidence
+            ? new PredictionCandidate(name, (double)confidence, row.IsLowConfidence) : null;
+        var result = new PredictionResponse(row.Id, row.Mode, new(row.Model.ModelName, row.Model.Version, row.Model.TaskType),
+            prediction, JsonSerializer.Deserialize<TopPrediction[]>(row.TopPredictions) ?? [], row.InferenceTimeMs,
+            disease?.Info, JsonSerializer.Deserialize<Detection[]>(row.Detections) ?? []);
+        var feedback = await db.Feedbacks.AsNoTracking().Where(item => item.PredictionId == id && item.UserId == user)
+            .Select(item => new FeedbackResponseData(item.IsCorrect, item.SuggestedClass, item.Comment)).SingleOrDefaultAsync(cancellation);
+        var item = new HistoryItem(row.Id, row.DiseaseId, row.ModelId, row.PredictedClass, row.Confidence, row.InferenceTimeMs,
+            row.Status, row.CreatedAt, row.ImagePath != null, row.Mode, row.Disease?.DisplayNameVi, row.Model.Version);
+        return Ok(new SavedPredictionDetail(item, result, feedback));
+    }
+
+    [HttpGet("{id:guid}/image"), Authorize]
+    public async Task<IActionResult> Image(Guid id, CancellationToken cancellation)
+    {
+        var user = User.UserId();
+        var path = await db.Predictions.AsNoTracking()
+            .Where(row => row.Id == id && row.UserId == user && row.Status == "completed").Select(row => row.ImagePath)
+            .SingleOrDefaultAsync(cancellation);
+        if (path is null) return NotFound();
+        if (!storage.Available) return Problem(statusCode: 503, title: "Chưa cấu hình lưu trữ ảnh.");
+        Response.Headers.CacheControl = "no-store";
+        try { return Ok(new { url = await storage.SignAsync(path, cancellation), expiresIn = PredictionStorage.SignedUrlSeconds }); }
+        catch (Exception error) when (IsStorageFailure(error))
+        {
+            return Problem(statusCode: 503, title: "Chưa thể mở ảnh đã lưu.");
+        }
     }
 
     [HttpDelete("{id:guid}"), Authorize]
-    public async Task<IActionResult> Delete(Guid id, CancellationToken cancellation)
+    public async Task<IActionResult> Delete(Guid id)
     {
-        var row = await FindAccessibleAsync(id, cancellation);
-        if (row is null) return NotFound();
-        if (row.ImagePath is not null) return Problem(statusCode: 501, title: "Cần kết nối Storage trước khi xóa ảnh đã lưu.");
-        var feedback = await db.Feedbacks.SingleOrDefaultAsync(item => item.PredictionId == id, cancellation);
-        if (feedback is not null) db.Feedbacks.Remove(feedback);
-        db.Predictions.Remove(row);
-        await db.SaveChangesAsync(cancellation);
-        return NoContent();
+        try
+        {
+            return await saved.DeleteAsync(id, User.UserId()) switch
+            {
+                204 => NoContent(),
+                404 => NotFound(),
+                409 => Problem(statusCode: 409, title: "Kết quả đang được xử lý. Hãy thử lại."),
+                _ => Problem(statusCode: 503, title: "Chưa thể xóa kết quả."),
+            };
+        }
+        catch (Exception error) when (IsStorageFailure(error))
+        {
+            return Problem(statusCode: 503, title: "Chưa xác nhận được việc xóa ảnh. Hãy thử xóa lại.");
+        }
     }
 
-    private async Task<Prediction?> FindAccessibleAsync(Guid id, CancellationToken cancellation)
-    {
-        var userId = User.UserId();
-        var isAdmin = await db.Profiles.AnyAsync(row => row.Id == userId && row.Role == "admin", cancellation);
-        return await db.Predictions.SingleOrDefaultAsync(row => row.Id == id && (row.UserId == userId || isAdmin), cancellation);
-    }
+    private static bool IsStorageFailure(Exception error) =>
+        error is StorageUnavailableException or HttpRequestException or OperationCanceledException;
 }
 
 public sealed class HistoryQuery : PageQuery
 {
     [StringLength(120)] public string? Query { get; init; }
+    [RegularExpression("^(mock|model)$")] public string? Mode { get; init; }
     public Guid? DiseaseId { get; init; }
     public DateTimeOffset? From { get; init; }
     public DateTimeOffset? To { get; init; }

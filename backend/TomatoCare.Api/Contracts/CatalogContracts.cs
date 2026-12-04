@@ -14,7 +14,8 @@ public sealed record DiseaseInfo(
     string DisplayNameVi, string DisplayNameEn, string Description, string[] Symptoms,
     string[] Causes, string[] Treatment, string[] Prevention, ReferenceSource[] ReferenceSources);
 
-public sealed record DiseaseDetails(Guid Id, string ClassName, string? ImageUrl, bool IsPublished, DiseaseInfo Info);
+public sealed record DiseaseDetails(Guid Id, string ClassName, string Category, string? ImageUrl, bool IsPublished,
+    DiseaseInfo Info, string[] Conditions);
 
 public sealed class DiseaseInput : IValidatableObject
 {
@@ -24,6 +25,8 @@ public sealed class DiseaseInput : IValidatableObject
     public string DisplayNameVi { get; init; } = "";
     [Required, StringLength(150)]
     public string DisplayNameEn { get; init; } = "";
+    [Required, RegularExpression("^(fungal|oomycete|bacterial|viral|healthy|pest|other)$")]
+    public string Category { get; init; } = "other";
     [Required, StringLength(5000)]
     public string Description { get; init; } = "";
     [StringLength(2048), HttpUrl]
@@ -34,6 +37,8 @@ public sealed class DiseaseInput : IValidatableObject
     public string[] Symptoms { get; init; } = [];
     [Required, MaxLength(25)]
     public string[] Causes { get; init; } = [];
+    [Required, MaxLength(25)]
+    public string[] Conditions { get; init; } = [];
     [Required, MaxLength(25)]
     public string[] Treatment { get; init; } = [];
     [Required, MaxLength(25)]
@@ -46,7 +51,7 @@ public sealed class DiseaseInput : IValidatableObject
             yield return new ValidationResult("Thông tin công khai cần ít nhất một nguồn tham khảo.", [nameof(ReferenceSources)]);
         if (ReferenceSources.Any(source => source is null))
             yield return new ValidationResult("Nguồn tham khảo không được để trống.", [nameof(ReferenceSources)]);
-        foreach (var field in new[] { (nameof(Symptoms), Symptoms), (nameof(Causes), Causes), (nameof(Treatment), Treatment), (nameof(Prevention), Prevention) })
+        foreach (var field in new[] { (nameof(Symptoms), Symptoms), (nameof(Causes), Causes), (nameof(Conditions), Conditions), (nameof(Treatment), Treatment), (nameof(Prevention), Prevention) })
             if (field.Item2.Any(item => string.IsNullOrWhiteSpace(item) || item.Length > 1000))
                 yield return new ValidationResult("Mỗi mục cần từ 1 đến 1000 ký tự.", [field.Item1]);
     }

@@ -11,12 +11,12 @@ namespace TomatoCare.Api.Infrastructure;
 
 public static class Auth
 {
-    public static void AddTomatoCareAuth(this IServiceCollection services, IConfiguration configuration)
+    public static void AddTomatoCareAuth(this IServiceCollection services, IConfiguration configuration, SupabaseSettings? supabase)
     {
-        var issuer = configuration["Supabase:JwtIssuer"]?.TrimEnd('/');
+        var issuer = supabase?.Issuer ?? configuration["Supabase:JwtIssuer"]?.TrimEnd('/');
         var audience = configuration["Supabase:JwtAudience"] ?? "authenticated";
         if (!string.IsNullOrWhiteSpace(issuer) &&
-            (!Uri.TryCreate(issuer, UriKind.Absolute, out var uri) || uri.Scheme != "https" ||
+            (!Uri.TryCreate(issuer, UriKind.Absolute, out var uri) || (uri.Scheme != "https" && supabase?.Url.IsLoopback != true) ||
              uri.AbsolutePath != "/auth/v1" || uri.UserInfo.Length + uri.Query.Length + uri.Fragment.Length != 0))
             throw new InvalidOperationException("Supabase:JwtIssuer must be an HTTPS URL ending in /auth/v1.");
 
@@ -41,7 +41,7 @@ public static class Auth
             {
                 var keysUrl = $"{issuer}/.well-known/jwks.json";
                 options.ConfigurationManager = new ConfigurationManager<OpenIdConnectConfiguration>(
-                    keysUrl, new JwksRetriever(issuer), new HttpDocumentRetriever { RequireHttps = true });
+                    keysUrl, new JwksRetriever(issuer), new HttpDocumentRetriever { RequireHttps = new Uri(issuer).Scheme == "https" });
             }
             options.Events = new JwtBearerEvents
             {
@@ -59,6 +59,7 @@ public static class Auth
             policy.RequireAuthenticatedUser().AddRequirements(new AdminRequirement()));
         services.AddScoped<IAuthorizationHandler, AdminHandler>();
     }
+
 
     public static Guid UserId(this ClaimsPrincipal principal) => Guid.Parse(principal.FindFirstValue("sub")!);
 

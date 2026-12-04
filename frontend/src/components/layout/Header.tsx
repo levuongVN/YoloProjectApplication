@@ -1,11 +1,15 @@
 import { Menu, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { env } from "../../config/env";
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/Button";
 import { MockBadge } from "../ui/MockBadge";
 import { Brand } from "./Brand";
+import { useAuth } from "../../features/auth/authContext";
+import { authConfigured } from "../../features/auth/supabase";
+
+const AccountMenu = lazy(() => import("../../features/auth/AccountMenu").then((module) => ({ default: module.AccountMenu })));
 
 const links = [
   { to: "/", label: "Trang chủ" },
@@ -15,6 +19,7 @@ const links = [
 
 export function Header() {
   const location = useLocation();
+  const { session, loading } = useAuth();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const navItems = links.map(({ to, label }) => {
@@ -39,7 +44,8 @@ export function Header() {
         <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 md:flex">{navItems}</nav>
         <div className="flex items-center gap-3">
           {env.mode === "mock" && <div className="hidden sm:block"><MockBadge compact /></div>}
-          <span className="hidden text-xs text-muted lg:inline">Đăng nhập · Sắp có</span>
+          {authConfigured ? <Suspense fallback={null}><AccountMenu /></Suspense>
+            : <span className="hidden text-xs text-muted lg:inline">Đăng nhập · Sắp có</span>}
           <Button ref={toggle} type="button" variant="ghost" size="icon" className="md:hidden"
             aria-label={open ? "Đóng menu" : "Mở menu"} aria-controls="mobile-nav" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
@@ -48,6 +54,10 @@ export function Header() {
       </div>
       <div id="mobile-nav" hidden={!open} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line md:hidden">
         <nav aria-label="Điều hướng di động" className="shell flex flex-col gap-1 py-3">{navItems}</nav>
+        {authConfigured && !session && !loading && <div className="shell flex flex-wrap gap-2 pb-3">
+          <Button asChild onClick={() => setOpen(false)}><Link to="/dang-nhap">Đăng nhập</Link></Button>
+          <Button asChild variant="secondary" onClick={() => setOpen(false)}><Link to="/dang-ky">Đăng ký</Link></Button>
+        </div>}
         {env.mode === "mock" && <div className="shell pb-3"><MockBadge /></div>}
       </div>
     </header>

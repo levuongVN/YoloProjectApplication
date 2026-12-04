@@ -50,3 +50,11 @@ Phục vụ ảnh JSX qua asset cục bộ. Sáu lớp minh họa dùng ảnh ch
 
 Giữ Canvas 2D và bỏ tô màu phẳng theo từng mặt. Renderer nội suy tọa độ UV và ánh sáng trên lưới, dùng bộ đệm sâu để xử lý mặt chồng lấp và lưu texture theo trạng thái. Kích thước Canvas giới hạn 800 × 488 px. Module tải riêng. Vẽ theo thao tác khi hiển thị và dọn observer, listener, animation frame khi rời màn hình.
 
+## ADR-013 – Supabase SQL là nguồn schema Phase 4
+
+CLI quản lý migration và seed idempotent. EF Core ánh xạ SQL khi chạy với PostgreSQL. Vai trò runtime dùng session pooler hoặc direct, RLS đọc UUID đã xác minh trên phiên, browser dùng Supabase Auth và URL ảnh được ký.
+
+## ADR-014 – Lưu kết quả qua phiếu và trạng thái bền vững
+
+Phiếu gắn hash ảnh với kết quả server trong 20 phút. PostgreSQL ghi nhận lần dùng phiếu và dự đoán pending trước khi gọi Storage. Sau upload hoặc xóa, backend xác nhận trạng thái trước khi báo thành công. [Các trường hợp retry](SECURITY.md)
+
