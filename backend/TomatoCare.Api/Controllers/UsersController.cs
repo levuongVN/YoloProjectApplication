@@ -5,6 +5,8 @@ using Microsoft.EntityFrameworkCore;
 using TomatoCare.Api.Contracts;
 using TomatoCare.Api.Data;
 using TomatoCare.Api.Infrastructure;
+using TomatoCare.Api.Services;
+using TomatoCare.Api.Services.Onnx;
 
 namespace TomatoCare.Api.Controllers;
 
@@ -32,28 +34,60 @@ public sealed class UsersController(TomatoCareDb db, TimeProvider clock) : Contr
 }
 
 [ApiController, Route("api/admin"), Authorize(Policy = "Admin")]
-public sealed class AdminController(TomatoCareDb db, TimeProvider clock) : ControllerBase
+public sealed class AdminController(TomatoCareDb db, TimeProvider clock, IPredictionService prediction) : ControllerBase
 {
     [HttpGet("users")]
-    public async Task<PageResult<ProfileResponse>> Users([FromQuery] PageQuery page, CancellationToken cancellation)
+    public async Task<PageResult<ProfileResponse>> Users([FromQuery] AdminUserQuery options, CancellationToken cancellation)
     {
-        var total = await db.Profiles.CountAsync(cancellation);
-        var items = await db.Profiles.AsNoTracking().OrderByDescending(row => row.CreatedAt).ThenBy(row => row.Id)
-            .Skip((page.Page - 1) * page.PageSize).Take(page.PageSize)
+        var users = db.Profiles.AsNoTracking();
+        if (options.Role is not null) users = users.Where(row => row.Role == options.Role);
+        if (!string.IsNullOrWhiteSpace(options.Query))
+        {
+            var term = options.Query.Trim().ToLowerInvariant();
+            users = Guid.TryParse(term, out var id)
+                ? users.Where(row => row.Id == id)
+                : users.Where(row => row.FullName != null && row.FullName.ToLower().Contains(term));
+        }
+        var total = await users.CountAsync(cancellation);
+        var items = await users.OrderByDescending(row => row.CreatedAt).ThenBy(row => row.Id)
+            .Skip((options.Page - 1) * options.PageSize).Take(options.PageSize)
             .Select(row => new ProfileResponse(row.Id, row.FullName, row.AvatarUrl, row.Role, row.CreatedAt, row.UpdatedAt))
             .ToListAsync(cancellation);
-        return new PageResult<ProfileResponse>(items, page.Page, page.PageSize, total);
+        return new PageResult<ProfileResponse>(items, options.Page, options.PageSize, total);
     }
 
     [HttpGet("models")]
-    public async Task<PageResult<AdminModelResponse>> Models([FromQuery] PageQuery page, CancellationToken cancellation)
+    public async Task<PageResult<AdminModelResponse>> Models([FromQuery] PageQuery options, CancellationToken cancellation)
     {
         var total = await db.AiModels.CountAsync(cancellation);
         var rows = await db.AiModels.AsNoTracking().OrderByDescending(row => row.CreatedAt).ThenBy(row => row.Id)
-            .Skip((page.Page - 1) * page.PageSize).Take(page.PageSize).ToListAsync(cancellation);
+            .Skip((options.Page - 1) * options.PageSize).Take(options.PageSize).ToListAsync(cancellation);
         var items = rows.Select(row => new AdminModelResponse(row.Id, row.ModelName, row.Version, row.TaskType,
             System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>(row.Metrics), row.IsActive, row.CreatedAt)).ToArray();
-        return new PageResult<AdminModelResponse>(items, page.Page, page.PageSize, total);
+        return new PageResult<AdminModelResponse>(items, options.Page, options.PageSize, total);
+    }
+
+    [HttpGet("system")]
+    public async Task<object> SystemStatus(CancellationToken cancellation)
+    {
+        var health = prediction is OnnxPredictionService onnx ? onnx.Health
+            : new PredictionHealth("ok", "mock", false, false, null, null);
+        var database = db.Database.IsRelational()
+            ? (await db.Database.CanConnectAsync(cancellation) ? "available" : "unavailable")
+            : "not_checked";
+        return new
+        {
+            api = "available", prediction = health, database, auth = "not_checked", storage = "not_checked",
+            official = new
+            {
+                model = Yolo26Model.Identity, precision = "FP32", runtime = "ONNX Runtime 1.24.4 CPU",
+                inputSize = Yolo26Model.Side, artifactBytes = Yolo26Model.FileSize, sha256 = Yolo26Model.Sha256,
+                confidence = Yolo26Model.Confidence, nmsIou = Yolo26Model.NmsIou,
+                classes = Yolo26Model.Classes.Select((item, i) => new { id = i, item.Key, item.Original, item.Label }),
+                parity = new { images = 39, matched = 160, expected = 160, meanIou = .999934481, minIou = .997258838, maxConfidenceDelta = .002243277 },
+                benchmark = new { machine = "Apple M1 · macOS 26.5.1 arm64 · CPU", date = "2026-12-05", nativeMedianMs = 290.55, nativeP95Ms = 344.30, pipelineMedianMs = 305.78 }
+            }
+        };
     }
 
     [HttpGet("dashboard")]
@@ -66,6 +100,9 @@ public sealed class AdminController(TomatoCareDb db, TimeProvider clock) : Contr
         var start = new DateTimeOffset(today.AddDays(1 - days), TimeSpan.Zero);
         var end = new DateTimeOffset(today.AddDays(1), TimeSpan.Zero);
         var all = db.Predictions.AsNoTracking().Where(row => row.Status == "completed");
+        var totalUsers = await db.Profiles.CountAsync(cancellation);
+        var totalFeedback = await db.Feedbacks.CountAsync(cancellation);
+        var totalDiseases = await db.Diseases.CountAsync(cancellation);
         var counts = await all.GroupBy(row => row.Mode)
             .Select(group => new PredictionModeCount(group.Key, group.Count())).ToListAsync(cancellation);
         if (mode is not null) all = all.Where(row => row.Mode == mode);
@@ -76,14 +113,51 @@ public sealed class AdminController(TomatoCareDb db, TimeProvider clock) : Contr
         var byClass = await rows.Where(row => row.PredictedClass != null).GroupBy(row => row.PredictedClass!)
             .Select(group => new { ClassName = group.Key, Count = group.Count() })
             .OrderByDescending(item => item.Count).ThenBy(item => item.ClassName).ToListAsync(cancellation);
+        var feedback = await (from reply in db.Feedbacks.AsNoTracking()
+            join image in all on reply.PredictionId equals image.Id
+            where reply.CreatedAt >= start && reply.CreatedAt < end
+            group reply by reply.IsCorrect into groupRows
+            select new FeedbackCount(groupRows.Key, groupRows.Count())).ToListAsync(cancellation);
+        var detections = await DetectionCounts(start, end, mode, rows, cancellation);
         var timeline = Enumerable.Range(0, days).Select(index =>
         {
             var date = DateOnly.FromDateTime(start.UtcDateTime.AddDays(index));
             return new PredictionDay(date, byDay.GetValueOrDefault(date));
         }).ToArray();
         return new DashboardResponse(period, total, timeline,
-            byClass.Select(item => new PredictionCount(item.ClassName, item.Count)).ToArray(), counts, mode);
+            byClass.Select(item => new PredictionCount(item.ClassName, item.Count)).ToArray(), counts, mode,
+            totalUsers, totalFeedback, totalDiseases, counts.Sum(item => item.Count), timeline.Sum(item => item.Count),
+            detections.Sum(item => item.Boxes), detections, feedback);
     }
+
+    private async Task<List<DetectionCount>> DetectionCounts(DateTimeOffset start, DateTimeOffset end, string? mode,
+        IQueryable<Prediction> rows, CancellationToken cancellation)
+    {
+        if (db.Database.IsRelational())
+            return await db.Database.SqlQuery<DetectionCount>($"""
+                select region.value ->> 'ClassName' as "ClassName",
+                       count(distinct image.id)::int as "Images", count(*)::int as "Boxes"
+                  from public.predictions as image
+                  cross join lateral jsonb_array_elements(image.detections) as region(value)
+                 where image.status = 'completed' and image.created_at >= {start} and image.created_at < {end}
+                   and ({mode}::text is null or image.mode = {mode}::text)
+                   and region.value ->> 'ClassName' is not null
+                 group by region.value ->> 'ClassName'
+                 order by "Images" desc, "ClassName"
+                """).ToListAsync(cancellation);
+
+        var saved = await rows.Select(item => new { item.Id, item.Detections }).ToListAsync(cancellation);
+        return saved.SelectMany(item => (System.Text.Json.JsonSerializer.Deserialize<Detection[]>(item.Detections) ?? [])
+                .Select(region => new { item.Id, region.ClassName }))
+            .GroupBy(item => item.ClassName).Select(group => new DetectionCount(group.Key, group.Select(item => item.Id).Distinct().Count(), group.Count()))
+            .OrderByDescending(item => item.Images).ThenBy(item => item.ClassName).ToList();
+    }
+}
+
+public sealed class AdminUserQuery : PageQuery
+{
+    [StringLength(120)] public string? Query { get; init; }
+    [RegularExpression("^(admin|user)$")] public string? Role { get; init; }
 }
 
 public sealed record ProfileInput([StringLength(150)] string? FullName,
@@ -101,6 +175,10 @@ public sealed record AdminModelResponse(Guid Id, string Name, string Version, st
 public sealed record PredictionCount(string ClassName, int Count);
 public sealed record PredictionDay(DateOnly Date, int Count);
 public sealed record PredictionModeCount(string Mode, int Count);
+public sealed record DetectionCount(string ClassName, int Images, int Boxes);
+public sealed record FeedbackCount(bool IsCorrect, int Count);
 public sealed record DashboardResponse(string Period, int TotalPredictions,
     IReadOnlyList<PredictionDay> ByDay, IReadOnlyList<PredictionCount> ByClass,
-    IReadOnlyList<PredictionModeCount> ByMode, string? Mode);
+    IReadOnlyList<PredictionModeCount> ByMode, string? Mode,
+    int TotalUsers, int TotalFeedback, int TotalDiseases, int AllSavedImages, int PeriodSavedImages, int PeriodBoxes,
+    IReadOnlyList<DetectionCount> ByDetectionClass, IReadOnlyList<FeedbackCount> FeedbackByCorrectness);

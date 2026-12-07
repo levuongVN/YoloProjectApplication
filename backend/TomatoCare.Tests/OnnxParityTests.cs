@@ -70,6 +70,12 @@ public sealed class OnnxParityTests
         await File.WriteAllTextAsync(output, JsonSerializer.Serialize(new
         {
             runtime = Microsoft.ML.OnnxRuntime.OrtEnv.Instance().GetVersionString(),
+            model = Yolo26Model.Identity,
+            artifactSha256 = Yolo26Model.Sha256,
+            coordinates = "normalized xyxy in the EXIF-oriented original image",
+            config = new { provider = "CPU", imageSize = Yolo26Model.Side, batch = 1,
+                confidence = Yolo26Model.Confidence, nmsIou = Yolo26Model.NmsIou,
+                classAware = true, maxDetections = Yolo26Model.MaxDetections },
             os = RuntimeInformation.OSDescription,
             arch = RuntimeInformation.ProcessArchitecture.ToString(),
             warmup = Math.Min(inputs.Length, 3),

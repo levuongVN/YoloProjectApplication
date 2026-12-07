@@ -9,7 +9,7 @@ import { cleanFixtureUser, fixtureUser, sql, uuid } from "./phase41-fixtures.mjs
 
 const baseURL = process.env.PHASE4_UI_URL ?? "http://127.0.0.1:5186";
 const api = process.env.PHASE5_API_URL ?? "http://127.0.0.1:5080/api";
-for (const endpoint of [baseURL, api]) assert.equal(new URL(endpoint).hostname, "127.0.0.1");
+for (const endpoint of [baseURL, api]) assert.ok(["127.0.0.1", "localhost"].includes(new URL(endpoint).hostname));
 
 const health = await fetch(`${api}/health`).then((response) => response.json());
 assert.equal(health.predictionMode, "onnx");

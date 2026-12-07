@@ -1,0 +1,2494 @@
+{
+  "runtime": "1.24.4",
+  "model": {
+    "name": "YOLO26-M",
+    "version": "fp32-500087cc5768",
+    "taskType": "detection"
+  },
+  "artifactSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "coordinates": "normalized xyxy in the EXIF-oriented original image",
+  "config": {
+    "provider": "CPU",
+    "imageSize": 640,
+    "batch": 1,
+    "confidence": 0.5,
+    "nmsIou": 0.5,
+    "classAware": true,
+    "maxDetections": 300
+  },
+  "os": "macOS 26.5.1",
+  "arch": "Arm64",
+  "warmup": 3,
+  "peakWorkingSetBytes": 0,
+  "samples": [
+    {
+      "image": "fixture-exif-orientation-6.jpg",
+      "sha256": "b317d487e47936b1aecbf85c4600c489e8202f67fb971b72f374888c7969c8c4",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 889.68,
+      "totalTimeMs": 969.7818,
+      "detections": [
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.90585554,
+          "box": [
+            0.2266094,
+            0.0961119,
+            0.8173655,
+            0.9190674
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        }
+      ]
+    },
+    {
+      "image": "fixture-landscape.jpg",
+      "sha256": "b5bdc576f8a821545132cc295f7ddc40afa14fec630f7c4320b2b1e87a8be57d",
+      "imageWidth": 640,
+      "imageHeight": 320,
+      "inferenceTimeMs": 552.21,
+      "totalTimeMs": 646.6841,
+      "detections": [
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.95453811,
+          "box": [
+            0.2531928,
+            0.1078816,
+            0.7938263,
+            0.9013622
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        }
+      ]
+    },
+    {
+      "image": "fixture-no-leaf.png",
+      "sha256": "bf2cb59e54388085c012927c943f4f3e8d549e419c38577adc165f00f52fd7ce",
+      "imageWidth": 257,
+      "imageHeight": 521,
+      "inferenceTimeMs": 646.3,
+      "totalTimeMs": 687.569,
+      "detections": []
+    },
+    {
+      "image": "fixture-photo-exif-portrait.jpg",
+      "sha256": "8186cc0fc0c98473bf8eb09f82deb378898cb3cea834d2f3cd345ad450fcc8fb",
+      "imageWidth": 960,
+      "imageHeight": 1060,
+      "inferenceTimeMs": 515.58,
+      "totalTimeMs": 580.3159,
+      "detections": [
+        {
+          "className": "healthy",
+          "confidence": 0.93969584,
+          "box": [
+            0.0081851,
+            0.5233174,
+            0.4602637,
+            0.7124097
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.63809162,
+          "box": [
+            0.1677336,
+            0.304871,
+            0.8296739,
+            0.8146978
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        }
+      ]
+    },
+    {
+      "image": "fixture-photo-resized-landscape.jpg",
+      "sha256": "e67222dc57e632cf1a18cc05d6e9e88baad65c5375d93d23bde72c7c0c89e572",
+      "imageWidth": 913,
+      "imageHeight": 612,
+      "inferenceTimeMs": 580.61,
+      "totalTimeMs": 629.2867,
+      "detections": [
+        {
+          "className": "healthy",
+          "confidence": 0.93579173,
+          "box": [
+            0.0522204,
+            0.3685723,
+            0.3946392,
+            0.8219507
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.91854984,
+          "box": [
+            0.5313168,
+            0.3283133,
+            0.6731035,
+            0.8175947
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.91377848,
+          "box": [
+            0.8056297,
+            0,
+            0.9162521,
+            0.3600572
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.91335756,
+          "box": [
+            0.8236483,
+            0.376178,
+            0.9529009,
+            0.767712
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.80096424,
+          "box": [
+            0.7011889,
+            0.1249386,
+            0.7556155,
+            0.3611512
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        }
+      ]
+    },
+    {
+      "image": "sample_003835.jpg",
+      "sha256": "82d27a1394ed0354ab96053f131cc5b2410a88826327c20bd8fde8af86340eb4",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 443.67,
+      "totalTimeMs": 512.1957,
+      "detections": [
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.90636051,
+          "box": [
+            0.2264975,
+            0.0964692,
+            0.8171177,
+            0.9191188
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        }
+      ]
+    },
+    {
+      "image": "sample_003861.jpg",
+      "sha256": "6d1016a930fd25103b37880407985237fd20a9e2b8f55a3b25c061b764d0e613",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 422.84,
+      "totalTimeMs": 510.5699,
+      "detections": [
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.91068137,
+          "box": [
+            0.7383723,
+            0.1777519,
+            0.9950232,
+            0.7883476
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.89097095,
+          "box": [
+            0.3292975,
+            0.082877,
+            0.737923,
+            0.9910204
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.88992596,
+          "box": [
+            0.0113763,
+            0.0249315,
+            0.3560508,
+            0.8341722
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        }
+      ]
+    },
+    {
+      "image": "sample_003870.jpg",
+      "sha256": "6395eb30ef303d5cd4b1e511003e2841e4e431f65b00b1cb97b3248a0d3fba7c",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 446.18,
+      "totalTimeMs": 521.2556,
+      "detections": [
+        {
+          "className": "early_blight",
+          "confidence": 0.86990982,
+          "box": [
+            0.8491375,
+            0.233941,
+            0.9999523,
+            0.4705048
+          ],
+          "classId": 0,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m v\u00F2ng",
+          "category": "fungal"
+        }
+      ]
+    },
+    {
+      "image": "sample_003872.jpg",
+      "sha256": "9128453bdc1b100659c43922abc6a34aa465be7929a875e1149b9b5038d2c48e",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 491.09,
+      "totalTimeMs": 571.1325,
+      "detections": [
+        {
+          "className": "early_blight",
+          "confidence": 0.87751067,
+          "box": [
+            0.1127939,
+            0.6840596,
+            0.502376,
+            0.9990958
+          ],
+          "classId": 0,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m v\u00F2ng",
+          "category": "fungal"
+        },
+        {
+          "className": "early_blight",
+          "confidence": 0.86499,
+          "box": [
+            0.1507235,
+            0.4415097,
+            0.4305957,
+            0.7716081
+          ],
+          "classId": 0,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m v\u00F2ng",
+          "category": "fungal"
+        },
+        {
+          "className": "early_blight",
+          "confidence": 0.75578064,
+          "box": [
+            0.4447206,
+            0.035927,
+            0.7581887,
+            0.7621845
+          ],
+          "classId": 0,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m v\u00F2ng",
+          "category": "fungal"
+        },
+        {
+          "className": "early_blight",
+          "confidence": 0.70180887,
+          "box": [
+            0.7169618,
+            0.7381629,
+            0.9726065,
+            0.9999523
+          ],
+          "classId": 0,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m v\u00F2ng",
+          "category": "fungal"
+        },
+        {
+          "className": "early_blight",
+          "confidence": 0.65768397,
+          "box": [
+            0.4093824,
+            0.5557076,
+            0.778323,
+            0.999763
+          ],
+          "classId": 0,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m v\u00F2ng",
+          "category": "fungal"
+        }
+      ]
+    },
+    {
+      "image": "sample_003886.jpg",
+      "sha256": "b027a9815fd324fa47ec3103b08ce69aad3f702c090b9a788a68d61cbb780e87",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 421.7,
+      "totalTimeMs": 521.7643,
+      "detections": [
+        {
+          "className": "leaf_miner",
+          "confidence": 0.93120742,
+          "box": [
+            0.3727567,
+            0.5483653,
+            0.5519618,
+            0.9082802
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        },
+        {
+          "className": "leaf_miner",
+          "confidence": 0.92816764,
+          "box": [
+            0.4939695,
+            0.4273515,
+            0.7171942,
+            0.7250546
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        },
+        {
+          "className": "leaf_miner",
+          "confidence": 0.91994661,
+          "box": [
+            0.5513962,
+            0.2549946,
+            0.7788714,
+            0.4250918
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        },
+        {
+          "className": "leaf_miner",
+          "confidence": 0.91268158,
+          "box": [
+            0.3372508,
+            0.2931034,
+            0.5244878,
+            0.4530186
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        },
+        {
+          "className": "leaf_miner",
+          "confidence": 0.90595043,
+          "box": [
+            0.3161111,
+            0.4266223,
+            0.4961069,
+            0.6413426
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        }
+      ]
+    },
+    {
+      "image": "sample_003888.jpg",
+      "sha256": "b3d7c90ecd0dc15d89ec5c9ed9578a8ba38166c620938ee683a7ca43ba94e9bf",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 427.12,
+      "totalTimeMs": 522.8014,
+      "detections": [
+        {
+          "className": "leaf_miner",
+          "confidence": 0.95224977,
+          "box": [
+            0.0075144,
+            0,
+            1,
+            1
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        }
+      ]
+    },
+    {
+      "image": "sample_003915.jpg",
+      "sha256": "a2afabf667f21cc327f0478a87ab65fef62d16496ea75849019768dc2aea8504",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 406.79,
+      "totalTimeMs": 489.0516,
+      "detections": [
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.90425348,
+          "box": [
+            0.104189,
+            0.0696554,
+            0.8852721,
+            0.9295658
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        }
+      ]
+    },
+    {
+      "image": "sample_003924.jpg",
+      "sha256": "e40a2243999a3485839c32b8df0a5fb47111271437d3c8d02a88874226304749",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 376.87,
+      "totalTimeMs": 436.5073,
+      "detections": [
+        {
+          "className": "spider_mites",
+          "confidence": 0.88522083,
+          "box": [
+            0.3167315,
+            0.322307,
+            0.4948183,
+            0.6180939
+          ],
+          "classId": 7,
+          "displayNameVi": "Nh\u1EC7n \u0111\u1ECF",
+          "category": "pest"
+        },
+        {
+          "className": "spider_mites",
+          "confidence": 0.71315932,
+          "box": [
+            0.5307013,
+            0.8569702,
+            0.6324814,
+            1
+          ],
+          "classId": 7,
+          "displayNameVi": "Nh\u1EC7n \u0111\u1ECF",
+          "category": "pest"
+        },
+        {
+          "className": "spider_mites",
+          "confidence": 0.62635028,
+          "box": [
+            0.5479559,
+            0.5191573,
+            0.7968067,
+            0.8942358
+          ],
+          "classId": 7,
+          "displayNameVi": "Nh\u1EC7n \u0111\u1ECF",
+          "category": "pest"
+        }
+      ]
+    },
+    {
+      "image": "sample_003925.jpg",
+      "sha256": "71eb5acd399b5e03f09e8158a32c41a299c825841ea62acb5dedc40622287634",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 394.03,
+      "totalTimeMs": 453.0904,
+      "detections": [
+        {
+          "className": "spider_mites",
+          "confidence": 0.91900337,
+          "box": [
+            0.3254389,
+            0.5264815,
+            0.4506206,
+            0.7455758
+          ],
+          "classId": 7,
+          "displayNameVi": "Nh\u1EC7n \u0111\u1ECF",
+          "category": "pest"
+        },
+        {
+          "className": "spider_mites",
+          "confidence": 0.90308332,
+          "box": [
+            0.0084384,
+            0.333427,
+            0.2476762,
+            0.72168
+          ],
+          "classId": 7,
+          "displayNameVi": "Nh\u1EC7n \u0111\u1ECF",
+          "category": "pest"
+        },
+        {
+          "className": "spider_mites",
+          "confidence": 0.72355998,
+          "box": [
+            0.6606246,
+            0.9090295,
+            0.9793829,
+            0.9998332
+          ],
+          "classId": 7,
+          "displayNameVi": "Nh\u1EC7n \u0111\u1ECF",
+          "category": "pest"
+        },
+        {
+          "className": "spider_mites",
+          "confidence": 0.67401552,
+          "box": [
+            0.5314247,
+            0.3750713,
+            0.7777487,
+            0.6878705
+          ],
+          "classId": 7,
+          "displayNameVi": "Nh\u1EC7n \u0111\u1ECF",
+          "category": "pest"
+        },
+        {
+          "className": "spider_mites",
+          "confidence": 0.56815654,
+          "box": [
+            0.3729158,
+            0.8037318,
+            0.5149912,
+            0.9623986
+          ],
+          "classId": 7,
+          "displayNameVi": "Nh\u1EC7n \u0111\u1ECF",
+          "category": "pest"
+        }
+      ]
+    },
+    {
+      "image": "sample_003929.jpg",
+      "sha256": "21afb234688cc8590d9d40b0258e83b194ed0ed1adb128472484b208773310d2",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 404.12,
+      "totalTimeMs": 465.6103,
+      "detections": [
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.93130231,
+          "box": [
+            0.0340988,
+            0.5516685,
+            0.6204037,
+            1
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.92947161,
+          "box": [
+            0.7847115,
+            0.0002866,
+            0.9998425,
+            0.4064405
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.88797247,
+          "box": [
+            0,
+            0.2983435,
+            0.2776386,
+            0.9657923
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.88126099,
+          "box": [
+            0.2361236,
+            0.2950659,
+            0.4106193,
+            0.6218008
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.87877154,
+          "box": [
+            0.4291378,
+            0.3749258,
+            0.5574099,
+            0.504788
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.87745947,
+          "box": [
+            0.3722779,
+            0.0004016,
+            0.5360585,
+            0.2326275
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.85779583,
+          "box": [
+            0.0198219,
+            6.06E-05,
+            0.2732824,
+            0.1105488
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.81939018,
+          "box": [
+            0.7082634,
+            0.2811906,
+            0.8180976,
+            0.3996787
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.79120183,
+          "box": [
+            0.8199978,
+            0.3956763,
+            0.9143555,
+            0.514525
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        }
+      ]
+    },
+    {
+      "image": "sample_003932.jpg",
+      "sha256": "e4d19d22db7fb0b77286dd347dae092bd1d49dafee2583a43fee47bb0ec36291",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 418.29,
+      "totalTimeMs": 474.8416,
+      "detections": [
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.83529419,
+          "box": [
+            0.7847572,
+            0.328933,
+            0.8953838,
+            0.4872449
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.82136619,
+          "box": [
+            0.6456147,
+            0.4452631,
+            0.7819035,
+            0.5763378
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.74029833,
+          "box": [
+            0.1207593,
+            0.5254208,
+            0.2188838,
+            0.6496819
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.72076416,
+          "box": [
+            0.3373356,
+            0.8199289,
+            0.4401256,
+            0.9666918
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.61020803,
+          "box": [
+            0.7511431,
+            0.5468233,
+            0.8673527,
+            0.6497993
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.60761541,
+          "box": [
+            0,
+            0.9334024,
+            0.1254267,
+            0.9997271
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.55526638,
+          "box": [
+            0.6670037,
+            0.6579433,
+            0.7327834,
+            0.7464983
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.54702407,
+          "box": [
+            0.6414995,
+            0.5705104,
+            0.7169967,
+            0.665042
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        }
+      ]
+    },
+    {
+      "image": "sample_003933.jpg",
+      "sha256": "60aed4f5ca556d8b11e552fe23747278460247c48547e63747d416b1555dcf25",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 369.9,
+      "totalTimeMs": 427.1975,
+      "detections": [
+        {
+          "className": "healthy",
+          "confidence": 0.89924699,
+          "box": [
+            0.5274551,
+            0.505951,
+            0.7583607,
+            0.9482552
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.89324158,
+          "box": [
+            0.0173677,
+            0.2735065,
+            0.3790724,
+            0.5718249
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.87615871,
+          "box": [
+            0.7849394,
+            0.4547598,
+            0.978327,
+            0.788168
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.83010161,
+          "box": [
+            0.6290221,
+            0.1289142,
+            0.7785116,
+            0.3808649
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.73988187,
+          "box": [
+            0.3393276,
+            0.1838033,
+            0.5531889,
+            0.4683661
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.68414348,
+          "box": [
+            0.2073914,
+            0.4838049,
+            0.4785166,
+            0.7904273
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        }
+      ]
+    },
+    {
+      "image": "sample_003935.jpg",
+      "sha256": "67276924ec7da42c68d86d9d30fef2724d7230bbef3d0701e61d71e0401dd7fe",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 426.62,
+      "totalTimeMs": 484.418,
+      "detections": [
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.93649566,
+          "box": [
+            0.0360148,
+            0.4058047,
+            0.4450682,
+            0.7306869
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.92993867,
+          "box": [
+            0.4978479,
+            0.1696304,
+            0.8140496,
+            0.4296735
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.92288679,
+          "box": [
+            0.3488671,
+            0.5498591,
+            0.664773,
+            0.9934384
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.91210294,
+          "box": [
+            0.0960708,
+            0.2363197,
+            0.363269,
+            0.3861788
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.91174453,
+          "box": [
+            0.5465504,
+            0.4120296,
+            0.9831915,
+            0.5774855
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.69943208,
+          "box": [
+            0.4629636,
+            0.2587583,
+            0.6023828,
+            0.3728926
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        }
+      ]
+    },
+    {
+      "image": "sample_003937.jpg",
+      "sha256": "cac109b8f2dc6b571af207c617dbd94941edbcd01bba6a6ad1ff08fa86636632",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 409.18,
+      "totalTimeMs": 472.5133,
+      "detections": [
+        {
+          "className": "healthy",
+          "confidence": 0.9401722,
+          "box": [
+            0.0104081,
+            0.4365457,
+            0.2517124,
+            0.6268476
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.93744838,
+          "box": [
+            0.7101344,
+            0.5050653,
+            0.8482572,
+            0.7663498
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.91269195,
+          "box": [
+            0.158798,
+            0.2927866,
+            0.312338,
+            0.4828564
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.91219378,
+          "box": [
+            0.2482564,
+            0.5493516,
+            0.3560104,
+            0.7984967
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.89655292,
+          "box": [
+            0.5398496,
+            0.4648169,
+            0.7315731,
+            0.747279
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.88611889,
+          "box": [
+            0.7589121,
+            0.4419209,
+            0.9958414,
+            0.6047403
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.82092524,
+          "box": [
+            0.2406431,
+            0.2156009,
+            0.3945746,
+            0.3861262
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.700454,
+          "box": [
+            0.5060655,
+            0.8304062,
+            0.6463075,
+            0.9297365
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.66044784,
+          "box": [
+            0.7971313,
+            0.7946749,
+            0.9999269,
+            0.9613853
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.56099635,
+          "box": [
+            0.3240146,
+            0.5459612,
+            0.4158546,
+            0.6863022
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        }
+      ]
+    },
+    {
+      "image": "sample_003940.jpg",
+      "sha256": "5952a77531f1367dd9b594ac173513047d9771cbc0113b74386e354e8f5e3e13",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 343.07,
+      "totalTimeMs": 403.0445,
+      "detections": [
+        {
+          "className": "healthy",
+          "confidence": 0.93653989,
+          "box": [
+            0.4543229,
+            0.5999316,
+            0.667068,
+            0.9042238
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.91265619,
+          "box": [
+            0.4901242,
+            0.4654968,
+            0.7611259,
+            0.6236767
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.90624422,
+          "box": [
+            0.0759271,
+            0.3535552,
+            0.3442346,
+            0.5041259
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.89899325,
+          "box": [
+            0.1961131,
+            0.0572778,
+            0.3756558,
+            0.1784192
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.75154054,
+          "box": [
+            0.448341,
+            0.0534904,
+            0.8242931,
+            0.3043624
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.6132431,
+          "box": [
+            0.6627823,
+            0.1513541,
+            1,
+            0.4299167
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.56292701,
+          "box": [
+            0.4375789,
+            0.2456592,
+            0.7422635,
+            0.52189
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        }
+      ]
+    },
+    {
+      "image": "sample_003942.jpg",
+      "sha256": "fa9d14011fcbb86b9f448a7480dfcf20f721e07b4f2d8e7ec000cf399005488d",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 377.14,
+      "totalTimeMs": 435.2065,
+      "detections": [
+        {
+          "className": "leaf_mold",
+          "confidence": 0.94917965,
+          "box": [
+            0.1895301,
+            0.1840497,
+            0.7256451,
+            0.7410725
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        }
+      ]
+    },
+    {
+      "image": "sample_003943.jpg",
+      "sha256": "0eac32d57d1810c541c57fc4cbb173ff741aa44859b208562488c40adfb182a9",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 336.54,
+      "totalTimeMs": 396.3129,
+      "detections": [
+        {
+          "className": "leaf_mold",
+          "confidence": 0.94125712,
+          "box": [
+            0.226169,
+            0.2783303,
+            0.7406676,
+            0.8178056
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.90338922,
+          "box": [
+            0,
+            0.0415002,
+            0.3808434,
+            0.5665152
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.9000569,
+          "box": [
+            0.4413052,
+            0.5911625,
+            0.7630181,
+            0.986483
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.66498673,
+          "box": [
+            0,
+            0.8203642,
+            0.4196413,
+            0.9999714
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.59050667,
+          "box": [
+            0.7943079,
+            0.5236975,
+            0.9364275,
+            0.696196
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        }
+      ]
+    },
+    {
+      "image": "sample_003949.jpg",
+      "sha256": "e7049cffa03689beb19abaa4e071c0b33c55b69ab52ddca7e6d93a77c36e04f2",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 297.34,
+      "totalTimeMs": 353.731,
+      "detections": [
+        {
+          "className": "leaf_mold",
+          "confidence": 0.90526152,
+          "box": [
+            8.62E-05,
+            0.6759449,
+            0.173851,
+            0.7806161
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.8805083,
+          "box": [
+            0.8130751,
+            0.5554951,
+            0.9998999,
+            0.7445675
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.83869898,
+          "box": [
+            0.7581219,
+            0.222897,
+            0.9838654,
+            0.3283553
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.82374376,
+          "box": [
+            0.8595875,
+            0.7618518,
+            0.9999628,
+            0.9065774
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.81760734,
+          "box": [
+            0.7564691,
+            0.3570047,
+            0.9245484,
+            0.4702487
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.74974447,
+          "box": [
+            0.174114,
+            0.8480505,
+            0.6717172,
+            0.9999508
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.70345616,
+          "box": [
+            0,
+            0,
+            0.1449525,
+            0.0833521
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.69758761,
+          "box": [
+            0.0001711,
+            0.238847,
+            0.2295904,
+            0.3820596
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.64491081,
+          "box": [
+            0.0174549,
+            0.1320836,
+            0.3587429,
+            0.2809067
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        }
+      ]
+    },
+    {
+      "image": "sample_003969.jpg",
+      "sha256": "af0fc8a4ad603d95474b9ad39201dddc17016269dc508389636a5c237664299d",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 456.03,
+      "totalTimeMs": 512.7957,
+      "detections": [
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.96376467,
+          "box": [
+            0.5085451,
+            0.0213762,
+            0.989583,
+            0.4741702
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.95672166,
+          "box": [
+            0.0328812,
+            0.0239398,
+            0.4865514,
+            0.4540148
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.95452499,
+          "box": [
+            0.0436968,
+            0.5166558,
+            0.4779642,
+            0.975386
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "spider_mites",
+          "confidence": 0.95325005,
+          "box": [
+            0.5754973,
+            0.5473993,
+            0.873593,
+            0.9486069
+          ],
+          "classId": 7,
+          "displayNameVi": "Nh\u1EC7n \u0111\u1ECF",
+          "category": "pest"
+        }
+      ]
+    },
+    {
+      "image": "sample_003996.jpg",
+      "sha256": "06b10b8bcb67c10bdc5df244f38e90faf14a14404f7d7da921692a2a68215fa7",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 319.25,
+      "totalTimeMs": 380.8391,
+      "detections": [
+        {
+          "className": "leaf_mold",
+          "confidence": 0.9574064,
+          "box": [
+            0.1001029,
+            0.0903669,
+            0.4857051,
+            0.459635
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.95515501,
+          "box": [
+            0.5649128,
+            0.5229633,
+            0.9796635,
+            0.9641306
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.95099902,
+          "box": [
+            0.5597228,
+            0.0167164,
+            0.9233111,
+            0.4921383
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.94477725,
+          "box": [
+            0.048271,
+            0.5459586,
+            0.3155279,
+            0.8932477
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        }
+      ]
+    },
+    {
+      "image": "sample_003999.jpg",
+      "sha256": "90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 849.28,
+      "totalTimeMs": 911.0356,
+      "detections": [
+        {
+          "className": "late_blight",
+          "confidence": 0.96630716,
+          "box": [
+            0.5451828,
+            0.501517,
+            0.9998427,
+            0.9321683
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.96339709,
+          "box": [
+            0.5399211,
+            0.0205097,
+            0.9858904,
+            0.4748511
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.95303857,
+          "box": [
+            0.1775078,
+            0.5227772,
+            0.4331321,
+            0.8453083
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "spider_mites",
+          "confidence": 0.9275409,
+          "box": [
+            0.0869247,
+            0.0122382,
+            0.3316447,
+            0.4632189
+          ],
+          "classId": 7,
+          "displayNameVi": "Nh\u1EC7n \u0111\u1ECF",
+          "category": "pest"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.92201674,
+          "box": [
+            0.0566546,
+            0.8216917,
+            0.2756487,
+            0.9155565
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        }
+      ]
+    },
+    {
+      "image": "sample_004023.jpg",
+      "sha256": "89a5a6c21bcfeb167381fa5ee8928eee19e305a7d67a697bc9c3ee8405c23abd",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 1005.6,
+      "totalTimeMs": 1089.6252,
+      "detections": [
+        {
+          "className": "early_blight",
+          "confidence": 0.96231604,
+          "box": [
+            0.5323956,
+            0.4996419,
+            0.9675466,
+            0.9720374
+          ],
+          "classId": 0,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m v\u00F2ng",
+          "category": "fungal"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.9484657,
+          "box": [
+            0.0641856,
+            0.5984821,
+            0.3853125,
+            0.9358484
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.94534826,
+          "box": [
+            0.60583,
+            0.0569217,
+            0.9485041,
+            0.3356992
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "spider_mites",
+          "confidence": 0.94411397,
+          "box": [
+            0.0990806,
+            0.0356923,
+            0.4393917,
+            0.4676508
+          ],
+          "classId": 7,
+          "displayNameVi": "Nh\u1EC7n \u0111\u1ECF",
+          "category": "pest"
+        }
+      ]
+    },
+    {
+      "image": "sample_004049.jpg",
+      "sha256": "0b058f6d605a37c01f4c35d8870a8c195fcb1330964b453643df52980e3a363e",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 1137.48,
+      "totalTimeMs": 1440.1406,
+      "detections": [
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.96536732,
+          "box": [
+            0.5375395,
+            0.521783,
+            0.9949322,
+            0.9960781
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "early_blight",
+          "confidence": 0.96459913,
+          "box": [
+            0.502133,
+            0.0019197,
+            0.999287,
+            0.5031016
+          ],
+          "classId": 0,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m v\u00F2ng",
+          "category": "fungal"
+        },
+        {
+          "className": "leaf_miner",
+          "confidence": 0.96339679,
+          "box": [
+            0.1430711,
+            0.5261604,
+            0.3692807,
+            0.9758596
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.95289612,
+          "box": [
+            0.1424945,
+            0.074288,
+            0.4173715,
+            0.4060755
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        }
+      ]
+    },
+    {
+      "image": "sample_004076.jpg",
+      "sha256": "c7439a7e66e2883a926d305a68182dcc222d9f490bc7df3666dcccf31aa4c176",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 840.51,
+      "totalTimeMs": 1005.0439,
+      "detections": [
+        {
+          "className": "early_blight",
+          "confidence": 0.97157848,
+          "box": [
+            0.0035723,
+            0.0011914,
+            0.4894553,
+            0.5009223
+          ],
+          "classId": 0,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m v\u00F2ng",
+          "category": "fungal"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.96356511,
+          "box": [
+            0.0226179,
+            0.5093005,
+            0.4437758,
+            0.9715198
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.95884025,
+          "box": [
+            0.5326536,
+            0.5168007,
+            0.9031627,
+            0.8883471
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.94436765,
+          "box": [
+            0.6004049,
+            0.0925586,
+            0.9024178,
+            0.4248745
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        }
+      ]
+    },
+    {
+      "image": "sample_004103.jpg",
+      "sha256": "491da60cb90475abff6bce33136281b036118dff139a6c10445a899148df8c8d",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 349.34,
+      "totalTimeMs": 409.0157,
+      "detections": [
+        {
+          "className": "leaf_miner",
+          "confidence": 0.96780592,
+          "box": [
+            0.0487553,
+            0.0963742,
+            0.4686871,
+            0.3869382
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.96721971,
+          "box": [
+            0.5098438,
+            0,
+            0.9755543,
+            0.428974
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.9634335,
+          "box": [
+            0.0146499,
+            0.5001735,
+            0.4994422,
+            1
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "leaf_mold",
+          "confidence": 0.95435184,
+          "box": [
+            0.6905746,
+            0.6512426,
+            0.9979605,
+            0.9461643
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.90801704,
+          "box": [
+            0.5044438,
+            0.5893296,
+            0.6121254,
+            0.7792451
+          ],
+          "classId": 1,
+          "displayNameVi": "L\u00E1 kh\u1ECFe",
+          "category": "healthy"
+        }
+      ]
+    },
+    {
+      "image": "sample_004112.jpg",
+      "sha256": "fffd1008d70348d5fdb916182a95bc96c30b2f8cfb0b3d97d0a4fb1a5ade00ad",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 393.66,
+      "totalTimeMs": 456.1488,
+      "detections": [
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.81875205,
+          "box": [
+            0.3588687,
+            0.367943,
+            0.4268541,
+            0.4675484
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.7136308,
+          "box": [
+            0.2262004,
+            0.5406454,
+            0.3105828,
+            0.6615242
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.67470491,
+          "box": [
+            0.2642878,
+            0.2082595,
+            0.3346053,
+            0.296809
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.60936165,
+          "box": [
+            0.3781209,
+            0.106733,
+            0.4589063,
+            0.1744205
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.5941121,
+          "box": [
+            0.6160377,
+            0.2468677,
+            0.6584683,
+            0.3333712
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.57973969,
+          "box": [
+            0.3779556,
+            0.177122,
+            0.4348663,
+            0.264606
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.53245032,
+          "box": [
+            0.7321757,
+            0.3104173,
+            0.7976851,
+            0.4084551
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.52829671,
+          "box": [
+            0.1468715,
+            0,
+            0.2053422,
+            0.0488097
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.52749765,
+          "box": [
+            0.4363706,
+            0.6853267,
+            0.5073238,
+            0.7455298
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.52044868,
+          "box": [
+            0.3444751,
+            0.3127489,
+            0.4044912,
+            0.3776277
+          ],
+          "classId": 8,
+          "displayNameVi": "B\u1EC7nh xo\u0103n v\u00E0ng l\u00E1",
+          "category": "viral"
+        }
+      ]
+    },
+    {
+      "image": "sample_004130.jpg",
+      "sha256": "21f8302646dd5ff348bf1900191ee7fdea2052e6a5c1350e96b118d4efe8c744",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 712.6,
+      "totalTimeMs": 790.6594,
+      "detections": [
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.82018065,
+          "box": [
+            0.6110987,
+            0.3160149,
+            0.9418764,
+            0.5680224
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.6893487,
+          "box": [
+            0.2044054,
+            0.0217507,
+            0.442191,
+            0.3794614
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.55775416,
+          "box": [
+            0.6250859,
+            0.5740271,
+            0.9136901,
+            0.9602818
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        }
+      ]
+    },
+    {
+      "image": "sample_004135.jpg",
+      "sha256": "2affc931dd8ab40db40a6848e1abda7e5c0a7c76ed9118885c196d8fe41cf6da",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 816.27,
+      "totalTimeMs": 905.9601,
+      "detections": [
+        {
+          "className": "late_blight",
+          "confidence": 0.6554203,
+          "box": [
+            0.2544565,
+            0.0293741,
+            0.4602357,
+            0.2366841
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        }
+      ]
+    },
+    {
+      "image": "sample_004142.jpg",
+      "sha256": "96b5fca90887924e22ddb7e1802531e3c6050cd4078e2f59362df21d483c5ba3",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 670.74,
+      "totalTimeMs": 766.5652,
+      "detections": [
+        {
+          "className": "leaf_miner",
+          "confidence": 0.94585669,
+          "box": [
+            0,
+            0.4896674,
+            0.3000023,
+            0.9201259
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        },
+        {
+          "className": "leaf_miner",
+          "confidence": 0.94187582,
+          "box": [
+            0.3689111,
+            0.1991541,
+            0.9648826,
+            0.5241976
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        },
+        {
+          "className": "leaf_miner",
+          "confidence": 0.92890477,
+          "box": [
+            0.0007347,
+            0.1359698,
+            0.1837515,
+            0.4126866
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        },
+        {
+          "className": "leaf_miner",
+          "confidence": 0.86595219,
+          "box": [
+            0.1713828,
+            0.3917566,
+            0.2861004,
+            0.5450233
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        },
+        {
+          "className": "leaf_miner",
+          "confidence": 0.80896175,
+          "box": [
+            0.7267313,
+            0.5849257,
+            0.8764694,
+            0.9179729
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        }
+      ]
+    },
+    {
+      "image": "sample_004155.jpg",
+      "sha256": "be5d03cb3da3fc05f0de9b5c705c67dd4bdbf9a3e4ab58dcc4819b245a5dadec",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 552.62,
+      "totalTimeMs": 642.8548,
+      "detections": [
+        {
+          "className": "late_blight",
+          "confidence": 0.93275553,
+          "box": [
+            0.3153445,
+            0.512041,
+            0.6253156,
+            0.9195127
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.88785267,
+          "box": [
+            0.0887569,
+            0.1536439,
+            0.4303393,
+            0.615195
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.87508893,
+          "box": [
+            0.5425781,
+            0,
+            0.7056995,
+            0.2096743
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.87496948,
+          "box": [
+            0.4163995,
+            0.297408,
+            0.6159531,
+            0.5706244
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.84707284,
+          "box": [
+            0.7977981,
+            0.3490589,
+            0.99995,
+            0.9958718
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.61547565,
+          "box": [
+            0.8759947,
+            0.1672867,
+            1,
+            0.4004481
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        }
+      ]
+    },
+    {
+      "image": "sample_004157.jpg",
+      "sha256": "6107a3d1d39694c79be6f188fc63c2da56f9db7f392f98a0ed121d1adb115576",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 437.63,
+      "totalTimeMs": 517.0772,
+      "detections": [
+        {
+          "className": "leaf_miner",
+          "confidence": 0.8850435,
+          "box": [
+            0,
+            0.0961778,
+            0.958821,
+            0.9188173
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        }
+      ]
+    },
+    {
+      "image": "sample_004184.jpg",
+      "sha256": "825a64c092219cb3163260408a08b05cc08efaf9f0e338b00af8355c71034f1f",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 353.22,
+      "totalTimeMs": 422.8412,
+      "detections": [
+        {
+          "className": "late_blight",
+          "confidence": 0.96515566,
+          "box": [
+            0.0735991,
+            0.5046697,
+            0.4979107,
+            0.9981981
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.96096897,
+          "box": [
+            0.5741436,
+            0.5223286,
+            0.9689156,
+            1
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "leaf_miner",
+          "confidence": 0.95846492,
+          "box": [
+            0.6181181,
+            0.0928818,
+            0.8500555,
+            0.4997924
+          ],
+          "classId": 3,
+          "displayNameVi": "S\u00E2u v\u1EBD b\u00F9a",
+          "category": "pest"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.92742574,
+          "box": [
+            0.1167297,
+            0.127727,
+            0.3525144,
+            0.4858789
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        }
+      ]
+    },
+    {
+      "image": "sample_004211.jpg",
+      "sha256": "38ae6e3d775b621ca2e64322efa2e46dd5818632dcdecc34a205bf2a9bf02119",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 582.97,
+      "totalTimeMs": 665.842,
+      "detections": [
+        {
+          "className": "leaf_mold",
+          "confidence": 0.96744215,
+          "box": [
+            0.0280061,
+            0.5399687,
+            0.4845366,
+            0.9190467
+          ],
+          "classId": 4,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c l\u00E1",
+          "category": "fungal"
+        },
+        {
+          "className": "septoria_leaf_spot",
+          "confidence": 0.96164948,
+          "box": [
+            0.5283974,
+            0.0080127,
+            0.9823973,
+            0.3904033
+          ],
+          "classId": 6,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m l\u00E1 Septoria",
+          "category": "fungal"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.94848007,
+          "box": [
+            0.5768029,
+            0.5049994,
+            0.9242743,
+            0.9355491
+          ],
+          "classId": 2,
+          "displayNameVi": "B\u1EC7nh m\u1ED1c s\u01B0\u01A1ng",
+          "category": "oomycete"
+        },
+        {
+          "className": "mosaic_virus",
+          "confidence": 0.94558406,
+          "box": [
+            0.0497293,
+            0.1022245,
+            0.3256201,
+            0.4819268
+          ],
+          "classId": 5,
+          "displayNameVi": "B\u1EC7nh kh\u1EA3m l\u00E1",
+          "category": "viral"
+        }
+      ]
+    },
+    {
+      "image": "sample_004238.jpg",
+      "sha256": "c28dc1f64e8a36154358cd1da6df9c87f13866fd1bcaa414120b348e073d2daf",
+      "imageWidth": 640,
+      "imageHeight": 640,
+      "inferenceTimeMs": 529.58,
+      "totalTimeMs": 624.7195,
+      "detections": [
+        {
+          "className": "early_blight",
+          "confidence": 0.89186156,
+          "box": [
+            0,
+            0,
+            0.865836,
+            0.9308779
+          ],
+          "classId": 0,
+          "displayNameVi": "B\u1EC7nh \u0111\u1ED1m v\u00F2ng",
+          "category": "fungal"
+        }
+      ]
+    }
+  ]
+}

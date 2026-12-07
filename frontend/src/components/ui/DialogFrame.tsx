@@ -4,18 +4,22 @@ import { Dialog } from "radix-ui";
 import { cn } from "../../lib/utils";
 import { Button } from "./Button";
 
-export function DialogFrame({ title, description, children, wide, onCloseAutoFocus }: {
+export function DialogFrame({ title, description, children, wide, side, onCloseAutoFocus }: {
   title: string;
   description: string;
   children: ReactNode;
   wide?: boolean;
+  side?: "left";
   onCloseAutoFocus?: ComponentProps<typeof Dialog.Content>["onCloseAutoFocus"];
 }) {
   return (
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/55" />
       <Dialog.Content onCloseAutoFocus={onCloseAutoFocus}
-        className={cn("dialog-panel fixed top-1/2 left-1/2 z-[51] flex max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-xl sm:w-[calc(100%-2rem)]", wide && "max-w-5xl")}>
+        className={cn("dialog-panel fixed z-[51] flex flex-col overflow-hidden border border-line bg-white shadow-xl",
+          side === "left" ? "inset-y-0 left-0 w-[min(320px,calc(100%-2rem))] rounded-r-2xl" :
+            "top-1/2 left-1/2 max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-2xl sm:w-[calc(100%-2rem)]",
+          wide && "max-w-5xl")}>
         <header className="relative shrink-0 border-b border-line bg-white px-4 py-3 pr-16 sm:px-5 sm:pr-17">
           <Dialog.Title className="text-lg font-bold">{title}</Dialog.Title>
           <Dialog.Description className="mt-1 text-sm text-muted">{description}</Dialog.Description>

@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using TomatoCare.Api.Contracts;
 using TomatoCare.Api.Data;
+using TomatoCare.Api.Services.Onnx;
 
 namespace TomatoCare.Api.Services;
 
@@ -10,11 +11,15 @@ public sealed class DiseaseCatalog(TomatoCareDb db, TimeProvider clock)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
+    private static readonly string[] SupportedClasses = Yolo26Model.Classes.Select(item => item.Key).ToArray();
+
     public async Task<PageResult<DiseaseDetails>> ListAsync(
-        PageQuery page, string? query, bool? published, CancellationToken cancellation)
+        PageQuery page, string? query, bool? published, CancellationToken cancellation, string? category = null, bool? supported = null)
     {
         IQueryable<Disease> rows = db.Diseases.AsNoTracking();
         if (published is bool visibility) rows = rows.Where(row => row.IsPublished == visibility);
+        if (category is not null) rows = rows.Where(row => row.Category == category);
+        if (supported is bool modelSupported) rows = rows.Where(row => SupportedClasses.Contains(row.ClassName) == modelSupported);
         if (!string.IsNullOrWhiteSpace(query))
         {
             var term = query.Trim().ToLowerInvariant();
@@ -36,14 +41,17 @@ public sealed class DiseaseCatalog(TomatoCareDb db, TimeProvider clock)
         return row is null ? null : ToDetails(row);
     }
 
-    public async Task<(DiseaseDetails? Disease, bool Conflict)> SaveAsync(
+    public async Task<(DiseaseDetails? Disease, string? Conflict)> SaveAsync(
         Guid? id, DiseaseInput input, CancellationToken cancellation)
     {
         var row = id is Guid key ? await db.Diseases.FindAsync([key], cancellation) : new Disease();
-        if (row is null) return (null, false);
+        if (row is null) return (null, null);
         var className = NormalizeClass(input.ClassName);
+        if (id is not null && row.ClassName != className &&
+            (SupportedClasses.Contains(row.ClassName) || SupportedClasses.Contains(className)))
+            return (null, "class_locked");
         if (await db.Diseases.AnyAsync(item => item.ClassName == className && item.Id != row.Id, cancellation))
-            return (null, true);
+            return (null, "class_conflict");
 
         row.ClassName = className;
         row.DisplayNameVi = input.DisplayNameVi.Trim();
@@ -71,9 +79,9 @@ public sealed class DiseaseCatalog(TomatoCareDb db, TimeProvider clock)
         }
         catch (DbUpdateException exception) when (exception.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
         {
-            return (null, true);
+            return (null, "class_conflict");
         }
-        return (ToDetails(row), false);
+        return (ToDetails(row), null);
     }
 
     public async Task<bool> UnpublishAsync(Guid id, CancellationToken cancellation)
@@ -91,5 +99,5 @@ public sealed class DiseaseCatalog(TomatoCareDb db, TimeProvider clock)
 
     private static DiseaseDetails ToDetails(Disease row) => new(row.Id, row.ClassName, row.Category, row.ImageUrl, row.IsPublished,
         new DiseaseInfo(row.DisplayNameVi, row.DisplayNameEn, row.Description, row.Symptoms, row.Causes,
-            row.Treatment, row.Prevention, JsonSerializer.Deserialize<ReferenceSource[]>(row.ReferenceSources, Json) ?? []), row.Conditions);
+            row.Treatment, row.Prevention, JsonSerializer.Deserialize<ReferenceSource[]>(row.ReferenceSources, Json) ?? []), row.Conditions, row.UpdatedAt, SupportedClasses.Contains(row.ClassName));
 }

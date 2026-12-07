@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using TomatoCare.Api.Data;
 using TomatoCare.Api.Contracts;
 using TomatoCare.Api.Infrastructure;
@@ -28,10 +29,11 @@ if (postgres) await SupabaseSettings.VerifyRuntimeAsync(connection!);
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<DatabaseIdentity>();
+var demoDatabase = new InMemoryDatabaseRoot();
 builder.Services.AddDbContext<TomatoCareDb>((services, options) =>
 {
     if (postgres) options.UseNpgsql(connection).AddInterceptors(services.GetRequiredService<DatabaseIdentity>());
-    else options.UseInMemoryDatabase("TomatoCare");
+    else options.UseInMemoryDatabase("TomatoCare", demoDatabase);
 });
 builder.Services.AddScoped<DiseaseCatalog>();
 var protection = builder.Services.AddDataProtection().SetApplicationName("TomatoCare.Api");

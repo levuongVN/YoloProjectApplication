@@ -107,6 +107,8 @@ test("kết quả desktop xếp hai cột độc lập, mobile giữ thứ tự 
   await expect(reset).toHaveText("125%");
   await reset.focus();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("group", { name: "Vùng ảnh có thể cuộn khi phóng to" })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("tab", { name: "Triệu chứng" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("tabpanel", { name: "Triệu chứng" })).toBeFocused();

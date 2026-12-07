@@ -75,7 +75,7 @@ export function AuthPage({ mode }: { mode: keyof typeof modes }) {
   const params = new URLSearchParams(location.search);
   const linkError = params.get("error_code") ?? new URLSearchParams(location.hash.slice(1)).get("error_code");
   const safeReturn = typeof location.state?.from === "string" &&
-    /^(\/ket-qua|\/ho-so|\/lich-su(?:\/[0-9a-f-]+)?)$/i.test(location.state.from) ? location.state.from : "/ho-so";
+    /^(\/ket-qua|\/ho-so|\/lich-su(?:\/[0-9a-f-]+)?|\/admin(?:\/(?:diseases|users|feedbacks|models|system))?)$/i.test(location.state.from) ? location.state.from : "/ho-so";
 
   useEffect(() => {
     if (!authConfigured || !callbackMode) return;

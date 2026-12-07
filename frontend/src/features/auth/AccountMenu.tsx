@@ -1,4 +1,4 @@
-import { ChevronDown, History, LogOut, UserRound } from "lucide-react";
+import { ChevronDown, History, LogOut, Shield, UserRound } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -43,6 +43,9 @@ export function AccountMenu() {
           </DropdownMenu.Label>
           <DropdownMenu.Separator className="my-1 h-px bg-line" />
           <DropdownMenu.Item asChild className={menuItem}><Link to="/ho-so"><UserRound className="mr-2 size-4" />Hồ sơ cá nhân</Link></DropdownMenu.Item>
+          {profile.data?.role === "admin" && !profile.isError && <DropdownMenu.Item asChild className={menuItem}>
+            <Link to="/admin"><Shield className="mr-2 size-4" />Quản trị hệ thống</Link>
+          </DropdownMenu.Item>}
           <DropdownMenu.Item asChild className={menuItem}><Link to="/lich-su"><History className="mr-2 size-4" />Lịch sử nhận diện</Link></DropdownMenu.Item>
           <DropdownMenu.Separator className="my-1 h-px bg-line" />
           <DropdownMenu.Item className={`${menuItem} text-alert`} onSelect={() => {

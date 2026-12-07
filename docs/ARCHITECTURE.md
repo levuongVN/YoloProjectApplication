@@ -54,3 +54,6 @@ Supabase Auth xử lý đăng ký, đăng nhập và refresh. API xác minh JWT 
 
 Frontend tĩnh triển khai độc lập. Mỗi instance API giữ một native session và giới hạn inference đồng thời bằng semaphore. Đo CPU và bộ nhớ trước khi tăng số instance.
 
+## Quản trị
+
+React tải riêng module `/admin` với nested routes. API xác minh role `admin` từ database và truy vấn bằng runtime role hiện có. PostgreSQL tổng hợp theo UTC, model hoặc mock, lớp chính, số ảnh theo lớp và số bbox trước khi trả về frontend. Viewer ảnh mở rộng dùng cùng dữ liệu normalized và phép căn ảnh của trang kết quả.

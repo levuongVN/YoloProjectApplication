@@ -27,3 +27,7 @@ Frontend đối chiếu tài khoản đã khởi tạo request riêng tư với 
 Giữ PostgreSQL password, secret key và key ring ở môi trường server hoặc kho bí mật. Chỉ URL dự án và publishable key dùng trong Vite. Các file ví dụ chỉ có placeholder. Dùng HTTPS ngoài localhost. Xác nhận các callback, SMTP, TLS và chính sách giữ dữ liệu thực tế trên project được chọn trước khi phát hành. Mỗi bản ghi có `mode` thực tế. Production dùng ONNX. API xác minh kích thước, SHA-256 và tensor của model trước khi nhận diện. Readiness chỉ công bố model name/version và mã trạng thái.
 
 Phase 5 mở giới hạn trường receipt lên 128 KiB để chứa tối đa 300 bbox. Request giữ trần 6 MiB, ảnh giữ trần 5 MiB và lưu đúng byte đã băm. Tối đa bốn inference CPU đồng thời theo cấu hình, không xếp hàng và giữ slot tới khi native call kết thúc sau khi hết hạn hoặc hủy.
+
+## Khu vực quản trị
+
+Profile do API cung cấp quyết định quyền hiển thị route. Policy Admin kiểm tra role từ PostgreSQL trên mỗi request. Frontend gắn các query quản trị với UUID và làm mới profile khi API trả 403. Khi đổi tài khoản, query và mutation scope cũ được hủy. Metadata phản hồi không chứa URL ảnh, còn report và URL ký tiếp tục giới hạn cho chính chủ. Admin không có thao tác nâng quyền trên frontend.

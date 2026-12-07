@@ -80,9 +80,15 @@
 - [x] Lọc lịch sử theo cả lớp chính lẫn lớp của vùng phụ. Phân trang tiếp tục chạy phía server.
 - [x] Thêm ảnh có ghi nguồn cho Sâu vẽ bùa, Mốc lá, Khảm lá và Nhện đỏ.
 
+## Phase 6 · Quản trị MVP
+
+- [x] Admin dashboard, CRUD danh mục, tra cứu người dùng, phản hồi, model registry và trạng thái hệ thống.
+- [x] Viewer bbox mở rộng và làm rõ kết quả nhiều lớp.
+- [x] Bổ sung output parity .NET độc lập.
+- Xem [bàn giao Phase 6](PHASE_6.md) và [hướng dẫn Admin](ADMIN_GUIDE.md).
+
 ## Các bước tiếp theo
 
-- [ ] Xây dựng Admin Dashboard và hoàn thiện hệ thống.
 - [ ] Trước Cloud, kiểm tra tải thực tế trên Linux và giới hạn RAM của hosting.
 - [ ] Hoàn thiện cấu hình Supabase Hosted.
 - [ ] Kiểm tra điều kiện giấy phép AGPL-3.0 của model theo [Model Card](MODEL_CARD.md).

@@ -18,8 +18,11 @@ const ProfilePage = lazy(() => import("./features/auth/ProfilePage").then((modul
 const HistoryPage = lazy(() => import("./pages/HistoryPage").then((module) => ({ default: module.HistoryPage })));
 const HistoryDetailPage = lazy(() => import("./pages/HistoryPage").then((module) => ({ default: module.HistoryDetailPage })));
 
+const AdminModule = lazy(() => import("./features/admin/AdminModule").then((module) => ({ default: module.AdminModule })));
+
 export default function App() {
   const location = useLocation();
+  const admin = /^\/admin(?:\/|$)/.test(location.pathname);
   const reducedMotion = useReducedMotion();
   const [session, setSession] = useState<PredictionSession | null>(null);
   const { session: account, loading: accountLoading } = useAuth();
@@ -53,9 +56,9 @@ export default function App() {
     <MotionConfig reducedMotion="user" transition={reducedMotion ? { duration: 0 } : undefined}>
     <div className="flex min-h-screen flex-col bg-paper text-ink">
       <a href="#main" className="skip-link">Bỏ qua điều hướng</a>
-      <Header />
+      {!admin && <Header />}
       <main id="main" ref={main} className="min-w-0 flex-1" tabIndex={-1}>
-        <motion.div key={location.pathname} initial={reducedMotion ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.18 }}>
+        <motion.div key={admin ? "/admin" : location.pathname} initial={reducedMotion ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.18 }}>
           <Suspense fallback={<p role="status" className="shell py-10 text-secondary">Đang tải trang…</p>}>
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
@@ -74,12 +77,13 @@ export default function App() {
                 <Route path="/lich-su" element={<HistoryPage key={account?.user.id} />} />
                 <Route path="/lich-su/:id" element={<HistoryDetailPage key={account?.user.id} />} />
               </Route>
+              <Route path="/admin/*" element={<AdminModule />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </motion.div>
       </main>
-      <Footer />
+      {!admin && <Footer />}
       <Toaster />
     </div>
     </MotionConfig>

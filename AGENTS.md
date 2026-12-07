@@ -30,6 +30,8 @@
 - Supabase SQL migrations in `database/supabase/migrations` own the PostgreSQL schema. ASP.NET Core supplies the verified user subject to its dedicated PostgreSQL session. Keep direct browser grants closed on business tables and use the private Storage API through .NET.
 - Bind private requests and callbacks to the initiating account. Storage maintenance uses the same prediction advisory lock as save/delete and a separate local maintenance credential.
 
+- Admin routes must use the server profile and the Admin policy. Keep admin cache scoped to the initiating account and admin feedback limited to metadata. Report saved images separately from detections and label time ranges for aggregates.
+
 ## Frontend design reference
 
 - Use `references/tomatocare_ai_phase_2_frontend_demo.tsx` as the official visual reference. Follow the Phase 2.1 design and the Phase 2.2 refinements in `docs/UI_REDESIGN.md` and `docs/UI_POLISH.md`.

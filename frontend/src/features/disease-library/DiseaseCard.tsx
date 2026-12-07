@@ -21,7 +21,10 @@ export function DiseaseCard({ disease, onSelect }: { disease: CatalogDisease; on
         <div className="size-full transition-transform group-hover:scale-[1.015]"><DiseaseArtwork disease={disease} /></div>
       </div>
       <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-5">
-        <p className="mb-1.5 self-start rounded-full bg-mist px-2 py-1 text-xs font-semibold text-forest">{disease.category}</p>
+        <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+          <p className="rounded-full bg-mist px-2 py-1 text-xs font-semibold text-forest">{disease.category}</p>
+          {disease.modelSupported !== undefined && <span className="rounded-full border border-line px-2 py-1 text-xs text-secondary">{disease.modelSupported ? "YOLO26-M" : "Chỉ tra cứu"}</span>}
+        </div>
         <h3 className="text-sm leading-snug font-bold sm:text-base">{disease.info.displayNameVi}</h3>
         <p className="mt-0.5 text-xs text-muted">{disease.info.displayNameEn}</p>
         <p className="mt-2 line-clamp-2 flex-1 text-xs leading-5 text-secondary sm:line-clamp-3 sm:text-sm sm:leading-6">{disease.info.description}</p>

@@ -15,7 +15,7 @@ public sealed record DiseaseInfo(
     string[] Causes, string[] Treatment, string[] Prevention, ReferenceSource[] ReferenceSources);
 
 public sealed record DiseaseDetails(Guid Id, string ClassName, string Category, string? ImageUrl, bool IsPublished,
-    DiseaseInfo Info, string[] Conditions);
+    DiseaseInfo Info, string[] Conditions, DateTimeOffset UpdatedAt, bool ModelSupported);
 
 public sealed class DiseaseInput : IValidatableObject
 {

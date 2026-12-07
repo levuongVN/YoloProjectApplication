@@ -162,6 +162,67 @@ public sealed class ApiTests
     }
 
     [Fact]
+    public async Task AdminAnalyticsSeparateImagesBoxesAndPeriods()
+    {
+        using var app = new ApiFactory();
+        await app.SeedAsync();
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TomatoCareDb>();
+            var image = await db.Predictions.FindAsync(app.PredictionId);
+            image!.Mode = "model";
+            image.Detections = """
+                [{"ClassName":"healthy"},{"ClassName":"healthy"},{"ClassName":"early_blight"}]
+                """;
+            var old = await db.Predictions.FindAsync(app.OtherPredictionId);
+            old!.CreatedAt = DateTimeOffset.UtcNow.AddDays(-20);
+            await db.SaveChangesAsync();
+        }
+
+        using var guest = app.CreateClient();
+        using var admin = app.SignedClient(app.AdminId);
+        using var user = app.SignedClient(app.UserId);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await guest.GetAsync("/api/admin/system")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await user.GetAsync("/api/admin/models")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await admin.GetAsync($"/api/predictions/{app.PredictionId}/image")).StatusCode);
+        var dashboard = await admin.GetFromJsonAsync<JsonElement>("/api/admin/dashboard?period=7d&mode=model");
+        Assert.Equal(2, dashboard.GetProperty("allSavedImages").GetInt32());
+        Assert.Equal(1, dashboard.GetProperty("periodSavedImages").GetInt32());
+        Assert.Equal(3, dashboard.GetProperty("periodBoxes").GetInt32());
+        var healthy = dashboard.GetProperty("byDetectionClass").EnumerateArray().Single(item => item.GetProperty("className").GetString() == "healthy");
+        Assert.Equal(1, healthy.GetProperty("images").GetInt32());
+        Assert.Equal(2, healthy.GetProperty("boxes").GetInt32());
+        var users = await admin.GetFromJsonAsync<JsonElement>("/api/admin/users?role=user&pageSize=1&page=2");
+        Assert.Equal(2, users.GetProperty("total").GetInt32());
+        Assert.Single(users.GetProperty("items").EnumerateArray());
+        var status = await admin.GetFromJsonAsync<JsonElement>("/api/admin/system");
+        Assert.False(status.GetProperty("prediction").GetProperty("modelReady").GetBoolean());
+        Assert.Equal("not_checked", status.GetProperty("storage").GetString());
+    }
+
+    [Fact]
+    public async Task AdminCannotRenameAnOfficialClass()
+    {
+        using var app = new ApiFactory();
+        await app.SeedAsync();
+        using var admin = app.SignedClient(app.AdminId);
+        using var created = await admin.PostAsJsonAsync("/api/admin/diseases", new
+        {
+            className = "leaf_mold", displayNameVi = "Bệnh mốc lá", displayNameEn = "Leaf Mold",
+            category = "fungal", description = "Mục thử nghiệm", isPublished = false,
+        });
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var id = (await created.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetGuid();
+        using var reply = await admin.PutAsJsonAsync($"/api/admin/diseases/{id}", new
+        {
+            className = "different", displayNameVi = "Bệnh mốc lá", displayNameEn = "Leaf Mold",
+            category = "fungal", description = "Mục thử nghiệm", isPublished = false,
+        });
+        Assert.Equal(HttpStatusCode.Conflict, reply.StatusCode);
+        Assert.Equal("class_locked", (await reply.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("code").GetString());
+    }
+
+    [Fact]
     public async Task ProfileUpdateCannotSetRoleAndJwtValidatesAudienceAndExpiration()
     {
         using var app = new ApiFactory();

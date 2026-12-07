@@ -50,3 +50,6 @@ Supabase từ 2026 không còn tự expose bảng mới ra Data API trong mọi 
 
 Migration Phase 5 đăng ký `YOLO26-M / fp32-500087cc5768 / detection` một lần. Luồng lưu tra đúng model name, version và task type. Readiness đến từ native session của instance API. Danh mục thêm `leaf_miner`, `leaf_mold`, `mosaic_virus` và `spider_mites`. Giữ `tomato_yellow_leaf_curl_virus` để tương thích lịch sử và giữ mục Bacterial Spot để tra cứu. Role và RLS Phase 4 tiếp tục áp dụng.
 
+## Dữ liệu quản trị Phase 6
+
+Phase 6 dùng schema và grants hiện tại. Thống kê lớp chính dùng `predicted_class`. Thống kê từng vùng dùng `jsonb_array_elements(detections)` và đếm distinct UUID ảnh theo lớp. Danh sách phản hồi join predictions và ai_models để lấy lớp chính, mode và phiên bản, rồi phân trang trên server. Admin chỉ ngừng công khai mục bệnh để giữ liên kết lịch sử.

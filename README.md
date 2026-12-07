@@ -8,6 +8,8 @@ Phase 4.1 hoàn thiện giao diện tài khoản, bộ lọc lịch sử và ch�
 
 Phase 5 nối nhận diện thật với phiên đăng nhập, lưu ảnh và lịch sử. [Bàn giao](docs/PHASE_5.md) · [Cài model](docs/ONNX_INTEGRATION.md) · [Model card](docs/MODEL_CARD.md) · [Parity](docs/MODEL_PARITY_REPORT.md)
 
+Phase 6 bổ sung dashboard, danh mục, người dùng, phản hồi, registry model và trạng thái hệ thống tại `/admin`. [Hướng dẫn cấp quyền và sử dụng](docs/ADMIN_GUIDE.md) · [Bàn giao Phase 6](docs/PHASE_6.md)
+
 ## Trạng thái môi trường đã kiểm tra
 
 | Thành phần | Yêu cầu | Máy hiện tại | Trạng thái |

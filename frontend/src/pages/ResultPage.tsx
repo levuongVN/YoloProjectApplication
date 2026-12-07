@@ -12,6 +12,7 @@ import { DetectionRegions } from "../features/prediction/DetectionRegions";
 import { PredictionSummary, TopPredictions } from "../features/prediction/PredictionSummary";
 import { ResultImageViewer, ResultMetadata, type ResultImageSource } from "../features/prediction/ResultImageViewer";
 import { savePrediction, writeFeedback, type Feedback } from "../services/accountService";
+import { formatPercent } from "../lib/utils";
 import { apiError, apiProblemCode, needsSignIn } from "../services/apiClient";
 import { useDiseases } from "../hooks/useDiseases";
 import type { PredictionDraft, PredictionResult, PredictionSession } from "../types/prediction";
@@ -114,7 +115,14 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
     if (key && key !== selectedRegion?.className) { setSelected(null); setKnowledgeTab("overview"); }
   };
   const dimensions = result.imageWidth && result.imageHeight ? { width: result.imageWidth, height: result.imageHeight } : undefined;
-  const summary = <PredictionSummary result={result} />;
+  const multipleClasses = detection && new Set(result.detections.map((item) => item.className)).size > 1;
+  const mixedHealth = multipleClasses && result.detections.some((item) => item.className === "healthy");
+  const summary = <>
+    <PredictionSummary result={result} />
+    {multipleClasses && <p role="status" className="panel px-4 py-3 text-sm text-secondary">
+      {mixedHealth ? "Ảnh có cả vùng lá khỏe và vùng có dấu hiệu bệnh hoặc sâu hại." : "Ảnh có nhiều lớp được phát hiện."} Chọn một vùng để xem kiến thức tương ứng.
+    </p>}
+  </>;
   const image = <ResultImageViewer source={source} zoom={zoom} onZoomChange={setZoom}
     detections={detection ? result.detections : []} dimensions={dimensions} selected={selected} onSelect={select}
     boxesVisible={boxesVisible} onBoxesVisibilityChange={setBoxesVisible} classFilter={classFilter} />;
@@ -137,7 +145,10 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
   );
   const knowledge = showKnowledge && (
     <div className="panel min-w-0 overflow-hidden">
-      {detection && <h2 className="px-5 pt-4 text-base font-bold">Kiến thức · {showKnowledge.displayNameVi}</h2>}
+      {detection && <div className="space-y-1 px-5 pt-4">
+        <h2 className="text-base font-bold">Kiến thức · {showKnowledge.displayNameVi}</h2>
+        {selectedRegion && selected !== null && <p className="text-xs text-secondary">Vùng đang xem {selected + 1} · Độ tin cậy của vùng {formatPercent(selectedRegion.confidence)}</p>}
+      </div>}
       <DiseaseKnowledgeTabs disease={showKnowledge} value={knowledgeTab} onValueChange={setKnowledgeTab} />
       <p className="border-t border-line px-5 py-3 text-sm leading-6 text-muted">Thông tin dùng để tham khảo. Hãy nhờ cán bộ nông nghiệp xác nhận trước khi quyết định xử lý.</p>
     </div>

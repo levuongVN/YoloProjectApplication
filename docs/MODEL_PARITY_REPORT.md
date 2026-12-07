@@ -10,6 +10,8 @@ Ghép box một-một theo class ID và IoU tối thiểu 0,90. Bộ ghép tối
 
 ## Kết quả
 
+Phase 6 ghi thêm [output .NET gốc theo ảnh](model-parity/dotnet-output.json) từ lần chạy lại với artifact chính thức. JSON chứa SHA-256 từng ảnh, kích thước sau EXIF, class ID, confidence, box chuẩn hóa và cấu hình runtime. Dùng script `compare` với golden Ultralytics để tái tính IoU và chênh confidence.
+
 | Hạng mục | Quan sát |
 |---|---:|
 | Ảnh | 39 |

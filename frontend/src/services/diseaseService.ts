@@ -11,6 +11,7 @@ const catalogRow = z.object({
   isPublished: z.boolean(),
   category: z.enum(["fungal", "oomycete", "bacterial", "viral", "healthy", "pest", "other"]),
   conditions: z.array(z.string()),
+  modelSupported: z.boolean().optional(),
   info: predictionResponse.shape.disease.unwrap(),
 });
 export const categoryLabels = {

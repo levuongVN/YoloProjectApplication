@@ -72,3 +72,10 @@ Auth bắt buộc. `multipart/form-data`: gửi lại `image`, `intent` và `rec
 - `GET /health`: HTTP 200 khi API đang chạy. Các trường `predictionMode`, `modelLoaded`, `modelReady`, `model` và `failureCode` phân biệt readiness của ONNX với liveness của API.
 
 Các danh sách phân trang trả `{ items, page, pageSize, total }` với `pageSize` tối đa 100.
+
+## Chi tiết quản trị Phase 6
+
+- `GET /admin/dashboard` nhận `period=7d|30d|90d` và `mode=model|mock` hoặc bỏ trống. `totalUsers`, `totalFeedback`, `totalDiseases`, `allSavedImages`, `byMode` là toàn thời gian. `totalPredictions` giữ tương thích và áp dụng mode toàn thời gian. `periodSavedImages`, `periodBoxes`, `byDay`, `byClass`, `byDetectionClass` dùng cùng khoảng UTC và mode. `byClass` dựa trên lớp chính. Mỗi mục `byDetectionClass` có `images` distinct và `boxes`. `feedbackByCorrectness` lọc ngày gửi UTC và mode của ảnh hoàn tất.
+- `GET /admin/users` nhận `query` theo tên hoặc UUID và `role=admin|user`. `GET /admin/feedbacks` nhận `isCorrect`, `mode`, `query`, `from` bao gồm và `to` loại trừ. Phản hồi quản trị thêm `predictedClass`, `modelVersion` và `mode`.
+- `GET /admin/diseases` hỗ trợ `published`, `category` và `supported`. DTO mục bệnh thêm `updatedAt` và `modelSupported`. Đổi class key chính thức trả 409 `class_locked`. DELETE thực hiện unpublish.
+- `GET /admin/system` trả trạng thái kết nối DB, readiness model, artifact, mapping và báo cáo offline. Thành phần không được probe trả `not_checked`. Các route Admin yêu cầu JWT hợp lệ và profile có role `admin`.

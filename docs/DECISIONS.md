@@ -66,3 +66,7 @@ Bảo trì Phase 4.1 dùng dry-run mặc định, xác nhận rõ ràng và cùn
 ## ADR-016 – ONNX Runtime nằm trong ASP.NET Core
 
 YOLO26-M FP32 chạy trực tiếp trên một native session CPU của .NET. Release gắn với SHA-256 và thứ tự lớp đã đăng ký. API giữ schema chung và dữ liệu mock cũ. Tách mức sẵn sàng của model khỏi liveness của API. Session giữ slot inference cho đến khi native code đã thoát. Bbox lưu theo ảnh gốc đã định hướng và dùng lại khi xem lịch sử.
+
+## ADR-017 · Admin dùng quyền và schema Phase 4
+
+Phân quyền quản trị đến từ profile và policy Backend. Dashboard tách chỉ số toàn thời gian khỏi biểu đồ UTC theo bộ lọc. Ảnh, lớp chính và bbox là các đơn vị thống kê riêng. CRUD kiến thức khóa mapping lớp YOLO26-M. Quản lý phản hồi sử dụng metadata, và readiness đến từ runtime đã load thay vì cờ registry.

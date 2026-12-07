@@ -11,6 +11,7 @@ export type CatalogDisease = {
   visual?: LeafVisual;
   imageUrl?: string | null;
   conditions?: string[];
+  modelSupported?: boolean;
 };
 
 export function normalizeSearch(value: string) {
