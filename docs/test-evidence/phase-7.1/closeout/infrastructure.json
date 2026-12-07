@@ -1,0 +1,154 @@
+{
+  "scenario": "infra",
+  "passed": true,
+  "events": [
+    {
+      "step": "predict real Validation image",
+      "status": 200,
+      "responseMs": 3155.01
+    },
+    {
+      "step": "save prediction",
+      "status": 200,
+      "responseMs": 691.34
+    },
+    {
+      "step": "predict real Validation image",
+      "status": 200,
+      "responseMs": 2737.68
+    },
+    {
+      "step": "save prediction",
+      "status": 200,
+      "responseMs": 139.8
+    },
+    {
+      "step": "before outage owner isolation",
+      "status": 404,
+      "responseMs": 100.76
+    },
+    {
+      "step": "baseline authenticated Admin status",
+      "status": 200,
+      "responseMs": 69.93
+    },
+    {
+      "step": "database stopped /admin/users",
+      "status": 500,
+      "responseMs": 63.42
+    },
+    {
+      "step": "database stopped /predictions",
+      "status": 500,
+      "responseMs": 78.22
+    },
+    {
+      "step": "Admin after database restart",
+      "status": 200,
+      "responseMs": 52.12
+    },
+    {
+      "step": "history after database restart",
+      "status": 200,
+      "responseMs": 43.97
+    },
+    {
+      "step": "current unexpired access token during Auth outage",
+      "status": 200,
+      "responseMs": 16.33
+    },
+    {
+      "step": "Admin status during Auth outage",
+      "status": 200,
+      "responseMs": 3016.19
+    },
+    {
+      "step": "Auth probe",
+      "outage": "unavailable"
+    },
+    {
+      "step": "Auth stopped prevents password",
+      "clientDeadlineMs": 5000
+    },
+    {
+      "step": "Auth stopped rejects refresh_token",
+      "status": 503
+    },
+    {
+      "step": "new access token after Auth restart",
+      "status": 200,
+      "responseMs": 10.97
+    },
+    {
+      "step": "predict real Validation image",
+      "status": 200,
+      "responseMs": 707.07
+    },
+    {
+      "step": "signed URL before Storage outage",
+      "status": 200,
+      "responseMs": 45.65
+    },
+    {
+      "step": "Admin status during Storage outage",
+      "status": 200,
+      "responseMs": 3010.3
+    },
+    {
+      "step": "save prediction",
+      "status": 503,
+      "responseMs": 10048.5,
+      "code": "save_unavailable"
+    },
+    {
+      "step": "signed URL issuance during Storage outage",
+      "status": 503,
+      "responseMs": 61.19
+    },
+    {
+      "step": "signed object during outage",
+      "status": 503
+    },
+    {
+      "step": "delete during Storage outage",
+      "status": 503,
+      "responseMs": 38.76
+    },
+    {
+      "step": "durable states",
+      "upload": "pending",
+      "delete": "deleting",
+      "receiptClaims": 1
+    },
+    {
+      "step": "unrelated owner image after Storage recovery",
+      "status": 200,
+      "responseMs": 55.62
+    },
+    {
+      "step": "save prediction",
+      "status": 200,
+      "responseMs": 47.26
+    },
+    {
+      "step": "retry delete after Storage recovery",
+      "status": 204,
+      "responseMs": 52.38
+    },
+    {
+      "step": "signed URL after Storage recovery",
+      "status": 200,
+      "responseMs": 11.86
+    },
+    {
+      "step": "recovered upload content",
+      "sha256": "90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e",
+      "deletedObjectMissing": true
+    },
+    {
+      "step": "signed URL actual expiry",
+      "elapsedSeconds": 123,
+      "status": 400
+    }
+  ]
+}

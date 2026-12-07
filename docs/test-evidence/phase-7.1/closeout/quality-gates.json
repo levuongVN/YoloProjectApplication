@@ -1,0 +1,25 @@
+{
+  "frontend": {
+    "npmCi": "PASS",
+    "lint": "PASS",
+    "build": "PASS",
+    "vitestPassed": 9,
+    "playwrightChromiumPassed": 25
+  },
+  "backend": {
+    "restoreLocked": "PASS",
+    "build": "PASS",
+    "xunitPassed": 36,
+    "xunitOptInSkippedInDefaultRun": 2,
+    "onnxBenchmarkOptIn": "PASS"
+  },
+  "supabase": {
+    "rls": "PASS",
+    "authMailpit": "PASS",
+    "storageMaintenance": "PASS"
+  },
+  "activeApplication": {
+    "onnxSmoke": "PASS",
+    "adminSmoke": "PASS"
+  }
+}

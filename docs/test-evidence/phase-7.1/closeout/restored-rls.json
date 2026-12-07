@@ -1,0 +1,13 @@
+{
+    "rls": {
+        "diseases": true,
+        "profiles": true,
+        "ai_models": true,
+        "feedbacks": true,
+        "predictions": true
+    },
+    "bucketPublic": false,
+    "runtimeBypassRls": false,
+    "anonDirectPredictionsSelect": false,
+    "authenticatedDirectPredictionsSelect": false
+}

@@ -1,0 +1,12 @@
+{
+  "scenario": "expiry",
+  "passed": true,
+  "events": [
+    {
+      "step": "expired Supabase confirmation link",
+      "status": 303,
+      "code": "otp_expired",
+      "ageDays": 2
+    }
+  ]
+}

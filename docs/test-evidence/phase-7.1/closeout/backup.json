@@ -1,0 +1,56 @@
+{
+  "scenario": "snapshot",
+  "passed": true,
+  "events": [
+    {
+      "step": "predict real Validation image",
+      "status": 200,
+      "responseMs": 759.56
+    },
+    {
+      "step": "save prediction",
+      "status": 200,
+      "responseMs": 69.7
+    },
+    {
+      "step": "persist fixture feedback",
+      "status": 201,
+      "responseMs": 74.42
+    },
+    {
+      "step": "snapshot report",
+      "status": 200,
+      "responseMs": 9.79
+    },
+    {
+      "step": "predict real Validation image",
+      "status": 200,
+      "responseMs": 729.91
+    },
+    {
+      "step": "save prediction",
+      "status": 200,
+      "responseMs": 45.49
+    },
+    {
+      "step": "persist fixture feedback",
+      "status": 201,
+      "responseMs": 11.96
+    },
+    {
+      "step": "snapshot report",
+      "status": 200,
+      "responseMs": 8.53
+    },
+    {
+      "step": "snapshot logical scope",
+      "authUsers": 6,
+      "profiles": 6,
+      "predictions": 4,
+      "feedback": 2,
+      "models": 2,
+      "diseases": 10,
+      "objects": 4
+    }
+  ]
+}

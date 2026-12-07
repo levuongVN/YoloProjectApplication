@@ -49,3 +49,29 @@ Build Vite theo cùng lockfile. Dashboard/Recharts tách route riêng, Motion n�
 | Home CLS median | 0,00199 | 0,00180 |
 
 Production preview Chromium, 1.440 × 900, 5 context mới cho mỗi build, loopback, không throttle, reduced motion. Kết quả LCP dao động 212–336 ms trước và 200–416 ms sau. Chưa chạy Lighthouse/TBT. Vite vẫn cảnh báo entry trên 500 kB. [Mẫu đo trình duyệt](test-evidence/phase-7.1/frontend-preview.json)
+
+## Đo lại khi closeout
+
+Chạy .NET Release trên Apple M1, macOS arm64, ORT CPU 1.24.4, cùng artifact và ảnh Validation `sample_003999.jpg`. Configuration mặc định của ONNX Runtime và concurrency 1 được giữ nguyên. Phiên có một warm-up khi khởi tạo và 3 lượt warm-up tường minh. Bộ đo in-process chạy 30 lần liên tục, nằm ngoài giới hạn HTTP.
+
+| Giai đoạn | Median (ms) | P95 (ms) |
+| --- | ---: | ---: |
+| Preprocess | 25,66 | 33,98 |
+| Native inference | 787,71 | 882,82 |
+| Postprocess | 0,53 | 0,69 |
+| Pipeline | 818,30 | 908,34 |
+
+RSS trước khởi tạo 126,0 MiB, sau warm-up 595,0 MiB, đỉnh quan sát lấy mẫu mỗi ~50 ms là 608,9 MiB và sau 30 lượt là 388,0 MiB. CPU process trung bình khoảng 383,8% theo thang một lõi là 100%. So với Phase 5, native median vẫn cao hơn 290,55 ms; đo mới dùng một ảnh cố định và máy chạy Docker, ứng dụng local cùng các công cụ kiểm thử. Số đo hiện có chưa cô lập được nguyên nhân chênh lệch. [30 mẫu và tài nguyên](test-evidence/phase-7.1/closeout/native-benchmark.json)
+
+Đo HTTP riêng ở API Release cổng 5098, chế độ database demo để tránh tác động tới DB khi kiểm tra tải. 23 request gồm 9 HTTP 200, 13 HTTP 429 và 1 lượt client hủy. 5 phản hồi 429 có mã `model_busy`. Hai lượt sau burst thành công, median 835,67 ms. Cặp tuần tự đầu có median 2.428,65 ms khi các phép thử Docker đang chạy. Không có 5xx bất ngờ trong phép thử này. [HTTP và RSS mức tiến trình](test-evidence/phase-7.1/closeout/http-load.json)
+
+| HTTP có PostgreSQL RLS | Median/P95 ở 1.000 hàng (ms) | Median/P95 ở 10.000 hàng (ms) |
+| --- | ---: | ---: |
+| Admin Dashboard | 22,80 / 27,18 | 91,71 / 95,40 |
+| History trang 1 | 6,49 / 7,58 | 13,25 / 26,73 |
+| History lọc lớp phụ, trang 2 | 7,72 / 8,35 | 14,21 / 15,08 |
+| Feedback lọc, trang 2 | 11,22 / 12,11 | 34,42 / 35,66 |
+
+Mỗi phép đo HTTP PostgreSQL có 2 lượt warm-up và 20 mẫu đo. Xác minh phạm vi dữ liệu của từng owner, tổng số hàng, kích thước trang và mã 404/403 đối với actor thiếu quyền. 10.000 hàng synthetic được dọn sau bài thử. [Mẫu thô và thống kê](test-evidence/phase-7.1/closeout/api-database.json)
+
+Build Vite ở closeout ghi entry 563,71 kB và gzip 181,19 kB. Ngưỡng cảnh báo giữ nguyên. Cảnh báo kích thước vẫn được ghi nhận để theo dõi.

@@ -1,0 +1,41 @@
+{
+  "scenario": "consistency",
+  "passed": true,
+  "events": [
+    {
+      "step": "predict real Validation image",
+      "status": 200,
+      "responseMs": 622.95
+    },
+    {
+      "step": "save prediction",
+      "status": 500,
+      "responseMs": 85.41
+    },
+    {
+      "step": "upload succeeded, completion write failed",
+      "state": "pending",
+      "objectExists": true
+    },
+    {
+      "step": "save prediction",
+      "status": 200,
+      "responseMs": 44.49
+    },
+    {
+      "step": "delete Storage succeeded, DB delete failed",
+      "status": 500,
+      "responseMs": 39.51
+    },
+    {
+      "step": "object removed before DB delete failed",
+      "state": "deleting",
+      "objectExists": false
+    },
+    {
+      "step": "retry cleanup after middle-point failure",
+      "status": 204,
+      "responseMs": 84.5
+    }
+  ]
+}

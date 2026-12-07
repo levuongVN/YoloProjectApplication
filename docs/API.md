@@ -82,3 +82,7 @@ Các danh sách phân trang trả `{ items, page, pageSize, total }` với `page
 - `GET /admin/models/official` trả bản ghi theo tên và phiên bản chính thức độc lập với pagination. Khi registry thiếu bản ghi, trả HTTP 204.
 - `GET /admin/feedbacks` trả `predictedLabel` và `suggestedLabel` nullable từ catalog, kể cả mục đã ngừng công khai. Tìm kiếm khớp ghi chú, mã lớp và tên tiếng Việt/Anh.
 - Thay đổi nhóm Khỏe mạnh của lớp Healthy hoặc gán nhóm này cho lớp khác trả HTTP 409 với mã `healthy_category_locked`.
+
+## Timeout Storage closeout
+
+Các request HTTP của backend tới private Storage có thời hạn 10 giây. Timeout hoặc lỗi kết nối trả 503 ở luồng lưu, xóa hoặc tạo signed URL. Retry vẫn dùng receipt và trạng thái pending/deleting đã ghi trong PostgreSQL.

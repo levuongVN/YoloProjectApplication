@@ -1,0 +1,238 @@
+{
+  "sha256": "45eb0f8de734285bec84da20096b7472ff0f737b409359d60d3e864287925540",
+  "image": "sample_000000.jpg",
+  "groundTruth": [
+    {
+      "classId": 0,
+      "xyxy": [
+        0.07578125,
+        0.166015625,
+        0.46171875,
+        0.871484375
+      ]
+    },
+    {
+      "classId": 0,
+      "xyxy": [
+        0.7265625,
+        0.1578125,
+        1.0,
+        0.9828125
+      ]
+    },
+    {
+      "classId": 0,
+      "xyxy": [
+        0.462109375,
+        0.13359375,
+        0.625390625,
+        0.46640625
+      ]
+    }
+  ],
+  "ultralytics": [
+    {
+      "classId": 0,
+      "className": "Early Blight",
+      "confidence": 0.9158483147621155,
+      "box": [
+        0.6967545747756958,
+        0.14524535834789276,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "classId": 0,
+      "className": "Early Blight",
+      "confidence": 0.8842446804046631,
+      "box": [
+        0.04488639906048775,
+        0.15650491416454315,
+        0.49012938141822815,
+        0.8893524408340454
+      ]
+    },
+    {
+      "classId": 0,
+      "className": "Early Blight",
+      "confidence": 0.8405191898345947,
+      "box": [
+        0.4503360688686371,
+        0.13434505462646484,
+        0.635825514793396,
+        0.46464625000953674
+      ]
+    },
+    {
+      "classId": 0,
+      "className": "Early Blight",
+      "confidence": 0.7320597767829895,
+      "box": [
+        0.35873204469680786,
+        0.0,
+        0.5486767888069153,
+        0.09140892326831818
+      ]
+    }
+  ],
+  "dotnet": [
+    {
+      "className": "early_blight",
+      "classId": 0,
+      "box": [
+        0.6967546,
+        0.1452454,
+        1,
+        1
+      ],
+      "confidence": 0.91584831
+    },
+    {
+      "className": "early_blight",
+      "classId": 0,
+      "box": [
+        0.0448864,
+        0.1565049,
+        0.4901294,
+        0.8893524
+      ],
+      "confidence": 0.88424468
+    },
+    {
+      "className": "early_blight",
+      "classId": 0,
+      "box": [
+        0.4503361,
+        0.1343451,
+        0.6358255,
+        0.4646462
+      ],
+      "confidence": 0.84051919
+    },
+    {
+      "className": "early_blight",
+      "classId": 0,
+      "box": [
+        0.358732,
+        0,
+        0.5486768,
+        0.0914089
+      ],
+      "confidence": 0.73205978
+    }
+  ],
+  "matched": [
+    {
+      "classId": 0,
+      "referenceIndex": 0,
+      "dotnetIndex": 0,
+      "iou": 0.9999998680889522,
+      "confidenceAbsoluteDifference": 4.762115479728379e-09
+    },
+    {
+      "classId": 0,
+      "referenceIndex": 1,
+      "dotnetIndex": 1,
+      "iou": 0.9999998811081032,
+      "confidenceAbsoluteDifference": 4.046630808218765e-10
+    },
+    {
+      "classId": 0,
+      "referenceIndex": 2,
+      "dotnetIndex": 2,
+      "iou": 0.9999994636371189,
+      "confidenceAbsoluteDifference": 1.654052450561494e-10
+    },
+    {
+      "classId": 0,
+      "referenceIndex": 3,
+      "dotnetIndex": 3,
+      "iou": 0.9999994512054016,
+      "confidenceAbsoluteDifference": 3.2170105468409815e-09
+    }
+  ],
+  "unmatched": [
+    0,
+    0
+  ],
+  "groundTruthComparison": {
+    "minimumIou": 0.5,
+    "groundTruth": 3,
+    "predicted": 4,
+    "matches": [
+      {
+        "groundIndex": 0,
+        "predictedIndex": 1,
+        "iou": 0.8344187394725346
+      },
+      {
+        "groundIndex": 1,
+        "predictedIndex": 0,
+        "iou": 0.8703147718762277
+      },
+      {
+        "groundIndex": 2,
+        "predictedIndex": 2,
+        "iou": 0.8744201486860197
+      }
+    ],
+    "unmatchedGroundTruth": 0,
+    "unmatchedPredictions": 1
+  },
+  "validationHealthyComparison": {
+    "image": "sample_003937.jpg",
+    "minimumIou": 0.5,
+    "groundTruth": 15,
+    "predicted": 10,
+    "matches": [
+      {
+        "groundIndex": 0,
+        "predictedIndex": 3,
+        "iou": 0.7282691668870728
+      },
+      {
+        "groundIndex": 1,
+        "predictedIndex": 9,
+        "iou": 0.8378904016209427
+      },
+      {
+        "groundIndex": 2,
+        "predictedIndex": 2,
+        "iou": 0.7988045877250683
+      },
+      {
+        "groundIndex": 3,
+        "predictedIndex": 0,
+        "iou": 0.8020849430730689
+      },
+      {
+        "groundIndex": 4,
+        "predictedIndex": 6,
+        "iou": 0.9053005028138958
+      },
+      {
+        "groundIndex": 6,
+        "predictedIndex": 4,
+        "iou": 0.8085481742740228
+      },
+      {
+        "groundIndex": 8,
+        "predictedIndex": 5,
+        "iou": 0.7864528526062935
+      },
+      {
+        "groundIndex": 9,
+        "predictedIndex": 1,
+        "iou": 0.8325217476201838
+      },
+      {
+        "groundIndex": 12,
+        "predictedIndex": 7,
+        "iou": 0.8766014588379009
+      }
+    ],
+    "unmatchedGroundTruth": 6,
+    "unmatchedPredictions": 1
+  }
+}

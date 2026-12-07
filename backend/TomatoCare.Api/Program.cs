@@ -40,8 +40,8 @@ var protection = builder.Services.AddDataProtection().SetApplicationName("Tomato
 if (!postgres) protection.UseEphemeralDataProtectionProvider();
 builder.Services.AddSingleton<PredictionReceipts>();
 builder.Services.AddScoped<SavedPredictions>();
-builder.Services.AddHttpClient<PredictionStorage>().ConfigurePrimaryHttpMessageHandler(() =>
-    new HttpClientHandler { AllowAutoRedirect = false }).RemoveAllLoggers();
+builder.Services.AddHttpClient<PredictionStorage>(client => client.Timeout = TimeSpan.FromSeconds(10))
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false }).RemoveAllLoggers();
 builder.Services.AddHttpClient<SupabaseHealth>().ConfigurePrimaryHttpMessageHandler(() =>
     new HttpClientHandler { AllowAutoRedirect = false }).RemoveAllLoggers();
 if (supabase is not null) builder.Services.AddSingleton(supabase);

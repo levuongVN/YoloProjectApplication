@@ -244,6 +244,42 @@ public sealed class ApiTests
     }
 
     [Fact]
+    public async Task JwtRequiresExpectedIssuerAlgorithmAndSubject()
+    {
+        using var app = new ApiFactory();
+        using var wrongIssuer = app.SignedClient(app.UserId, issuer: "https://other.example.test/auth/v1");
+        using var wrongAlgorithm = app.SignedClient(app.UserId, algorithm: "RS384");
+        using var invalidSubject = app.SignedClient(Guid.Empty);
+        foreach (var client in new[] { wrongIssuer, wrongAlgorithm, invalidSubject })
+        {
+            using var response = await client.GetAsync("/api/users/me");
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+    }
+
+    [Fact]
+    public async Task ProfileUrlsAndQueryLengthsAreValidated()
+    {
+        using var app = new ApiFactory();
+        await app.SeedAsync();
+        using var user = app.SignedClient(app.UserId);
+        using var admin = app.SignedClient(app.AdminId);
+        using var invalidUrl = await user.PutAsJsonAsync("/api/users/me", new
+        {
+            fullName = "Example",
+            avatarUrl = "ftp://example.test/avatar.jpg"
+        });
+        Assert.Equal(HttpStatusCode.BadRequest, invalidUrl.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest,
+            (await admin.GetAsync("/api/admin/users?query=" + new string('a', 121))).StatusCode);
+        using var ordinaryText = await user.PutAsJsonAsync("/api/users/me",
+            new { fullName = "Lá < 5 cm & ẩm" });
+        Assert.Equal(HttpStatusCode.OK, ordinaryText.StatusCode);
+        Assert.Equal("Lá < 5 cm & ẩm",
+            (await ordinaryText.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("fullName").GetString());
+    }
+
+    [Fact]
     public async Task PublishedCatalogRequiresReferencesAndCanBeUnpublished()
     {
         using var app = new ApiFactory();

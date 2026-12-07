@@ -32,9 +32,18 @@ ID 0–8 lần lượt là `early_blight`, `healthy`, `late_blight`, `leaf_miner
 
 Trên Chromium, cùng bốn ảnh được upload và đối chiếu overlay với response thật. Mỗi ảnh có số box như bảng. Ảnh nhiều lớp được kiểm tra cả khi mở Expanded Viewer và zoom. [Evidence Chromium](test-evidence/phase-7.1/admin-browser.json)
 
-Ảnh Test `sample_000000.jpg` được chọn theo thứ tự tên trước khi chạy. ONNX ở cấu hình cố định trả HTTP 200 và 4 box lớp 0, trong khi nhãn gốc có 3 box lớp 0. Chênh lệch số box được ghi nhận, chưa quy lỗi tích hợp vì ảnh này chưa đối chiếu độc lập với Ultralytics. [Evidence Test HTTP](test-evidence/phase-7.1/ai-http-test.json)
+Ảnh Test `sample_000000.jpg` được chọn theo thứ tự tên trước khi chạy. Cả .NET và Ultralytics 8.4.202 trả 4 box của lớp 0. Bốn box khớp một-một theo lớp và có IoU ≥ 0,90. Đối chiếu với 3 box annotation tại IoU 0,50 cho 3 cặp và một dự đoán dư ở cả hai engine. Với ảnh này, chênh lệch nằm ở đầu ra của model/cấu hình cố định. Ảnh Validation `sample_003937.jpg` có 15 box gốc và 10 box model. Ghép một-một tại IoU 0,50 cho 9 cặp, 6 box nhãn gốc chưa được ghép và 1 dự đoán chưa được ghép. Parity giữa runtime chỉ đánh giá mức tương đồng giữa hai pipeline. [Evidence Test HTTP](test-evidence/phase-7.1/ai-http-test.json) · [Đối chiếu box closeout](test-evidence/phase-7.1/closeout/test-image-parity.json)
 
-[JSON gốc](test-evidence/phase-7.1/ai-http.json) ghi SHA-256, kích thước, box nhãn gốc và box dự đoán dạng xyxy chuẩn hóa, confidence, IoU so với reference, thời gian inference và HTTP. Mẫu được chọn theo độ phủ lớp đã có trong golden reference để kiểm tra tích hợp. Kết quả là bằng chứng hệ thống hiển thị đầu ra đã triển khai. Chênh lệch dự đoán với annotation cần được xem xét ở cấp model nếu hai engine đồng thuận. Sai vị trí overlay so với response là lỗi giao diện.
+## Xác minh archive closeout
+
+SHA-256 của file ZIP local là `7a84d28f17baebd15b6de507fa9391ffba5475380ee53b8e31662a530ff6a780`. Đã đối chiếu danh sách ảnh và annotation từng split, ID lớp 0–8, định dạng toạ độ và SHA-256 ảnh Validation có trong golden reference. SHA-256 của file ZIP và fingerprint của notebook là hai đại lượng khác nhau. Notebook tính fingerprint bằng JSON của tên lớp và các dòng manifest, gồm đường dẫn ảnh nguồn, group, SHA-256 ảnh và label. Việc tái tính fingerprint cần manifest gốc. [Kết quả kiểm tra archive](test-evidence/phase-7.1/closeout/dataset-identity.json)
+
+Các file cần chủ dự án cung cấp trong `MyDrive/YOLO_TOMATO_TRAINING/experiment_medium_clean_v1/`:
+
+- `metadata/clean_dataset_lock.json` bản gốc từ Drive. Bản local hiện có ghi fingerprint như 12D/12F.
+- `metadata/clean_manifest.csv` và `metadata/validation_selection_lock.json`.
+- `data.yaml` trong bộ dataset xuất từ notebook. Notebook ghi local tại `/content/yolo_tomato_clean_v1/dataset/data.yaml`. ZIP local không chứa file này.
+- `reports/12C_deployment/`, gồm `12C_onnx_pt_parity.csv` và `12C_cpu_latency.csv`. Thư mục Drive được cung cấp tiếp tục trả HTTP 404.
 
 ## Parity và số liệu nghiên cứu
 

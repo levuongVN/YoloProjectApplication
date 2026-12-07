@@ -1,0 +1,57 @@
+{
+  "fingerprintDeclaredInLocalLock": "92f022dc76c42aefbfc264c2df7c40ef5402b3189aad699caad233772df8cb50",
+  "fingerprintRecomputed": false,
+  "splits": {
+    "train": {
+      "images": 3431,
+      "annotations": 3431,
+      "boxesByClassId": {
+        "0": 1114,
+        "1": 1375,
+        "2": 1500,
+        "3": 1132,
+        "4": 1548,
+        "5": 1417,
+        "6": 1358,
+        "7": 1013,
+        "8": 1674
+      }
+    },
+    "val": {
+      "images": 404,
+      "annotations": 404,
+      "boxesByClassId": {
+        "0": 120,
+        "1": 165,
+        "2": 182,
+        "3": 121,
+        "4": 146,
+        "5": 186,
+        "6": 174,
+        "7": 82,
+        "8": 223
+      }
+    },
+    "test": {
+      "images": 404,
+      "annotations": 404,
+      "boxesByClassId": {
+        "0": 135,
+        "1": 120,
+        "2": 181,
+        "3": 106,
+        "4": 156,
+        "5": 181,
+        "6": 173,
+        "7": 98,
+        "8": 162
+      }
+    }
+  },
+  "manifestAvailable": false,
+  "drive12cHttp": 404,
+  "localArchiveSha256": "7a84d28f17baebd15b6de507fa9391ffba5475380ee53b8e31662a530ff6a780",
+  "duplicateImageBytesAcrossSplits": 0,
+  "validationReferenceSha256Matched": 34,
+  "validationReferences": 34
+}

@@ -98,4 +98,6 @@
 
 - [x] Health probes Auth/Storage, Registry độc lập phân trang, nhãn Feedback và khóa category Healthy.
 - [x] Kiểm thử AI tích hợp, parity 39 ảnh, regression, phân quyền/RLS, hiệu năng local và screenshots.
-- [ ] Xác thực toàn bộ archive bằng manifest gốc, đọc báo cáo 12C, kiểm tra ma trận lỗi hạ tầng/cross-browser và diễn tập restore. [Bàn giao Phase 7.1](PHASE_7_1.md)
+- [x] Diễn tập ngắt PostgreSQL/Auth/Storage, xử lý lỗi giữa DB và Storage, hết hạn URL ký và khôi phục DB/ảnh fixture trên stack riêng.
+- [x] Closeout cross-browser, security regression và đo lại ONNX/API.
+- [ ] Xác thực toàn bộ archive bằng manifest gốc và đọc báo cáo 12C. [Bàn giao Phase 7.1](PHASE_7_1.md)

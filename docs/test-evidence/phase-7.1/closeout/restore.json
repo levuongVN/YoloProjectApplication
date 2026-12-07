@@ -1,0 +1,96 @@
+{
+  "scenario": "restore",
+  "passed": true,
+  "events": [
+    {
+      "step": "restored DB and bucket counts",
+      "authUsers": 6,
+      "profiles": 6,
+      "predictions": 4,
+      "feedback": 2,
+      "models": 2,
+      "diseases": 10,
+      "objects": 4
+    },
+    {
+      "step": "restored identity",
+      "status": 200,
+      "responseMs": 28.64
+    },
+    {
+      "step": "restored identity",
+      "status": 200,
+      "responseMs": 7.14
+    },
+    {
+      "step": "restored identity",
+      "status": 200,
+      "responseMs": 5.16
+    },
+    {
+      "step": "restored history box and feedback",
+      "status": 200,
+      "responseMs": 12.77
+    },
+    {
+      "step": "restored history filtered by owner",
+      "status": 200,
+      "responseMs": 17.1
+    },
+    {
+      "step": "new signed URL",
+      "status": 200,
+      "responseMs": 12.98
+    },
+    {
+      "step": "owner boundary after restore",
+      "status": 404,
+      "responseMs": 4.91
+    },
+    {
+      "step": "private image stays owner-only after restore",
+      "status": 404,
+      "responseMs": 4.18
+    },
+    {
+      "step": "restored history box and feedback",
+      "status": 200,
+      "responseMs": 7.05
+    },
+    {
+      "step": "restored history filtered by owner",
+      "status": 200,
+      "responseMs": 5.38
+    },
+    {
+      "step": "new signed URL",
+      "status": 200,
+      "responseMs": 8.03
+    },
+    {
+      "step": "owner boundary after restore",
+      "status": 404,
+      "responseMs": 4.74
+    },
+    {
+      "step": "private image stays owner-only after restore",
+      "status": 404,
+      "responseMs": 3.65
+    },
+    {
+      "step": "official registry after restore",
+      "status": 200,
+      "responseMs": 24.91
+    },
+    {
+      "step": "normal user after restore",
+      "status": 403,
+      "responseMs": 7.44
+    },
+    {
+      "step": "Admin permissions after restore",
+      "status": 200,
+      "responseMs": 18.76
+    }
+  ]
+}

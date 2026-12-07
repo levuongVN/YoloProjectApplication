@@ -1,0 +1,290 @@
+{
+  "endpoint": "/api/predictions",
+  "baselineAfterWarmup": {
+    "cpuPercent": 10.2,
+    "rssMiB": 98.08
+  },
+  "after": {
+    "cpuPercent": 378.0,
+    "rssMiB": 337.12
+  },
+  "scenarios": [
+    {
+      "scenario": "sequential",
+      "concurrency": 1,
+      "statusCounts": {
+        "200": 2
+      },
+      "httpSuccessMedianMs": 2428.65,
+      "httpSuccessP95Ms": 2637.93,
+      "successPerSecond": 0.41,
+      "peakRssMiBObserved": 348.64,
+      "peakCpuPercentObserved": 384.9,
+      "requests": [
+        {
+          "status": 200,
+          "httpMs": 2219.38,
+          "nativeInferenceMs": 1224.48,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 200,
+          "httpMs": 2637.93,
+          "nativeInferenceMs": 2454.78,
+          "errorCode": null,
+          "clientTimedOut": false
+        }
+      ]
+    },
+    {
+      "scenario": "parallel-2",
+      "concurrency": 2,
+      "statusCounts": {
+        "200": 1,
+        "429": 1
+      },
+      "httpSuccessMedianMs": 2508.54,
+      "httpSuccessP95Ms": 2508.54,
+      "successPerSecond": 0.39,
+      "peakRssMiBObserved": 357.83,
+      "peakCpuPercentObserved": 253.0,
+      "requests": [
+        {
+          "status": 200,
+          "httpMs": 2508.54,
+          "nativeInferenceMs": 2342.93,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 89.72,
+          "nativeInferenceMs": null,
+          "errorCode": "model_busy",
+          "clientTimedOut": false
+        }
+      ]
+    },
+    {
+      "scenario": "parallel-4",
+      "concurrency": 4,
+      "statusCounts": {
+        "200": 1,
+        "429": 3
+      },
+      "httpSuccessMedianMs": 1383.64,
+      "httpSuccessP95Ms": 1383.64,
+      "successPerSecond": 0.7,
+      "peakRssMiBObserved": 350.0,
+      "peakCpuPercentObserved": 326.1,
+      "requests": [
+        {
+          "status": 200,
+          "httpMs": 1383.64,
+          "nativeInferenceMs": 1259.02,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 54.47,
+          "nativeInferenceMs": null,
+          "errorCode": "model_busy",
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 53.94,
+          "nativeInferenceMs": null,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 46.75,
+          "nativeInferenceMs": null,
+          "errorCode": null,
+          "clientTimedOut": false
+        }
+      ]
+    },
+    {
+      "scenario": "client-cancellation",
+      "concurrency": 1,
+      "statusCounts": {
+        "0": 1
+      },
+      "httpSuccessMedianMs": null,
+      "httpSuccessP95Ms": null,
+      "successPerSecond": 0.0,
+      "peakRssMiBObserved": 349.5,
+      "peakCpuPercentObserved": 310.8,
+      "requests": [
+        {
+          "status": 0,
+          "httpMs": 171.05,
+          "nativeInferenceMs": null,
+          "errorCode": null,
+          "clientTimedOut": true
+        }
+      ]
+    },
+    {
+      "scenario": "after-cancellation",
+      "concurrency": 1,
+      "statusCounts": {
+        "200": 1
+      },
+      "httpSuccessMedianMs": 1167.76,
+      "httpSuccessP95Ms": 1167.76,
+      "successPerSecond": 0.84,
+      "peakRssMiBObserved": 360.53,
+      "peakCpuPercentObserved": 305.0,
+      "requests": [
+        {
+          "status": 200,
+          "httpMs": 1167.76,
+          "nativeInferenceMs": 1087.4,
+          "errorCode": null,
+          "clientTimedOut": false
+        }
+      ]
+    },
+    {
+      "scenario": "burst-8-plus-1",
+      "concurrency": 8,
+      "statusCounts": {
+        "200": 1,
+        "429": 8
+      },
+      "httpSuccessMedianMs": 1022.9,
+      "httpSuccessP95Ms": 1022.9,
+      "successPerSecond": 0.85,
+      "peakRssMiBObserved": 345.91,
+      "peakCpuPercentObserved": 413.1,
+      "requests": [
+        {
+          "status": 200,
+          "httpMs": 1022.9,
+          "nativeInferenceMs": 945.47,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 49.72,
+          "nativeInferenceMs": null,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 48.45,
+          "nativeInferenceMs": null,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 47.96,
+          "nativeInferenceMs": null,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 44.26,
+          "nativeInferenceMs": null,
+          "errorCode": "model_busy",
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 53.89,
+          "nativeInferenceMs": null,
+          "errorCode": "model_busy",
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 34.76,
+          "nativeInferenceMs": null,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 31.66,
+          "nativeInferenceMs": null,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 21.14,
+          "nativeInferenceMs": null,
+          "errorCode": "model_busy",
+          "clientTimedOut": false
+        }
+      ]
+    },
+    {
+      "scenario": "rate-limit",
+      "concurrency": 1,
+      "statusCounts": {
+        "200": 1,
+        "429": 1
+      },
+      "httpSuccessMedianMs": 595.47,
+      "httpSuccessP95Ms": 595.47,
+      "successPerSecond": 1.54,
+      "peakRssMiBObserved": 361.19,
+      "peakCpuPercentObserved": 390.6,
+      "requests": [
+        {
+          "status": 200,
+          "httpMs": 595.47,
+          "nativeInferenceMs": 550.47,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 429,
+          "httpMs": 35.99,
+          "nativeInferenceMs": null,
+          "errorCode": null,
+          "clientTimedOut": false
+        }
+      ]
+    },
+    {
+      "scenario": "after-burst",
+      "concurrency": 1,
+      "statusCounts": {
+        "200": 2
+      },
+      "httpSuccessMedianMs": 835.67,
+      "httpSuccessP95Ms": 914.17,
+      "successPerSecond": 1.15,
+      "peakRssMiBObserved": 333.78,
+      "peakCpuPercentObserved": 381.1,
+      "requests": [
+        {
+          "status": 200,
+          "httpMs": 914.17,
+          "nativeInferenceMs": 863.15,
+          "errorCode": null,
+          "clientTimedOut": false
+        },
+        {
+          "status": 200,
+          "httpMs": 757.17,
+          "nativeInferenceMs": 706.26,
+          "errorCode": null,
+          "clientTimedOut": false
+        }
+      ]
+    }
+  ]
+}

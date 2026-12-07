@@ -50,14 +50,15 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         await db.SaveChangesAsync();
     }
 
-    public HttpClient SignedClient(Guid subject, string audience = "authenticated", bool expired = false)
+    public HttpClient SignedClient(Guid subject, string audience = "authenticated", bool expired = false,
+        string issuer = Issuer, string algorithm = SecurityAlgorithms.RsaSha256)
     {
         var client = CreateClient();
         var now = DateTime.UtcNow;
-        var token = new JwtSecurityToken(Issuer, audience,
+        var token = new JwtSecurityToken(issuer, audience,
             [new Claim("sub", subject.ToString()), new Claim("role", "authenticated")],
             now.AddMinutes(-10), expired ? now.AddMinutes(-2) : now.AddMinutes(5),
-            new SigningCredentials(new RsaSecurityKey(_rsa) { KeyId = "test-key" }, SecurityAlgorithms.RsaSha256));
+            new SigningCredentials(new RsaSecurityKey(_rsa) { KeyId = "test-key" }, algorithm));
         client.DefaultRequestHeaders.Authorization =
             new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", new JwtSecurityTokenHandler().WriteToken(token));
         return client;
