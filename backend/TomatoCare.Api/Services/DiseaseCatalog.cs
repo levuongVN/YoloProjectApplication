@@ -47,6 +47,8 @@ public sealed class DiseaseCatalog(TomatoCareDb db, TimeProvider clock)
         var row = id is Guid key ? await db.Diseases.FindAsync([key], cancellation) : new Disease();
         if (row is null) return (null, null);
         var className = NormalizeClass(input.ClassName);
+        if ((className == "healthy") != (input.Category == "healthy"))
+            return (null, "healthy_category_locked");
         if (id is not null && row.ClassName != className &&
             (SupportedClasses.Contains(row.ClassName) || SupportedClasses.Contains(className)))
             return (null, "class_locked");

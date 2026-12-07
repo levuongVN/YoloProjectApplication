@@ -10,6 +10,8 @@ Phase 5 nối nhận diện thật với phiên đăng nhập, lưu ảnh và l�
 
 Phase 6 bổ sung dashboard, danh mục, người dùng, phản hồi, registry model và trạng thái hệ thống tại `/admin`. [Hướng dẫn cấp quyền và sử dụng](docs/ADMIN_GUIDE.md) · [Bàn giao Phase 6](docs/PHASE_6.md)
 
+Phase 7.1 rà soát đề tài **Ứng dụng học sâu trong nhận diện một số bệnh trên lá cây cà chua từ hình ảnh**, bổ sung health probes và hoàn thiện Admin. [Bàn giao và các mục chưa nghiệm thu](docs/PHASE_7_1.md) · [Test report](docs/TEST_REPORT.md) · [Hiệu năng local](docs/PERFORMANCE_BASELINE.md)
+
 ## Trạng thái môi trường đã kiểm tra
 
 | Thành phần | Yêu cầu | Máy hiện tại | Trạng thái |

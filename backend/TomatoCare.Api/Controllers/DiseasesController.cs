@@ -50,7 +50,12 @@ public sealed class AdminDiseasesController(DiseaseCatalog catalog) : Controller
     }
 
     private ObjectResult ClassConflict(string code) => Problem(statusCode: 409,
-        title: code == "class_locked" ? "Mã lớp của YOLO26-M được khóa theo model." : "Mã bệnh đã tồn tại.",
+        title: code switch
+        {
+            "class_locked" => "Mã lớp của YOLO26-M được khóa theo model.",
+            "healthy_category_locked" => "Nhóm Khỏe mạnh chỉ dành cho lớp Lá khỏe.",
+            _ => "Mã bệnh đã tồn tại."
+        },
         extensions: new Dictionary<string, object?> { ["code"] = code });
 
     [HttpDelete("{id:guid}")]

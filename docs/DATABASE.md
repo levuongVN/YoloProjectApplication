@@ -53,3 +53,11 @@ Migration Phase 5 đăng ký `YOLO26-M / fp32-500087cc5768 / detection` một l�
 ## Dữ liệu quản trị Phase 6
 
 Phase 6 dùng schema và grants hiện tại. Thống kê lớp chính dùng `predicted_class`. Thống kê từng vùng dùng `jsonb_array_elements(detections)` và đếm distinct UUID ảnh theo lớp. Danh sách phản hồi join predictions và ai_models để lấy lớp chính, mode và phiên bản, rồi phân trang trên server. Admin chỉ ngừng công khai mục bệnh để giữ liên kết lịch sử.
+
+## Benchmark và chuẩn bị backup Phase 7.1
+
+Benchmark dùng bảng tạm có cùng index, synthetic 100, 1.000 và 10.000 dự đoán, rồi rollback. RLS chạy riêng trên schema thật. Không có migration index trong lượt này. [Kết quả và query plans](PERFORMANCE_BASELINE.md)
+
+Kế hoạch backup gồm phiên bản PostgreSQL, migration, khóa Data Protection và cấu hình phục hồi được quản lý riêng. Chọn cửa sổ nhất quán để chụp DB và private Storage, thống kê số object, mã SHA-256, owner và đường dẫn, rồi mã hóa dữ liệu sao lưu. Đối chiếu bản ghi completed với object tương ứng và kiểm kê pending/deleting trước khi lưu snapshot.
+
+Kế hoạch restore dùng project test cô lập. Khôi phục schema, role, grants, DB rồi đến bucket private và object. Kiểm tra RLS theo tài khoản, metadata và SHA-256, URL ký mới, History, feedback và dry-run Storage Maintenance. Ghi thời gian khôi phục, điểm phục hồi và sai khác trước khi chuyển sang bước triển khai. Trạng thái hiện tại của diễn tập restore là `NOT TESTED`.

@@ -45,4 +45,5 @@
 - Frontend checks: `npm ci`, `npm run lint`, `npm run build`, `npm test`, and `npm run test:e2e` with Chromium.
 - Maintain `README.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/API.md`, `docs/AI_INTEGRATION.md`, `docs/TASKS.md` and `docs/DECISIONS.md`.
 - Local defaults: frontend 5173, backend HTTP 5080 bound to localhost. Document any fallback port.
+- Keep dedicated regression evidence in the relevant phase folder. Use the locked splits for AI integration checks and record sample SHA-256. Technical image fixtures are for software regression. Use scoped synthetic or temporary data for load, storage and role tests. Mark unverified cases explicitly.
 

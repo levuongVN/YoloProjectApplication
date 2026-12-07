@@ -93,3 +93,9 @@
 - [ ] Hoàn thiện cấu hình Supabase Hosted.
 - [ ] Kiểm tra điều kiện giấy phép AGPL-3.0 của model theo [Model Card](MODEL_CARD.md).
 
+
+## Phase 7.1 · Kiểm thử hệ thống và hoàn thiện giao diện
+
+- [x] Health probes Auth/Storage, Registry độc lập phân trang, nhãn Feedback và khóa category Healthy.
+- [x] Kiểm thử AI tích hợp, parity 39 ảnh, regression, phân quyền/RLS, hiệu năng local và screenshots.
+- [ ] Xác thực toàn bộ archive bằng manifest gốc, đọc báo cáo 12C, kiểm tra ma trận lỗi hạ tầng/cross-browser và diễn tập restore. [Bàn giao Phase 7.1](PHASE_7_1.md)

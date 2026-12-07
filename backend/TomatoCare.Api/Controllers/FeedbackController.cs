@@ -99,16 +99,21 @@ public sealed class FeedbackController(TomatoCareDb db, TimeProvider clock) : Co
         if (!string.IsNullOrWhiteSpace(options.Query))
         {
             var term = options.Query.Trim().ToLowerInvariant();
+            var matchingClasses = db.Diseases.Where(item => item.DisplayNameVi.ToLower().Contains(term) ||
+                item.DisplayNameEn.ToLower().Contains(term)).Select(item => item.ClassName);
             rows = rows.Where(row => (row.Feedback.Comment != null && row.Feedback.Comment.ToLower().Contains(term)) ||
-                (row.Feedback.SuggestedClass != null && row.Feedback.SuggestedClass.Contains(term)) ||
-                (row.Prediction.PredictedClass != null && row.Prediction.PredictedClass.Contains(term)));
+                (row.Feedback.SuggestedClass != null && (row.Feedback.SuggestedClass.Contains(term) || matchingClasses.Contains(row.Feedback.SuggestedClass))) ||
+                (row.Prediction.PredictedClass != null && (row.Prediction.PredictedClass.Contains(term) || matchingClasses.Contains(row.Prediction.PredictedClass))));
         }
         var total = await rows.CountAsync(cancellation);
         var results = await rows.OrderByDescending(row => row.Feedback.CreatedAt).ThenBy(row => row.Feedback.Id)
             .Skip((options.Page - 1) * options.PageSize).Take(options.PageSize)
             .Select(row => new AdminFeedbackResponse(row.Feedback.Id, row.Feedback.PredictionId, row.Feedback.UserId,
                 row.Feedback.IsCorrect, row.Feedback.SuggestedClass, row.Feedback.Comment, row.Feedback.CreatedAt,
-                row.Prediction.PredictedClass, row.Prediction.Model.Version, row.Prediction.Mode)).ToListAsync(cancellation);
+                row.Prediction.PredictedClass, row.Prediction.Model.Version, row.Prediction.Mode,
+                db.Diseases.Where(item => item.ClassName == row.Prediction.PredictedClass).Select(item => item.DisplayNameVi).FirstOrDefault(),
+                db.Diseases.Where(item => item.ClassName == row.Feedback.SuggestedClass).Select(item => item.DisplayNameVi).FirstOrDefault()))
+            .ToListAsync(cancellation);
         return new PageResult<AdminFeedbackResponse>(results, options.Page, options.PageSize, total);
     }
 }
@@ -135,4 +140,5 @@ public sealed class AdminFeedbackQuery : PageQuery
 }
 
 public sealed record AdminFeedbackResponse(Guid Id, Guid PredictionId, Guid UserId, bool IsCorrect,
-    string? SuggestedClass, string? Comment, DateTimeOffset CreatedAt, string? PredictedClass, string ModelVersion, string Mode);
+    string? SuggestedClass, string? Comment, DateTimeOffset CreatedAt, string? PredictedClass, string ModelVersion, string Mode,
+    string? PredictedLabel, string? SuggestedLabel);

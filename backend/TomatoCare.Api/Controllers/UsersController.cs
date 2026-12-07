@@ -34,7 +34,7 @@ public sealed class UsersController(TomatoCareDb db, TimeProvider clock) : Contr
 }
 
 [ApiController, Route("api/admin"), Authorize(Policy = "Admin")]
-public sealed class AdminController(TomatoCareDb db, TimeProvider clock, IPredictionService prediction) : ControllerBase
+public sealed class AdminController(TomatoCareDb db, TimeProvider clock, IPredictionService prediction, SupabaseHealth supabaseHealth) : ControllerBase
 {
     [HttpGet("users")]
     public async Task<PageResult<ProfileResponse>> Users([FromQuery] AdminUserQuery options, CancellationToken cancellation)
@@ -62,22 +62,35 @@ public sealed class AdminController(TomatoCareDb db, TimeProvider clock, IPredic
         var total = await db.AiModels.CountAsync(cancellation);
         var rows = await db.AiModels.AsNoTracking().OrderByDescending(row => row.CreatedAt).ThenBy(row => row.Id)
             .Skip((options.Page - 1) * options.PageSize).Take(options.PageSize).ToListAsync(cancellation);
-        var items = rows.Select(row => new AdminModelResponse(row.Id, row.ModelName, row.Version, row.TaskType,
-            System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>(row.Metrics), row.IsActive, row.CreatedAt)).ToArray();
+        var items = rows.Select(AdminModelResponse.From).ToArray();
         return new PageResult<AdminModelResponse>(items, options.Page, options.PageSize, total);
     }
 
+    [HttpGet("models/official")]
+    public async Task<ActionResult<AdminModelResponse>> OfficialModel(CancellationToken cancellation)
+    {
+        var identity = Yolo26Model.Identity;
+        var row = await db.AiModels.AsNoTracking().Where(item => item.ModelName == identity.Name && item.Version == identity.Version)
+            .OrderByDescending(item => item.CreatedAt).ThenBy(item => item.Id).FirstOrDefaultAsync(cancellation);
+        return row is null ? NoContent() : Ok(AdminModelResponse.From(row));
+    }
+
     [HttpGet("system")]
-    public async Task<object> SystemStatus(CancellationToken cancellation)
+    public async Task<object> SystemStatus(CancellationToken cancellation, [FromQuery] bool probe = true)
     {
         var health = prediction is OnnxPredictionService onnx ? onnx.Health
             : new PredictionHealth("ok", "mock", false, false, null, null);
-        var database = db.Database.IsRelational()
-            ? (await db.Database.CanConnectAsync(cancellation) ? "available" : "unavailable")
-            : "not_checked";
+        var databaseTask = probe && db.Database.IsRelational()
+            ? ServiceCheck.MeasureAsync(clock, "database", db.Database.CanConnectAsync, cancellation)
+            : Task.FromResult(ServiceCheck.NotChecked);
+        var authTask = probe ? supabaseHealth.AuthAsync(cancellation) : Task.FromResult(ServiceCheck.NotChecked);
+        var storageTask = probe ? supabaseHealth.StorageAsync(cancellation) : Task.FromResult(ServiceCheck.NotChecked);
+        await Task.WhenAll(databaseTask, authTask, storageTask);
+        var (database, auth, storage) = (await databaseTask, await authTask, await storageTask);
         return new
         {
-            api = "available", prediction = health, database, auth = "not_checked", storage = "not_checked",
+            api = "available", prediction = health, database = database.Status, auth = auth.Status, storage = storage.Status,
+            checks = new { database, auth, storage }, checkedAt = clock.GetUtcNow(),
             official = new
             {
                 model = Yolo26Model.Identity, precision = "FP32", runtime = "ONNX Runtime 1.24.4 CPU",
@@ -171,7 +184,12 @@ public sealed record ProfileResponse(Guid Id, string? FullName, string? AvatarUr
 }
 
 public sealed record AdminModelResponse(Guid Id, string Name, string Version, string TaskType,
-    System.Text.Json.JsonElement Metrics, bool IsActive, DateTimeOffset CreatedAt);
+    System.Text.Json.JsonElement Metrics, bool IsActive, DateTimeOffset CreatedAt)
+{
+    public static AdminModelResponse From(AiModel row) =>
+        new(row.Id, row.ModelName, row.Version, row.TaskType,
+            System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>(row.Metrics), row.IsActive, row.CreatedAt);
+}
 public sealed record PredictionCount(string ClassName, int Count);
 public sealed record PredictionDay(DateOnly Date, int Count);
 public sealed record PredictionModeCount(string Mode, int Count);

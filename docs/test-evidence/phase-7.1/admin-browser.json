@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "database": {
+      "status": "available",
+      "checkedAt": "2026-12-07T21:40:31.805061+00:00",
+      "responseTimeMs": 2.39,
+      "failureCode": null
+    },
+    "auth": {
+      "status": "available",
+      "checkedAt": "2026-12-07T21:40:31.807281+00:00",
+      "responseTimeMs": 4.34,
+      "failureCode": null
+    },
+    "storage": {
+      "status": "available",
+      "checkedAt": "2026-12-07T21:40:31.819475+00:00",
+      "responseTimeMs": 16.26,
+      "failureCode": null
+    }
+  },
+  "browserSamples": [
+    {
+      "image": "sample_003999.jpg",
+      "classes": [
+        "late_blight",
+        "septoria_leaf_spot",
+        "leaf_mold",
+        "spider_mites",
+        "healthy"
+      ],
+      "count": 5
+    },
+    {
+      "image": "sample_004076.jpg",
+      "classes": [
+        "early_blight",
+        "tomato_yellow_leaf_curl_virus",
+        "mosaic_virus"
+      ],
+      "count": 4
+    },
+    {
+      "image": "sample_003886.jpg",
+      "classes": [
+        "leaf_miner"
+      ],
+      "count": 5
+    },
+    {
+      "image": "sample_003937.jpg",
+      "classes": [
+        "healthy"
+      ],
+      "count": 10
+    }
+  ]
+}

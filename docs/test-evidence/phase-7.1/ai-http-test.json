@@ -1,0 +1,94 @@
+{
+  "artifactSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "splitCounts": {
+    "train": 3431,
+    "val": 404,
+    "test": 404
+  },
+  "samples": [
+    {
+      "image": "sample_000000.jpg",
+      "split": "test",
+      "sha256": "45eb0f8de734285bec84da20096b7472ff0f737b409359d60d3e864287925540",
+      "width": 640,
+      "height": 640,
+      "groundTruth": [
+        {
+          "classId": 0,
+          "xyxy": [
+            0.07578125,
+            0.166015625,
+            0.46171875,
+            0.871484375
+          ]
+        },
+        {
+          "classId": 0,
+          "xyxy": [
+            0.7265625,
+            0.1578125,
+            1.0,
+            0.9828125
+          ]
+        },
+        {
+          "classId": 0,
+          "xyxy": [
+            0.462109375,
+            0.13359375,
+            0.625390625,
+            0.46640625
+          ]
+        }
+      ],
+      "detections": [
+        {
+          "classId": 0,
+          "confidence": 0.91584831,
+          "xyxy": [
+            0.6967546,
+            0.1452454,
+            1,
+            1
+          ]
+        },
+        {
+          "classId": 0,
+          "confidence": 0.88424468,
+          "xyxy": [
+            0.0448864,
+            0.1565049,
+            0.4901294,
+            0.8893524
+          ]
+        },
+        {
+          "classId": 0,
+          "confidence": 0.84051919,
+          "xyxy": [
+            0.4503361,
+            0.1343451,
+            0.6358255,
+            0.4646462
+          ]
+        },
+        {
+          "classId": 0,
+          "confidence": 0.73205978,
+          "xyxy": [
+            0.358732,
+            0,
+            0.5486768,
+            0.0914089
+          ]
+        }
+      ],
+      "httpStatus": 200,
+      "detectionCount": 4,
+      "inferenceMs": 750.67,
+      "httpMs": 802.51,
+      "status": "PASS",
+      "scope": "HTTP contract and box validation; archive bytes have no separate manifest checksum"
+    }
+  ]
+}

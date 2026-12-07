@@ -1,4 +1,5 @@
-import { MotionConfig, motion, useReducedMotion } from "motion/react";
+import { LazyMotion, MotionConfig, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/layout/Footer";
@@ -8,6 +9,8 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { Toaster } from "./components/ui/Toaster";
 import { useAuth } from "./features/auth/authContext";
 import type { PredictionSession } from "./types/prediction";
+
+const animationFeatures = () => import("./lib/motionFeatures").then((module) => module.default);
 
 const DetectPage = lazy(() => import("./pages/DetectPage").then((module) => ({ default: module.DetectPage })));
 const ResultPage = lazy(() => import("./pages/ResultPage").then((module) => ({ default: module.ResultPage })));
@@ -54,11 +57,12 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user" transition={reducedMotion ? { duration: 0 } : undefined}>
+    <LazyMotion features={animationFeatures} strict>
     <div className="flex min-h-screen flex-col bg-paper text-ink">
       <a href="#main" className="skip-link">Bỏ qua điều hướng</a>
       {!admin && <Header />}
       <main id="main" ref={main} className="min-w-0 flex-1" tabIndex={-1}>
-        <motion.div key={admin ? "/admin" : location.pathname} initial={reducedMotion ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.18 }}>
+        <m.div key={admin ? "/admin" : location.pathname} initial={reducedMotion ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.18 }}>
           <Suspense fallback={<p role="status" className="shell py-10 text-secondary">Đang tải trang…</p>}>
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
@@ -81,11 +85,12 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
-        </motion.div>
+        </m.div>
       </main>
       {!admin && <Footer />}
       <Toaster />
     </div>
+    </LazyMotion>
     </MotionConfig>
   );
 }

@@ -5,16 +5,18 @@ import { Empty, Heading, Pagination, State, Table, cell } from "./AdminCommon";
 import { date, model, number, paged, system, useAdmin } from "./adminApi";
 
 const modelPage = paged(model);
+const optionalModel = model.nullable();
 const percent = (value: number) => new Intl.NumberFormat("vi-VN", { style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 const statusText = (status: string) => status === "available" ? "Khả dụng" : status === "unavailable" ? "Không khả dụng" : "Chưa kiểm tra";
 
 export function ModelsPage() {
   const [page, setPage] = useState(1);
-  const status = useAdmin("system", system);
+  const status = useAdmin("system", system, { probe: false });
+  const officialRecord = useAdmin("models/official", optionalModel);
   const registry = useAdmin("models", modelPage, { page });
   const official = status.data?.official;
   const current = status.data?.prediction;
-  const evaluation = registry.data?.items.find((item) => item.name === official?.model.name && item.version === official?.model.version)?.metrics.evaluation;
+  const evaluation = officialRecord.data?.metrics.evaluation;
   return <>
     <Heading title="Model Registry" />
     <State query={status}>{official && current && <>
@@ -35,7 +37,7 @@ export function ModelsPage() {
           <div className="rounded-xl bg-paper p-3 md:col-span-2 xl:col-span-3"><dt className="text-secondary">SHA-256</dt><dd><code className="break-all">{official.sha256}</code></dd></div>
         </dl>
       </section>
-      {evaluation && <section className="panel space-y-3 p-4 sm:p-6" aria-label="Chỉ số thực nghiệm">
+      <State query={officialRecord}>{evaluation && <section className="panel space-y-3 p-4 sm:p-6" aria-label="Chỉ số thực nghiệm">
         <h2 className="font-bold">Đánh giá offline · Test</h2>
         <p className="text-sm text-secondary">Train {number.format(evaluation.trainImages)} · Validation {evaluation.validationImages} · Test {evaluation.testImages} · {official.classes.length} lớp</p>
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -43,13 +45,13 @@ export function ModelsPage() {
             <div className="rounded-xl bg-paper p-3" key={key}><dt className="text-xs text-secondary">{key}</dt><dd className="text-xl font-bold text-forest">{percent(Number(value))}</dd></div>)}
         </dl>
         <a href={evaluation.source} target="_blank" rel="noreferrer" className="text-sm font-semibold text-forest underline">Nguồn báo cáo Test</a>
-      </section>}
+      </section>}</State>
       <section className="panel space-y-3 p-4 text-sm sm:p-6">
         <h2 className="font-bold">Parity và benchmark offline</h2>
         <p>{official.parity.images} ảnh · {official.parity.matched}/{official.parity.expected} box khớp · IoU trung bình {official.parity.meanIou.toFixed(6)} · IoU thấp nhất {official.parity.minIou.toFixed(6)} · Δ confidence tối đa {official.parity.maxConfidenceDelta.toFixed(6)}</p>
         <p>{official.benchmark.machine} · {official.benchmark.date}</p>
         <p>Native median {official.benchmark.nativeMedianMs} ms · P95 {official.benchmark.nativeP95Ms} ms · Pipeline median {official.benchmark.pipelineMedianMs} ms</p>
-        <a href="https://github.com/levuongVN/YoloProjectApplication/blob/4085e20b6d355d29d5c047122cc111e7782abfc6/docs/MODEL_PARITY_REPORT.md"
+        <a href="https://github.com/levuongVN/YoloProjectApplication/blob/260a278da5421f9e4224a128c1583f73de748388/docs/MODEL_PARITY_REPORT.md"
           target="_blank" rel="noreferrer" className="font-semibold text-forest underline">Báo cáo parity và benchmark</a>
       </section>
       <Table label="Mapping lớp YOLO26-M" headers={["ID", "Tên export", "Class key", "Tên hiển thị"]}>
@@ -73,17 +75,27 @@ export function SystemPage() {
   const query = useAdmin("system", system);
   const status = query.data;
   return <>
-    <Heading title="Trạng thái hệ thống"><Button variant="secondary" onClick={() => void query.refetch()} disabled={query.isFetching}>Kiểm tra lại</Button></Heading>
-    <State query={query}>{status && <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-      {[
-        ["ASP.NET Core API", status.api], ["PostgreSQL", status.database],
-        ["ONNX Runtime", status.prediction.modelLoaded ? "available" : "not_checked"],
-        ["YOLO26-M", status.prediction.modelReady ? "available" : "unavailable"],
-        ["Supabase Auth", status.auth], ["Supabase Storage", status.storage],
-      ].map(([label, value]) => <div key={label} className="panel flex flex-wrap justify-between gap-2 p-5">
-        <dt className="font-semibold">{label}</dt><dd className={value === "available" ? "text-forest" : "text-secondary"}>{statusText(value)}</dd>
-      </div>)}
-    </dl>}</State>
+    <Heading title="Trạng thái hệ thống"><Button variant="secondary" onClick={() => void query.refetch()} disabled={query.isFetching}>{query.isFetching ? "Đang kiểm tra…" : "Kiểm tra lại"}</Button></Heading>
+    <State query={query}>{status && <>
+      {Object.values(status.checks).some((check) => check.status === "unavailable") &&
+        <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-950" role="status">Một hoặc nhiều dịch vụ đang không khả dụng.</p>}
+      <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-busy={query.isFetching}>
+        {[
+          { label: "ASP.NET Core API", status: status.api, checkedAt: status.checkedAt },
+          { label: "ONNX Runtime", status: status.prediction.modelLoaded ? "available" : "not_checked", checkedAt: status.checkedAt },
+          { label: "YOLO26-M", status: status.prediction.modelReady ? "available" : status.prediction.predictionMode === "onnx" ? "unavailable" : "not_checked", checkedAt: status.checkedAt },
+          { label: "PostgreSQL", ...status.checks.database },
+          { label: "Supabase Auth", ...status.checks.auth },
+          { label: "Supabase Storage", ...status.checks.storage },
+        ].map((check) => <div key={check.label} className="panel space-y-2 p-5">
+          <dt className="font-semibold">{check.label}</dt>
+          <dd className={check.status === "available" ? "font-semibold text-forest" : check.status === "unavailable" ? "font-semibold text-amber-800" : "text-secondary"}>{statusText(check.status)}</dd>
+          {check.checkedAt && <dd className="text-sm text-secondary"><time dateTime={check.checkedAt}>{date(check.checkedAt)}</time>
+            {"responseTimeMs" in check && check.responseTimeMs !== null && <span> · {number.format(check.responseTimeMs)} ms</span>}</dd>}
+          {"failureCode" in check && check.failureCode && <dd><code className="text-xs text-secondary">{check.failureCode}</code></dd>}
+        </div>)}
+      </dl>
+    </>}</State>
     {status?.prediction.failureCode && <p className="panel p-4 text-sm" role="status">Mã trạng thái model <code>{status.prediction.failureCode}</code></p>}
     <Button variant="secondary" asChild><Link to="/admin/models">Xem thông tin model</Link></Button>
   </>;

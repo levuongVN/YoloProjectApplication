@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Activity, BookOpen, Images, MessageSquare, ScanLine, Users } from "lucide-react";
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { dashboard, number, system, useAdmin } from "./adminApi";
 import { Empty, Field, Heading, State, Table, cell, field } from "./AdminCommon";
 
@@ -12,7 +12,7 @@ export function DashboardPage() {
   const [period, setPeriod] = useState("30d");
   const [mode, setMode] = useState("model");
   const query = useAdmin("dashboard", dashboard, { period, mode: mode || undefined });
-  const systemQuery = useAdmin("system", system);
+  const systemQuery = useAdmin("system", system, { probe: false });
   const names = new Map(systemQuery.data?.official.classes.map(({ key, label }) => [key, label]));
   const data = query.data;
   const cards = data && [
@@ -23,7 +23,7 @@ export function DashboardPage() {
     { label: "Phản hồi", value: data.totalFeedback, icon: MessageSquare },
     { label: "Mục thư viện", value: data.totalDiseases, icon: BookOpen },
   ];
-  const votes = data?.feedbackByCorrectness.map((item) => ({ name: item.isCorrect ? "Được đánh giá đúng" : "Chưa chính xác", count: item.count })) ?? [];
+  const votes = data?.feedbackByCorrectness.map((item) => ({ name: item.isCorrect ? "Được đánh giá đúng" : "Chưa chính xác", count: item.count, correct: item.isCorrect })) ?? [];
   return <>
     <Heading title="Tổng quan quản trị" />
     <State query={query}>{data && <>
@@ -55,7 +55,7 @@ export function DashboardPage() {
           <ResponsiveContainer width="100%" height={230} minWidth={0}>
             <AreaChart data={data.byDay}><CartesianGrid stroke="#e2e8f0" vertical={false} />
               <XAxis dataKey="date" tickFormatter={(value: string) => value.slice(5)} minTickGap={24} tick={{ fontSize: 11 }} /><YAxis allowDecimals={false} width={32} />
-              <Tooltip /><Area type="monotone" dataKey="count" name="Ảnh đã lưu" stroke="#166534" fill="#dcfce7" isAnimationActive={false} />
+              <Tooltip labelFormatter={(value) => `Ngày ${String(value)} (UTC)`} /><Area type="monotone" dataKey="count" name="Ảnh đã lưu" stroke="#166534" fill="#dcfce7" isAnimationActive={false} />
             </AreaChart>
           </ResponsiveContainer>
         </Chart>
@@ -74,7 +74,9 @@ export function DashboardPage() {
           {votes.length === 0 ? <Empty>Chưa có phản hồi phù hợp.</Empty> : <ResponsiveContainer width="100%" height={188} minWidth={0}>
             <BarChart data={votes} layout="vertical"><XAxis type="number" allowDecimals={false} />
               <YAxis type="category" dataKey="name" width={114} tick={{ fontSize: 10 }} /><Tooltip />
-              <Bar dataKey="count" name="Phản hồi" fill="#39764a" radius={[0, 4, 4, 0]} isAnimationActive={false} />
+              <Bar dataKey="count" name="Phản hồi" radius={[0, 4, 4, 0]} isAnimationActive={false}>
+                {votes.map((vote) => <Cell key={vote.name} fill={vote.correct ? "#166534" : "#b45309"} />)}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>}
         </Chart>

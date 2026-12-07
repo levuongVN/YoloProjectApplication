@@ -31,3 +31,7 @@ Phase 5 mở giới hạn trường receipt lên 128 KiB để chứa tối đa 
 ## Khu vực quản trị
 
 Profile do API cung cấp quyết định quyền hiển thị route. Policy Admin kiểm tra role từ PostgreSQL trên mỗi request. Frontend gắn các query quản trị với UUID và làm mới profile khi API trả 403. Khi đổi tài khoản, query và mutation scope cũ được hủy. Metadata phản hồi không chứa URL ảnh, còn report và URL ký tiếp tục giới hạn cho chính chủ. Admin không có thao tác nâng quyền trên frontend.
+
+## Rà soát Phase 7.1
+
+API bổ sung `nosniff`, `X-Frame-Options: DENY` và `Referrer-Policy: no-referrer`. Supabase Auth và Storage được probe bằng request đọc từ backend với timeout và mã lỗi an toàn. Trang Admin tải lại role khi mutation quản trị nhận 403. Review local và các hạng mục chưa kiểm chứng được ghi trong [SECURITY_AUDIT.md](SECURITY_AUDIT.md).

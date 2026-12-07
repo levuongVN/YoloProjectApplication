@@ -24,7 +24,7 @@ export const profile = z.object({
 export const feedback = z.object({
   id: z.uuid(), predictionId: z.uuid(), isCorrect: z.boolean(), suggestedClass: z.string().nullable(),
   comment: z.string().nullable(), createdAt: z.string(), predictedClass: z.string().nullable(),
-  modelVersion: z.string(), mode: modes,
+  modelVersion: z.string(), mode: modes, predictedLabel: z.string().nullable(), suggestedLabel: z.string().nullable(),
 });
 export type AdminFeedback = z.infer<typeof feedback>;
 export const dashboard = z.object({
@@ -43,7 +43,12 @@ export const model = z.object({
   id: z.uuid(), name: z.string(), version: z.string(), taskType: z.string(), isActive: z.boolean(), createdAt: z.string(),
   metrics: z.object({ evaluation: evaluation.optional() }),
 });
+const serviceCheck = z.object({
+  status: z.enum(["available", "unavailable", "not_checked"]), checkedAt: z.string().nullable(),
+  responseTimeMs: z.number().nonnegative().nullable(), failureCode: z.string().nullable(),
+});
 export const system = z.object({
+  checkedAt: z.string(), checks: z.object({ database: serviceCheck, auth: serviceCheck, storage: serviceCheck }),
   api: z.literal("available"), database: z.string(), auth: z.string(), storage: z.string(),
   prediction: z.object({
     predictionMode: z.enum(["mock", "onnx"]), modelLoaded: z.boolean(), modelReady: z.boolean(),
@@ -58,20 +63,28 @@ export const system = z.object({
   }),
 });
 
-export function useAdmin<T>(resource: string, schema: z.ZodType<T>, params?: Record<string, string | number | undefined>) {
+export function useAdminForbidden(owner: string | undefined) {
+  const cache = useQueryClient();
+  return (error: unknown) => {
+    if (isAxiosError(error) && error.response?.status === 403) {
+      void cache.invalidateQueries({ queryKey: ["private", owner, "profile"], exact: true });
+    }
+  };
+}
+
+export function useAdmin<T>(resource: string, schema: z.ZodType<T>, params?: Record<string, string | number | boolean | undefined>) {
   const { session } = useAuth();
   const owner = session?.user.id;
-  const cache = useQueryClient();
+  const onForbidden = useAdminForbidden(owner);
   return useQuery({
     queryKey: ["private", owner, "admin", resource, params],
     enabled: Boolean(owner), retry: false, gcTime: 0,
     queryFn: async ({ signal }) => {
       try {
-        return schema.parse((await apiClient.get(`/admin/${resource}`, { signal, params, expectedAccount: owner })).data);
+        const response = await apiClient.get(`/admin/${resource}`, { signal, params, expectedAccount: owner });
+        return schema.parse(response.status === 204 ? null : response.data);
       } catch (error) {
-        if (isAxiosError(error) && error.response?.status === 403) {
-          void cache.invalidateQueries({ queryKey: ["private", owner, "profile"], exact: true });
-        }
+        onForbidden(error);
         throw error;
       }
     },

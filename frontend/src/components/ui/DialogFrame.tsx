@@ -4,10 +4,11 @@ import { Dialog } from "radix-ui";
 import { cn } from "../../lib/utils";
 import { Button } from "./Button";
 
-export function DialogFrame({ title, description, children, wide, side, onCloseAutoFocus }: {
+export function DialogFrame({ title, description, children, footer, wide, side, onCloseAutoFocus }: {
   title: string;
   description: string;
   children: ReactNode;
+  footer?: ReactNode;
   wide?: boolean;
   side?: "left";
   onCloseAutoFocus?: ComponentProps<typeof Dialog.Content>["onCloseAutoFocus"];
@@ -26,6 +27,7 @@ export function DialogFrame({ title, description, children, wide, side, onCloseA
           <Dialog.Close asChild><Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2" aria-label="Đóng cửa sổ"><X aria-hidden="true" /></Button></Dialog.Close>
         </header>
         <div className="min-h-0 overflow-y-auto overscroll-contain">{children}</div>
+        {footer && <footer className="shrink-0 border-t border-line bg-white p-3 sm:px-6">{footer}</footer>}
       </Dialog.Content>
     </Dialog.Portal>
   );

@@ -28,14 +28,18 @@ export function AdminUsers() {
       {users.data.items.length === 0 ? <Empty>Không tìm thấy tài khoản.</Empty> : <Table label="Danh sách tài khoản" headers={["Hồ sơ", "Vai trò", "Ngày tham gia", "Cập nhật"]}>
         {users.data.items.map((item) => <tr key={item.id}>
           <td className={cell}><div className="flex items-center gap-3"><AccountAvatar name={item.fullName} className="size-9 shrink-0" />
-            <div><p className="font-semibold">{item.fullName || "Chưa có tên"}</p><code className="text-xs text-secondary">{item.id}</code></div></div></td>
-          <td className={`${cell} whitespace-nowrap`}>{item.role === "admin" ? "Quản trị viên" : "Người dùng"}</td>
+            <div><p className="max-w-64 break-words font-semibold">{item.fullName || "Chưa có tên"}</p><code className="break-all text-xs text-secondary">{item.id}</code></div></div></td>
+          <td className={`${cell} whitespace-nowrap`}><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${item.role === "admin" ? "bg-mist text-forest" : "bg-paper text-secondary"}`}>{item.role === "admin" ? "Quản trị viên" : "Người dùng"}</span></td>
           <td className={`${cell} whitespace-nowrap`}>{date(item.createdAt)}</td><td className={`${cell} whitespace-nowrap`}>{date(item.updatedAt)}</td>
         </tr>)}
       </Table>}
       <Pagination result={users.data} onPage={setPage} />
     </>}</State>
   </>;
+}
+
+function ClassLabel({ label, code, empty }: { label: string | null; code: string | null; empty: string }) {
+  return code ? <><p className="font-semibold">{label ?? "Mục kiến thức lịch sử"}</p><code className="break-all text-xs text-secondary">{code}</code></> : empty;
 }
 
 export function AdminFeedbackPage() {
@@ -60,7 +64,7 @@ export function AdminFeedbackPage() {
   return <>
     <Heading title="Phản hồi nhận diện" />
     <form className="panel flex flex-wrap items-end gap-3 p-4" onSubmit={submit}>
-      <Field label="Ghi chú hoặc mã lớp"><input type="search" maxLength={120} className={field} value={draft.query} onChange={(event) => setDraft({ ...draft, query: event.target.value })} /></Field>
+      <Field label="Ghi chú, tên bệnh hoặc mã lớp"><input type="search" maxLength={120} className={field} value={draft.query} onChange={(event) => setDraft({ ...draft, query: event.target.value })} /></Field>
       <Field label="Đánh giá"><select className={field} value={correct} onChange={(event) => { setCorrect(event.target.value); setPage(1); }}>
         <option value="">Tất cả</option><option value="true">Đúng</option><option value="false">Chưa chính xác</option>
       </select></Field>
@@ -76,9 +80,9 @@ export function AdminFeedbackPage() {
       {results.data.items.length === 0 ? <Empty>Chưa có phản hồi phù hợp.</Empty> : <Table label="Phản hồi" headers={["Ngày gửi", "Kết quả", "Đánh giá", "Đề xuất", "Ghi chú", ""]}>
         {results.data.items.map((item) => <tr key={item.id}>
           <td className={`${cell} whitespace-nowrap`}>{date(item.createdAt)}</td>
-          <td className={cell}><p className="font-semibold">{item.predictedClass ?? "Chưa có lớp chính"}</p><small className="text-secondary">{modeName[item.mode]} · {item.modelVersion}</small></td>
+          <td className={cell}><ClassLabel label={item.predictedLabel} code={item.predictedClass} empty="Chưa có lớp chính" /><small className="block text-secondary">{modeName[item.mode]} · {item.modelVersion}</small></td>
           <td className={`${cell} whitespace-nowrap`}>{item.isCorrect ? "Đúng" : "Chưa chính xác"}</td>
-          <td className={cell}>{item.suggestedClass ?? "—"}</td>
+          <td className={cell}><ClassLabel label={item.suggestedLabel} code={item.suggestedClass} empty="—" /></td>
           <td className={cell}><p className="line-clamp-2 min-w-28 max-w-52 break-words">{item.comment || "—"}</p></td>
           <td className={cell}><Button variant="secondary" onClick={(event) => { detailTrigger.current = event.currentTarget; setSelected(item); }}>Chi tiết</Button></td>
         </tr>)}
@@ -90,9 +94,9 @@ export function AdminFeedbackPage() {
         onCloseAutoFocus={(event) => { event.preventDefault(); detailTrigger.current?.focus(); }}>
         <dl className="space-y-3 p-5 text-sm">
           <div><dt className="font-semibold">Mã kết quả</dt><dd className="break-all">{selected.predictionId}</dd></div>
-          <div><dt className="font-semibold">Lớp chính</dt><dd>{selected.predictedClass ?? "Chưa có"}</dd></div>
+          <div><dt className="font-semibold">Lớp chính</dt><dd><ClassLabel label={selected.predictedLabel} code={selected.predictedClass} empty="Chưa có" /></dd></div>
           <div><dt className="font-semibold">Đánh giá</dt><dd>{selected.isCorrect ? "Đúng" : "Chưa chính xác"}</dd></div>
-          <div><dt className="font-semibold">Lớp đề xuất</dt><dd>{selected.suggestedClass ?? "Không xác định"}</dd></div>
+          <div><dt className="font-semibold">Lớp đề xuất</dt><dd><ClassLabel label={selected.suggestedLabel} code={selected.suggestedClass} empty="Không xác định" /></dd></div>
           <div><dt className="font-semibold">Ghi chú</dt><dd className="whitespace-pre-wrap break-words">{selected.comment || "Chưa có ghi chú."}</dd></div>
         </dl>
       </DialogFrame>}

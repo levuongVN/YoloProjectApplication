@@ -42,6 +42,8 @@ builder.Services.AddSingleton<PredictionReceipts>();
 builder.Services.AddScoped<SavedPredictions>();
 builder.Services.AddHttpClient<PredictionStorage>().ConfigurePrimaryHttpMessageHandler(() =>
     new HttpClientHandler { AllowAutoRedirect = false }).RemoveAllLoggers();
+builder.Services.AddHttpClient<SupabaseHealth>().ConfigurePrimaryHttpMessageHandler(() =>
+    new HttpClientHandler { AllowAutoRedirect = false }).RemoveAllLoggers();
 if (supabase is not null) builder.Services.AddSingleton(supabase);
 builder.Services.AddSingleton<ImageValidator>();
 var predictionMode = builder.Configuration["Prediction:Mode"] ?? "onnx";
@@ -104,6 +106,9 @@ var app = builder.Build();
 var onnx = app.Services.GetRequiredService<IPredictionService>() as OnnxPredictionService;
 app.Use(async (context, next) =>
 {
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["Referrer-Policy"] = "no-referrer";
+    context.Response.Headers["X-Frame-Options"] = "DENY";
     context.Response.Headers["X-Correlation-ID"] = context.TraceIdentifier;
     await next(context);
 });

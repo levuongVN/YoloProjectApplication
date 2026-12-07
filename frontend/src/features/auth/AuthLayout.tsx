@@ -1,5 +1,5 @@
 import { Bookmark, History, Leaf, MessageSquareText } from "lucide-react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import type { ReactNode } from "react";
 import leafPhoto from "../../assets/photos/healthy.jpg";
 import { Brand } from "../../components/layout/Brand";
@@ -15,7 +15,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
   const credit = getDiseasePhoto("healthy");
   return (
     <section className="shell py-5 sm:py-10 lg:py-14">
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }}
+      <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }}
         className="panel mx-auto grid max-w-[68rem] overflow-hidden md:grid-cols-[minmax(0,1fr)_minmax(0,1.04fr)]">
         <aside className="botanical-hero min-w-0 border-b border-green-100 px-5 py-4 sm:px-8 md:border-r md:border-b-0 md:py-8 lg:px-10">
           <div className="hidden md:block"><Brand /></div>
@@ -35,7 +35,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           </figure>
         </aside>
         <div className="flex min-w-0 flex-col justify-center p-5 sm:p-8 lg:p-10">{children}</div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

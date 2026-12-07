@@ -1,0 +1,143 @@
+{
+  "viewport": "1440×900",
+  "browser": "159.0.8154.6",
+  "before": [
+    {
+      "lcpMs": 212,
+      "cls": 0.0019466971691743827,
+      "jsDecodedBytes": 702373,
+      "jsRequests": [
+        "/assets/index-BixgC7_p.js",
+        "/assets/LeafInspector-Cf2Y9FnF.js",
+        "/assets/DialogFrame-DHzhd83E.js",
+        "/assets/zoom-out-CC47PZkT.js",
+        "/assets/index-t_z4v6e7.js",
+        "/assets/diseaseService-CrkX2vjF.js"
+      ]
+    },
+    {
+      "lcpMs": 264,
+      "cls": 0.001988091295867627,
+      "jsDecodedBytes": 702373,
+      "jsRequests": [
+        "/assets/index-BixgC7_p.js",
+        "/assets/LeafInspector-Cf2Y9FnF.js",
+        "/assets/DialogFrame-DHzhd83E.js",
+        "/assets/zoom-out-CC47PZkT.js",
+        "/assets/index-t_z4v6e7.js",
+        "/assets/diseaseService-CrkX2vjF.js"
+      ]
+    },
+    {
+      "lcpMs": 268,
+      "cls": 0.002139566253536523,
+      "jsDecodedBytes": 702373,
+      "jsRequests": [
+        "/assets/index-BixgC7_p.js",
+        "/assets/LeafInspector-Cf2Y9FnF.js",
+        "/assets/DialogFrame-DHzhd83E.js",
+        "/assets/index-t_z4v6e7.js",
+        "/assets/zoom-out-CC47PZkT.js",
+        "/assets/diseaseService-CrkX2vjF.js"
+      ]
+    },
+    {
+      "lcpMs": 304,
+      "cls": 0.0018037623778292182,
+      "jsDecodedBytes": 702373,
+      "jsRequests": [
+        "/assets/index-BixgC7_p.js",
+        "/assets/LeafInspector-Cf2Y9FnF.js",
+        "/assets/DialogFrame-DHzhd83E.js",
+        "/assets/index-t_z4v6e7.js",
+        "/assets/zoom-out-CC47PZkT.js",
+        "/assets/diseaseService-CrkX2vjF.js"
+      ]
+    },
+    {
+      "lcpMs": 336,
+      "cls": 0.0021044879677854936,
+      "jsDecodedBytes": 702373,
+      "jsRequests": [
+        "/assets/index-BixgC7_p.js",
+        "/assets/LeafInspector-Cf2Y9FnF.js",
+        "/assets/DialogFrame-DHzhd83E.js",
+        "/assets/index-t_z4v6e7.js",
+        "/assets/zoom-out-CC47PZkT.js",
+        "/assets/diseaseService-CrkX2vjF.js"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "lcpMs": 416,
+      "cls": 0.0021044879677854936,
+      "jsDecodedBytes": 656165,
+      "jsRequests": [
+        "/assets/index-DWuhTc5n.js",
+        "/assets/LeafInspector-nfIXUqy3.js",
+        "/assets/DialogFrame-B7QoXkky.js",
+        "/assets/zoom-out-CUq0AFoI.js",
+        "/assets/index-CEWuywa6.js",
+        "/assets/diseaseService-BE3zcmFf.js",
+        "/assets/motionFeatures-BcF1v4NJ.js"
+      ]
+    },
+    {
+      "lcpMs": 300,
+      "cls": 0.0019492952072080764,
+      "jsDecodedBytes": 656165,
+      "jsRequests": [
+        "/assets/index-DWuhTc5n.js",
+        "/assets/LeafInspector-nfIXUqy3.js",
+        "/assets/DialogFrame-B7QoXkky.js",
+        "/assets/zoom-out-CUq0AFoI.js",
+        "/assets/index-CEWuywa6.js",
+        "/assets/diseaseService-BE3zcmFf.js",
+        "/assets/motionFeatures-BcF1v4NJ.js"
+      ]
+    },
+    {
+      "lcpMs": 248,
+      "cls": 0.0018037623778292182,
+      "jsDecodedBytes": 656165,
+      "jsRequests": [
+        "/assets/index-DWuhTc5n.js",
+        "/assets/LeafInspector-nfIXUqy3.js",
+        "/assets/DialogFrame-B7QoXkky.js",
+        "/assets/zoom-out-CUq0AFoI.js",
+        "/assets/index-CEWuywa6.js",
+        "/assets/diseaseService-BE3zcmFf.js",
+        "/assets/motionFeatures-BcF1v4NJ.js"
+      ]
+    },
+    {
+      "lcpMs": 200,
+      "cls": 0.0018037623778292182,
+      "jsDecodedBytes": 656165,
+      "jsRequests": [
+        "/assets/index-DWuhTc5n.js",
+        "/assets/LeafInspector-nfIXUqy3.js",
+        "/assets/DialogFrame-B7QoXkky.js",
+        "/assets/index-CEWuywa6.js",
+        "/assets/zoom-out-CUq0AFoI.js",
+        "/assets/diseaseService-BE3zcmFf.js",
+        "/assets/motionFeatures-BcF1v4NJ.js"
+      ]
+    },
+    {
+      "lcpMs": 212,
+      "cls": 0.0018037623778292182,
+      "jsDecodedBytes": 656165,
+      "jsRequests": [
+        "/assets/index-DWuhTc5n.js",
+        "/assets/LeafInspector-nfIXUqy3.js",
+        "/assets/DialogFrame-B7QoXkky.js",
+        "/assets/index-CEWuywa6.js",
+        "/assets/zoom-out-CUq0AFoI.js",
+        "/assets/diseaseService-BE3zcmFf.js",
+        "/assets/motionFeatures-BcF1v4NJ.js"
+      ]
+    }
+  ]
+}

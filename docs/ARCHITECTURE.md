@@ -57,3 +57,7 @@ Frontend tĩnh triển khai độc lập. Mỗi instance API giữ một native 
 ## Quản trị
 
 React tải riêng module `/admin` với nested routes. API xác minh role `admin` từ database và truy vấn bằng runtime role hiện có. PostgreSQL tổng hợp theo UTC, model hoặc mock, lớp chính, số ảnh theo lớp và số bbox trước khi trả về frontend. Viewer ảnh mở rộng dùng cùng dữ liệu normalized và phép căn ảnh của trang kết quả.
+
+## Kiểm tra trạng thái và frontend Phase 7.1
+
+Public `/api/health` báo liveness và readiness ONNX từ phiên đã warm-up. Chi tiết `/api/admin/system` được kiểm tra quyền theo profile DB rồi chạy các probe có thời hạn cho DB, Supabase Auth và metadata bucket private. Admin shell và Model Registry dùng projection nhẹ `probe=false`; trang System Status chạy probe thật. Registry lấy bản ghi chính thức theo tên và phiên bản của artifact. Route Dashboard tải Recharts riêng, còn tính năng animation được nạp động. [Báo cáo Phase 7.1](PHASE_7_1.md)

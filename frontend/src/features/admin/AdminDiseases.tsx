@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Dialog, DropdownMenu } from "radix-ui";
 import { Ellipsis, Plus } from "lucide-react";
@@ -9,7 +9,7 @@ import { DiseaseKnowledgeTabs } from "../../components/ui/DiseaseKnowledgeTabs";
 import { apiClient, apiError } from "../../services/apiClient";
 import { DiseaseArtwork } from "../disease-library/DiseaseCard";
 import { useAuth } from "../auth/authContext";
-import { categories, categoryName, date, disease, paged, useAdmin, type AdminDisease } from "./adminApi";
+import { categories, categoryName, date, disease, paged, useAdmin, useAdminForbidden, type AdminDisease } from "./adminApi";
 import { Empty, Field, Heading, Pagination, State, Table, cell, field } from "./AdminCommon";
 
 const pageSchema = paged(disease);
@@ -47,6 +47,8 @@ function DiseaseEditor({ row, owner, done }: { row: AdminDisease | null; owner: 
   const [tab, setTab] = useState("overview");
   const [error, setError] = useState("");
   const { isCurrentAccount } = useAuth();
+  const formId = useId();
+  const onForbidden = useAdminForbidden(owner);
   const save = useMutation({
     mutationKey: ["private", owner, "admin", "disease-edit"],
     mutationFn: async (data: DiseaseInput) => {
@@ -56,6 +58,7 @@ function DiseaseEditor({ row, owner, done }: { row: AdminDisease | null; owner: 
       return disease.parse(response.data);
     },
     onSuccess: () => { if (isCurrentAccount(owner)) done(); },
+    onError: onForbidden,
   });
   const arrayFields = Object.fromEntries(sections.map(([key]) => [key, draft[key].split("\n").map((line) => line.trim()).filter(Boolean)]));
   const parsed = input.safeParse({ ...draft, ...arrayFields, imageUrl: draft.imageUrl.trim() || null, referenceSources: references });
@@ -69,22 +72,39 @@ function DiseaseEditor({ row, owner, done }: { row: AdminDisease | null; owner: 
     save.mutate(parsed.data);
   }
   return <DialogFrame title={row ? "Chỉnh sửa mục kiến thức" : "Thêm mục kiến thức"}
-    description={row?.modelSupported ? "Mã lớp được khóa bởi artifact YOLO26-M." : "Thông tin sẽ xuất hiện trong thư viện khi được công khai."} wide>
-    <form className="space-y-4 p-4 sm:p-6" onSubmit={submit}>
-      <div className={preview ? "hidden" : "grid gap-3 sm:grid-cols-2"}>
+    description={row?.modelSupported ? "Mã lớp được khóa bởi artifact YOLO26-M." : "Thông tin sẽ xuất hiện trong thư viện khi được công khai."} wide footer={<div className="flex flex-wrap justify-end gap-2">
+        <Dialog.Close asChild><Button type="button" variant="ghost" disabled={save.isPending}>Hủy</Button></Dialog.Close>
+        <Button type="button" variant="secondary" onClick={() => {
+          if (!preview && !parsed.success) { setError("Hoàn tất các trường bắt buộc và nguồn tham khảo trước khi xem trước."); return; }
+          setError(""); setPreview(!preview);
+        }}>{preview ? "Quay lại chỉnh sửa" : "Xem trước"}</Button>
+        <Button type="submit" form={formId} disabled={save.isPending}>{save.isPending ? "Đang lưu…" : "Lưu mục kiến thức"}</Button>
+      </div>}>
+    <form id={formId} className="space-y-4 p-4 sm:p-6" onSubmit={submit}>
+      <div className={preview ? "hidden" : "space-y-4"}>
+        <fieldset className="grid min-w-0 gap-3 rounded-xl border border-line p-3 sm:grid-cols-2">
+          <legend className="px-1 text-sm font-semibold">Thông tin cơ bản</legend>
         <Field label="Tên tiếng Việt"><input required maxLength={150} className={field} value={draft.displayNameVi} onChange={(event) => setDraft({ ...draft, displayNameVi: event.target.value })} /></Field>
         <Field label="Tên tiếng Anh"><input required maxLength={150} className={field} value={draft.displayNameEn} onChange={(event) => setDraft({ ...draft, displayNameEn: event.target.value })} /></Field>
         <Field label="Class key"><input required maxLength={100} readOnly={row?.modelSupported}
           className={`${field} read-only:bg-paper`} value={draft.className} onChange={(event) => setDraft({ ...draft, className: event.target.value })} /></Field>
-        <Field label="Nhóm tác nhân"><select className={field} value={draft.category} onChange={(event) => setDraft({ ...draft, category: categories.parse(event.target.value) })}>
+        <Field label="Nhóm tác nhân"><select className={field} disabled={row?.className === "healthy"} value={draft.category} onChange={(event) => setDraft({ ...draft, category: categories.parse(event.target.value) })}>
           {categories.options.map((key) => <option key={key} value={key}>{categoryName[key]}</option>)}
         </select></Field>
         <div className="sm:col-span-2"><Field label="Mô tả"><textarea required maxLength={5000} rows={3} className={field} value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value })} /></Field></div>
-        <div className="sm:col-span-2"><Field label="URL ảnh tham khảo"><input type="url" maxLength={2048} className={field} value={draft.imageUrl} onChange={(event) => setDraft({ ...draft, imageUrl: event.target.value })} /></Field></div>
-        {sections.map(([key, title]) => <Field key={key} label={`${title} (mỗi mục một dòng)`}><textarea rows={3} className={field}
-          value={draft[key]} onChange={(event) => setDraft({ ...draft, [key]: event.target.value })} /></Field>)}
-        <fieldset className="min-w-0 space-y-3 rounded-xl border border-line p-3 sm:col-span-2">
-          <legend className="px-1 text-sm font-semibold">Nguồn tham khảo</legend>
+        </fieldset>
+        {[
+          { title: "Triệu chứng và nguyên nhân", fields: sections.slice(0, 2) },
+          { title: "Điều kiện phát sinh", fields: sections.slice(2, 3) },
+          { title: "Hướng xử lý và phòng ngừa", fields: sections.slice(3) },
+        ].map(({ title, fields }) => <fieldset key={title} className="grid min-w-0 gap-3 rounded-xl border border-line p-3 sm:grid-cols-2">
+          <legend className="px-1 text-sm font-semibold">{title}</legend>
+          {fields.map(([key, label]) => <Field key={key} label={`${label} (mỗi mục một dòng)`}><textarea rows={3} className={field}
+            value={draft[key]} onChange={(event) => setDraft({ ...draft, [key]: event.target.value })} /></Field>)}
+        </fieldset>)}
+        <fieldset className="min-w-0 space-y-3 rounded-xl border border-line p-3">
+          <legend className="px-1 text-sm font-semibold">Hình ảnh và nguồn tham khảo</legend>
+          <Field label="URL ảnh tham khảo"><input type="url" maxLength={2048} className={field} value={draft.imageUrl} onChange={(event) => setDraft({ ...draft, imageUrl: event.target.value })} /></Field>
           {references.map((item, index) => <div key={index} className="grid min-w-0 gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
             <Field label={`Tiêu đề nguồn ${index + 1}`}><input required maxLength={200} className={field} value={item.title}
               onChange={(event) => setReferences((current) => current.map((entry, indexOfEntry) => index === indexOfEntry ? { ...entry, title: event.target.value } : entry))} /></Field>
@@ -95,9 +115,12 @@ function DiseaseEditor({ row, owner, done }: { row: AdminDisease | null; owner: 
           <Button type="button" variant="secondary" disabled={references.length >= 25}
             onClick={() => setReferences([...references, { title: "", url: "" }])}>Thêm nguồn</Button>
         </fieldset>
-        <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
+        <fieldset className="rounded-xl border border-line px-3">
+          <legend className="px-1 text-sm font-semibold">Trạng thái công khai</legend>
+          <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
           <input type="checkbox" checked={draft.isPublished} onChange={(event) => setDraft({ ...draft, isPublished: event.target.checked })} /> Công khai trong thư viện
-        </label>
+          </label>
+        </fieldset>
       </div>
       {preview && parsed.success && <div className="panel overflow-hidden" aria-label="Xem trước thư viện">
         <header className="space-y-1 p-4"><p className="text-xs font-semibold text-forest">{categoryName[parsed.data.category]}</p>
@@ -106,14 +129,7 @@ function DiseaseEditor({ row, owner, done }: { row: AdminDisease | null; owner: 
         <DiseaseKnowledgeTabs disease={parsed.data} conditions={parsed.data.conditions} value={tab} onValueChange={setTab} />
       </div>}
       {(error || save.isError) && <p role="alert" className="text-sm text-alert">{error || apiError(save.error)}</p>}
-      <footer className="flex flex-wrap justify-end gap-2 border-t border-line pt-3">
-        <Dialog.Close asChild><Button type="button" variant="ghost" disabled={save.isPending}>Hủy</Button></Dialog.Close>
-        <Button type="button" variant="secondary" onClick={() => {
-          if (!preview && !parsed.success) { setError("Hoàn tất các trường bắt buộc và nguồn tham khảo trước khi xem trước."); return; }
-          setError(""); setPreview(!preview);
-        }}>{preview ? "Quay lại chỉnh sửa" : "Xem trước"}</Button>
-        <Button type="submit" disabled={save.isPending}>{save.isPending ? "Đang lưu…" : "Lưu mục kiến thức"}</Button>
-      </footer>
+
     </form>
   </DialogFrame>;
 }
@@ -139,10 +155,12 @@ export function AdminDiseases() {
     void cache.invalidateQueries({ queryKey: ["private", owner, "admin", "diseases"] });
     void cache.invalidateQueries({ queryKey: ["disease-catalog"] });
   }
+  const onForbidden = useAdminForbidden(owner);
   const archive = useMutation({
     mutationKey: ["private", owner, "admin", "disease-archive"],
     mutationFn: (id: string) => apiClient.delete(`/admin/diseases/${id}`, { expectedAccount: owner }),
     onSuccess: () => { if (isCurrentAccount(owner)) done(); },
+    onError: onForbidden,
   });
   return <>
     <Heading title="Danh mục bệnh"><Button onClick={(event) => { trigger.current = event.currentTarget; setSelected({ action: "edit", row: null }); }}><Plus /> Thêm mục</Button></Heading>

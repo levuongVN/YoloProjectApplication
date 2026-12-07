@@ -70,3 +70,9 @@ YOLO26-M FP32 chạy trực tiếp trên một native session CPU của .NET. Re
 ## ADR-017 · Admin dùng quyền và schema Phase 4
 
 Phân quyền quản trị đến từ profile và policy Backend. Dashboard tách chỉ số toàn thời gian khỏi biểu đồ UTC theo bộ lọc. Ảnh, lớp chính và bbox là các đơn vị thống kê riêng. CRUD kiến thức khóa mapping lớp YOLO26-M. Quản lý phản hồi sử dụng metadata, và readiness đến từ runtime đã load thay vì cờ registry.
+
+## Phase 7.1 · Health và metadata quản trị
+
+- Public health giữ hợp đồng liveness/readiness ONNX. Kết nối phụ thuộc chi tiết được kiểm tra sau policy Admin, qua các thao tác đọc có timeout, để giới hạn thông tin lộ ra ngoài và tránh thay đổi Auth/Storage.
+- Registry truy xuất bản ghi chính thức theo định danh artifact. `isActive` mô tả metadata đăng ký. Readiness và model đang chạy đến từ phiên inference.
+- Benchmark SQL dùng bảng tạm để giữ dữ liệu người dùng độc lập với tải tổng hợp. Việc tạo index về sau dựa trên query plan và dữ liệu đo. [Kết quả](PERFORMANCE_BASELINE.md)

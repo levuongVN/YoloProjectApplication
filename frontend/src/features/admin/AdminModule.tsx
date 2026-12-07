@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Dialog } from "radix-ui";
 import { Activity, ArrowUpRight, BookOpen, Cpu, LayoutDashboard, Leaf, Menu, MessageSquare, PanelLeftClose, PanelLeftOpen, ShieldAlert, Users } from "lucide-react";
@@ -10,10 +10,11 @@ import { useProfile } from "../auth/useProfile";
 import { useQueryClient } from "@tanstack/react-query";
 import { State } from "./AdminCommon";
 import { system, useAdmin } from "./adminApi";
-import { DashboardPage } from "./DashboardPage";
 import { AdminDiseases } from "./AdminDiseases";
 import { AdminFeedbackPage, AdminUsers } from "./AdminLists";
 import { ModelsPage, SystemPage } from "./AdminModels";
+
+const DashboardPage = lazy(() => import("./DashboardPage").then((module) => ({ default: module.DashboardPage })));
 
 const links = [
   { path: "/admin", title: "Tổng quan", icon: LayoutDashboard },
@@ -69,7 +70,7 @@ function AdminLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const { pathname } = useLocation();
-  const health = useAdmin("system", system);
+  const health = useAdmin("system", system, { probe: false });
   const status = health.data?.prediction;
   return <div className={`mx-auto grid min-h-screen max-w-[1800px] bg-paper ${collapsed ? "lg:grid-cols-[76px_minmax(0,1fr)]" : "lg:grid-cols-[242px_minmax(0,1fr)]"}`}>
     <aside className="sticky top-0 hidden h-dvh overflow-y-auto border-r border-line bg-white p-3 lg:block">
@@ -97,7 +98,7 @@ function AdminLayout() {
         </Link>
         <AccountMenu />
       </header>
-      <div className="mx-auto w-full max-w-[1480px] space-y-5 p-3 sm:p-6 lg:p-8"><Outlet /></div>
+      <div className="mx-auto w-full max-w-[1480px] space-y-5 p-3 sm:p-6 lg:p-8"><Suspense fallback={<p role="status">Đang tải trang…</p>}><Outlet /></Suspense></div>
     </div>
   </div>;
 }
