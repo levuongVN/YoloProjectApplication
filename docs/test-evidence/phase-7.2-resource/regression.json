@@ -1,0 +1,18 @@
+{
+  "modelSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "parity": {
+    "testHost": "linux/arm64, 4 vCPU, 2 GiB",
+    "intraOp": 2,
+    "images": 39,
+    "requiredAndMatchedBoxes": 160,
+    "missingBoxes": 0,
+    "extraBoxes": 0,
+    "minIouRequired": 0.90,
+    "meanIouRequired": 0.99,
+    "maxConfidenceDeltaAllowed": 0.01,
+    "result": "pass",
+    "initialTwoCpuAttempt": "Stopped before writing parity output at the existing cancellation-timer assertion. Application HTTP cancellation was verified separately at 2 vCPU."
+  },
+  "xunitDefault": {"passed": 36, "failed": 0, "optInSkipped": 2},
+  "linuxReleaseImages": {"verification": "built", "runtime": "built"}
+}

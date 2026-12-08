@@ -1,0 +1,21 @@
+{
+  "baseline": "117291724c9514edc324b0272cc313af4ce13c9a",
+  "host": "Apple M1",
+  "vmPlatform": "linux/arm64",
+  "vmCpus": 8,
+  "vmMemoryBytes": 8217145344,
+  "dockerEngine": "29.6.1",
+  "benchmarkImageId": "sha256:4226a805c27db8b72f44f98a7b7efb308f7cd965d0c82446eb22b3d92e675d9d",
+  "onnxRuntime": "1.24.4",
+  "artifactSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "validationSample": "sample_003999.jpg",
+  "sampleSha256": "90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e",
+  "samplesPerCase": 30,
+  "explicitWarmupsPerCase": 3,
+  "inferenceSlots": 1,
+  "defaultModelTimeoutSeconds": 15,
+  "isolatedRateLimitPerMinutePerIp": 600,
+  "productionRateLimitPerMinutePerIp": 10,
+  "extraSwapBytes": 0,
+  "workload": "Sequential fixed Validation image, one benchmark container at a time. Build and browser testing separated from timed runs."
+}

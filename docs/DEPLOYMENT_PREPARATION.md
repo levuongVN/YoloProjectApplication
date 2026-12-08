@@ -4,6 +4,10 @@
 
 Phase 7.2 đóng gói hai service application. Nginx phục vụ SPA, chuyển /api tới .NET 10 và giữ một origin cho website. Backend truy cập Supabase và mount model read-only. Chuẩn bị artifact, keys và credentials ngoài build context. [Hướng dẫn và biến cấu hình](DOCKER_GUIDE.md)
 
+## Kích thước Backend để kiểm tra hosting
+
+Đợt đo cuối Phase 7.2 tại 2 vCPU và intra-op 2 cho HTTP median/P95 khoảng 2,85/2,99 giây ở 1 GiB và 2,86/2,93 giây ở 2 GiB. Lượt thử 6 phút ở 1 GiB trả 124/124 HTTP 200, RAM đỉnh 606 MiB. Dùng 1 GiB riêng cho Backend khi kiểm tra demo tải thấp và cân nhắc 2 GiB để thêm dư địa. Cộng dự phòng cho hệ điều hành, Nginx và các dịch vụ cùng máy. Chọn `Prediction__IntraOpNumThreads=2` khi kiểm tra lại trên host 2 vCPU. Giá trị `0` giữ cách chọn thread tự động của ORT. Các số đo đến từ Docker Desktop Apple M1. [Benchmark kiểm soát](LINUX_PERFORMANCE_REPORT.md)
+
 ## Checklist Phase 7.3
 
 - Chọn kiến trúc và kích thước máy dựa trên phép đo cgroup, chừa RAM cho Nginx, hệ điều hành và các tiến trình quản lý. Chạy lại benchmark bằng CPU native ở hosting dự kiến. [Số đo Linux](LINUX_PERFORMANCE_REPORT.md)

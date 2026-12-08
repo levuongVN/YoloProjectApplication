@@ -50,6 +50,7 @@ services:
       Prediction__ModelPath: /models/YOLO26-M_FP32.onnx
       Prediction__MaxConcurrentInference: ${Prediction__MaxConcurrentInference:-1}
       Prediction__TimeoutSeconds: ${Prediction__TimeoutSeconds:-15}
+      Prediction__IntraOpNumThreads: ${Prediction__IntraOpNumThreads:-0}
       DataProtection__KeysPath: /var/lib/tomatocare/keys
       ReverseProxy__KnownProxy: 172.31.72.10
     extra_hosts:

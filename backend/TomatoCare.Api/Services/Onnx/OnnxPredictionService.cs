@@ -19,8 +19,11 @@ internal sealed class OnnxPredictionService : IPredictionService, IDisposable
         _logger = logger;
         var concurrency = config.GetValue("Prediction:MaxConcurrentInference", 1);
         var seconds = config.GetValue("Prediction:TimeoutSeconds", 15);
+        var intraOpThreads = config.GetValue<int>("Prediction:IntraOpNumThreads");
         if (concurrency is < 1 or > 4 || seconds is < 1 or > 120)
             throw new InvalidOperationException("Prediction concurrency must be 1–4 and timeout must be 1–120 seconds.");
+        if (intraOpThreads < 0 || intraOpThreads > Environment.ProcessorCount)
+            throw new InvalidOperationException("Prediction:IntraOpNumThreads must be 0 (auto) or within the .NET process CPU count.");
         if (config.GetValue("Prediction:ConfidenceThreshold", Yolo26Model.Confidence) != Yolo26Model.Confidence ||
             config.GetValue("Prediction:NmsIouThreshold", Yolo26Model.NmsIou) != Yolo26Model.NmsIou)
             throw new InvalidOperationException("The registered artifact requires confidence and NMS IoU thresholds of 0.50.");
@@ -38,6 +41,7 @@ internal sealed class OnnxPredictionService : IPredictionService, IDisposable
             if (!Yolo26Model.MatchesHash(model, Yolo26Model.Sha256)) throw new ModelLoadException("model_checksum_invalid");
 
             using var options = new OrtSessionOptions { GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL };
+            if (intraOpThreads > 0) options.IntraOpNumThreads = intraOpThreads;
             var session = new InferenceSession(model, options);
             try
             {

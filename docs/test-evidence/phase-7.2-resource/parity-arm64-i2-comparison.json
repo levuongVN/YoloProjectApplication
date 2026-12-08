@@ -1,0 +1,1613 @@
+{
+  "totals": {
+    "images": 39,
+    "matchedBoxes": 160,
+    "referenceBoxes": 160,
+    "dotnetBoxes": 160,
+    "unmatchedReference": 0,
+    "unmatchedDotnet": 0,
+    "classesMatched": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "meanIou": 0.9999344337439657,
+    "minIou": 0.9972585829675255,
+    "maxConfidenceDelta": 0.0022435166276549845
+  },
+  "images": [
+    {
+      "image": "fixture-exif-orientation-6.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "b317d487e47936b1aecbf85c4600c489e8202f67fb971b72f374888c7969c8c4",
+      "referenceBoxes": 1,
+      "dotnetBoxes": 1,
+      "matched": [
+        {
+          "classId": 5,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999998238730714,
+          "confidenceAbsoluteDifference": 5.335391235483655e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "fixture-landscape.jpg",
+      "width": 640,
+      "height": 320,
+      "sha256": "b5bdc576f8a821545132cc295f7ddc40afa14fec630f7c4320b2b1e87a8be57d",
+      "referenceBoxes": 1,
+      "dotnetBoxes": 1,
+      "matched": [
+        {
+          "classId": 5,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999996158324257,
+          "confidenceAbsoluteDifference": 3.081665034265768e-09
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "fixture-no-leaf.png",
+      "width": 257,
+      "height": 521,
+      "sha256": "bf2cb59e54388085c012927c943f4f3e8d549e419c38577adc165f00f52fd7ce",
+      "referenceBoxes": 0,
+      "dotnetBoxes": 0,
+      "matched": [],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "fixture-photo-exif-portrait.jpg",
+      "width": 960,
+      "height": 1060,
+      "sha256": "8186cc0fc0c98473bf8eb09f82deb378898cb3cea834d2f3cd345ad450fcc8fb",
+      "referenceBoxes": 2,
+      "dotnetBoxes": 2,
+      "matched": [
+        {
+          "classId": 1,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9974209498973948,
+          "confidenceAbsoluteDifference": 0.0002077262828064086
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9978078061421267,
+          "confidenceAbsoluteDifference": 0.0022435166276549845
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "fixture-photo-resized-landscape.jpg",
+      "width": 913,
+      "height": 612,
+      "sha256": "e67222dc57e632cf1a18cc05d6e9e88baad65c5375d93d23bde72c7c0c89e572",
+      "referenceBoxes": 5,
+      "dotnetBoxes": 5,
+      "matched": [
+        {
+          "classId": 1,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9994168556415901,
+          "confidenceAbsoluteDifference": 0.00040024607040400895
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9990209583930307,
+          "confidenceAbsoluteDifference": 9.417163360592173e-05
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9994995359779277,
+          "confidenceAbsoluteDifference": 0.00015378492980955283
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9972585829675255,
+          "confidenceAbsoluteDifference": 4.882048889165436e-05
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9991695284693036,
+          "confidenceAbsoluteDifference": 0.001996812108001733
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003835.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "82d27a1394ed0354ab96053f131cc5b2410a88826327c20bd8fde8af86340eb4",
+      "referenceBoxes": 1,
+      "dotnetBoxes": 1,
+      "matched": [
+        {
+          "classId": 5,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999995635660157,
+          "confidenceAbsoluteDifference": 1.1701141355846545e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003861.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "6d1016a930fd25103b37880407985237fd20a9e2b8f55a3b25c061b764d0e613",
+      "referenceBoxes": 3,
+      "dotnetBoxes": 3,
+      "matched": [
+        {
+          "classId": 5,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999995961424786,
+          "confidenceAbsoluteDifference": 3.53079528836453e-07
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999996087940618,
+          "confidenceAbsoluteDifference": 4.641723672094145e-09
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999998472872996,
+          "confidenceAbsoluteDifference": 1.8327392581340973e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003870.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "6395eb30ef303d5cd4b1e511003e2841e4e431f65b00b1cb97b3248a0d3fba7c",
+      "referenceBoxes": 1,
+      "dotnetBoxes": 1,
+      "matched": [
+        {
+          "classId": 0,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999994885450205,
+          "confidenceAbsoluteDifference": 2.9408264712316168e-09
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003872.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "9128453bdc1b100659c43922abc6a34aa465be7929a875e1149b9b5038d2c48e",
+      "referenceBoxes": 5,
+      "dotnetBoxes": 5,
+      "matched": [
+        {
+          "classId": 0,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999998202281281,
+          "confidenceAbsoluteDifference": 3.1527710442347257e-09
+        },
+        {
+          "classId": 0,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.999999769214994,
+          "confidenceAbsoluteDifference": 2.3595642084650592e-07
+        },
+        {
+          "classId": 0,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.999999594277216,
+          "confidenceAbsoluteDifference": 3.572642517379876e-07
+        },
+        {
+          "classId": 0,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999997230680084,
+          "confidenceAbsoluteDifference": 4.201612854304315e-07
+        },
+        {
+          "classId": 0,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999995695300419,
+          "confidenceAbsoluteDifference": 3.585440063735845e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003886.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "b027a9815fd324fa47ec3103b08ce69aad3f702c090b9a788a68d61cbb780e87",
+      "referenceBoxes": 5,
+      "dotnetBoxes": 5,
+      "matched": [
+        {
+          "classId": 3,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999996315510706,
+          "confidenceAbsoluteDifference": 1.2155822748383116e-07
+        },
+        {
+          "classId": 3,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.999999570894056,
+          "confidenceAbsoluteDifference": 1.1883712769389376e-07
+        },
+        {
+          "classId": 3,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999996868054153,
+          "confidenceAbsoluteDifference": 9.275817891563065e-10
+        },
+        {
+          "classId": 3,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999996413883279,
+          "confidenceAbsoluteDifference": 2.40410156227e-07
+        },
+        {
+          "classId": 3,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999993390292699,
+          "confidenceAbsoluteDifference": 2.3705535889817497e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003888.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "b3d7c90ecd0dc15d89ec5c9ed9578a8ba38166c620938ee683a7ca43ba94e9bf",
+      "referenceBoxes": 1,
+      "dotnetBoxes": 1,
+      "matched": [
+        {
+          "classId": 3,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.999999981174094,
+          "confidenceAbsoluteDifference": 1.146038818289341e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003915.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "a2afabf667f21cc327f0478a87ab65fef62d16496ea75849019768dc2aea8504",
+      "referenceBoxes": 1,
+      "dotnetBoxes": 1,
+      "matched": [
+        {
+          "classId": 5,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999996984744042,
+          "confidenceAbsoluteDifference": 1.2281860350960017e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003924.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "e40a2243999a3485839c32b8df0a5fb47111271437d3c8d02a88874226304749",
+      "referenceBoxes": 3,
+      "dotnetBoxes": 3,
+      "matched": [
+        {
+          "classId": 7,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999995701921832,
+          "confidenceAbsoluteDifference": 6.432785037979727e-08
+        },
+        {
+          "classId": 7,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.999999188783297,
+          "confidenceAbsoluteDifference": 5.97261352486278e-07
+        },
+        {
+          "classId": 7,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999998014544749,
+          "confidenceAbsoluteDifference": 2.3362274170768416e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003925.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "71eb5acd399b5e03f09e8158a32c41a299c825841ea62acb5dedc40622287634",
+      "referenceBoxes": 5,
+      "dotnetBoxes": 5,
+      "matched": [
+        {
+          "classId": 7,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999994542891674,
+          "confidenceAbsoluteDifference": 6.257598872405623e-08
+        },
+        {
+          "classId": 7,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999997261162151,
+          "confidenceAbsoluteDifference": 2.3556762696053113e-07
+        },
+        {
+          "classId": 7,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.99999933304781,
+          "confidenceAbsoluteDifference": 2.3437591556429993e-07
+        },
+        {
+          "classId": 7,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.99999982161879,
+          "confidenceAbsoluteDifference": 1.2200317378585623e-07
+        },
+        {
+          "classId": 7,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999987663826674,
+          "confidenceAbsoluteDifference": 2.396061706821939e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003929.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "21afb234688cc8590d9d40b0258e83b194ed0ed1adb128472484b208773310d2",
+      "referenceBoxes": 9,
+      "dotnetBoxes": 9,
+      "matched": [
+        {
+          "classId": 6,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999996052831716,
+          "confidenceAbsoluteDifference": 1.1903625485309988e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999995406466409,
+          "confidenceAbsoluteDifference": 1.1802337651634076e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999999158988737,
+          "confidenceAbsoluteDifference": 1.7409820551872457e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999991452004809,
+          "confidenceAbsoluteDifference": 3.589035034723409e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999994022142489,
+          "confidenceAbsoluteDifference": 1.1649719233730593e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 5,
+          "dotnetIndex": 5,
+          "iou": 0.9999994798776276,
+          "confidenceAbsoluteDifference": 5.364573669730532e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 6,
+          "dotnetIndex": 6,
+          "iou": 0.9999994434846894,
+          "confidenceAbsoluteDifference": 2.954586791892311e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 7,
+          "dotnetIndex": 7,
+          "iou": 0.999999618243836,
+          "confidenceAbsoluteDifference": 4.1772674563844703e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 8,
+          "dotnetIndex": 8,
+          "iou": 0.9999992524766166,
+          "confidenceAbsoluteDifference": 1.2008972172239396e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003932.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "e4d19d22db7fb0b77286dd347dae092bd1d49dafee2583a43fee47bb0ec36291",
+      "referenceBoxes": 8,
+      "dotnetBoxes": 8,
+      "matched": [
+        {
+          "classId": 8,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999987686844614,
+          "confidenceAbsoluteDifference": 2.9706893922565314e-07
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999990817221422,
+          "confidenceAbsoluteDifference": 5.409103394082848e-07
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999985287555193,
+          "confidenceAbsoluteDifference": 7.838439897156491e-10
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999990744072665,
+          "confidenceAbsoluteDifference": 1.5625001292818297e-10
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999989991756686,
+          "confidenceAbsoluteDifference": 4.515380847003314e-09
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 5,
+          "dotnetIndex": 5,
+          "iou": 0.9999992229977575,
+          "confidenceAbsoluteDifference": 4.787184143539847e-07
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 6,
+          "dotnetIndex": 6,
+          "iou": 0.9999977513170552,
+          "confidenceAbsoluteDifference": 3.100586454252152e-10
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 7,
+          "dotnetIndex": 7,
+          "iou": 0.9999984925980347,
+          "confidenceAbsoluteDifference": 2.3878341670613423e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003933.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "60aed4f5ca556d8b11e552fe23747278460247c48547e63747d416b1555dcf25",
+      "referenceBoxes": 6,
+      "dotnetBoxes": 6,
+      "matched": [
+        {
+          "classId": 1,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999995607473515,
+          "confidenceAbsoluteDifference": 4.193193053891875e-07
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999995219383592,
+          "confidenceAbsoluteDifference": 6.43009948619877e-08
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999996248111391,
+          "confidenceAbsoluteDifference": 3.5429443356882473e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999993451269997,
+          "confidenceAbsoluteDifference": 2.3923004155435024e-07
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999994633288262,
+          "confidenceAbsoluteDifference": 3.5313079838061867e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 5,
+          "dotnetIndex": 5,
+          "iou": 0.9999995021981852,
+          "confidenceAbsoluteDifference": 2.3363876344717482e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003935.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "67276924ec7da42c68d86d9d30fef2724d7230bbef3d0701e61d71e0401dd7fe",
+      "referenceBoxes": 6,
+      "dotnetBoxes": 6,
+      "matched": [
+        {
+          "classId": 6,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999997166139181,
+          "confidenceAbsoluteDifference": 1.217355346527782e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999997031144691,
+          "confidenceAbsoluteDifference": 1.2397308346567826e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999997744411443,
+          "confidenceAbsoluteDifference": 1.788450622042248e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.999999611263836,
+          "confidenceAbsoluteDifference": 2.4230163575555963e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999992870454602,
+          "confidenceAbsoluteDifference": 5.503067013190588e-08
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 5,
+          "dotnetIndex": 5,
+          "iou": 0.9999994983181105,
+          "confidenceAbsoluteDifference": 4.9763488885190554e-09
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003937.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "cac109b8f2dc6b571af207c617dbd94941edbcd01bba6a6ad1ff08fa86636632",
+      "referenceBoxes": 10,
+      "dotnetBoxes": 10,
+      "matched": [
+        {
+          "classId": 1,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999995385623823,
+          "confidenceAbsoluteDifference": 6.456542966937207e-08
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999996776860566,
+          "confidenceAbsoluteDifference": 2.37762454169399e-09
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.999999074559875,
+          "confidenceAbsoluteDifference": 1.192019652984655e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999995867897308,
+          "confidenceAbsoluteDifference": 6.55177001984697e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999997134568412,
+          "confidenceAbsoluteDifference": 3.603414916453218e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 5,
+          "dotnetIndex": 5,
+          "iou": 0.999999277417393,
+          "confidenceAbsoluteDifference": 1.2114501957150026e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 6,
+          "dotnetIndex": 6,
+          "iou": 0.9999990599653458,
+          "confidenceAbsoluteDifference": 4.251708984881475e-09
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 7,
+          "dotnetIndex": 7,
+          "iou": 0.9999995269729275,
+          "confidenceAbsoluteDifference": 4.1665832517523427e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 8,
+          "dotnetIndex": 8,
+          "iou": 0.9999990088549555,
+          "confidenceAbsoluteDifference": 4.0777587972939955e-09
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 9,
+          "dotnetIndex": 9,
+          "iou": 0.9999995718650664,
+          "confidenceAbsoluteDifference": 4.763737487811781e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003940.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "5952a77531f1367dd9b594ac173513047d9771cbc0113b74386e354e8f5e3e13",
+      "referenceBoxes": 7,
+      "dotnetBoxes": 7,
+      "matched": [
+        {
+          "classId": 1,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999999494055992,
+          "confidenceAbsoluteDifference": 1.2161804197052817e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999991100196456,
+          "confidenceAbsoluteDifference": 1.9888305446968957e-09
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999996943439742,
+          "confidenceAbsoluteDifference": 2.983494568065126e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.999999356738402,
+          "confidenceAbsoluteDifference": 1.2370788571303137e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999995838246784,
+          "confidenceAbsoluteDifference": 3.016488647755722e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 5,
+          "dotnetIndex": 5,
+          "iou": 0.9999998625341018,
+          "confidenceAbsoluteDifference": 2.369726562756469e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 6,
+          "dotnetIndex": 6,
+          "iou": 0.9999993297607036,
+          "confidenceAbsoluteDifference": 2.4232482909170017e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003942.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "fa9d14011fcbb86b9f448a7480dfcf20f721e07b4f2d8e7ec000cf399005488d",
+      "referenceBoxes": 1,
+      "dotnetBoxes": 1,
+      "matched": [
+        {
+          "classId": 4,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999997069157122,
+          "confidenceAbsoluteDifference": 6.469726976376933e-10
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003943.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "0eac32d57d1810c541c57fc4cbb173ff741aa44859b208562488c40adfb182a9",
+      "referenceBoxes": 5,
+      "dotnetBoxes": 5,
+      "matched": [
+        {
+          "classId": 4,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.999999811110041,
+          "confidenceAbsoluteDifference": 8.212279745123396e-10
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999997242832968,
+          "confidenceAbsoluteDifference": 2.3453063968670307e-07
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999995473697563,
+          "confidenceAbsoluteDifference": 1.4060974606877608e-09
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999997121926567,
+          "confidenceAbsoluteDifference": 7.196218871907689e-07
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999990522974865,
+          "confidenceAbsoluteDifference": 3.5714080814930327e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003949.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "e7049cffa03689beb19abaa4e071c0b33c55b69ab52ddca7e6d93a77c36e04f2",
+      "referenceBoxes": 9,
+      "dotnetBoxes": 9,
+      "matched": [
+        {
+          "classId": 4,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999988011787977,
+          "confidenceAbsoluteDifference": 1.234289550566814e-07
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999994649211527,
+          "confidenceAbsoluteDifference": 6.563577270579657e-07
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999992182588494,
+          "confidenceAbsoluteDifference": 1.1680755618304062e-07
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.999999741649565,
+          "confidenceAbsoluteDifference": 1.7941421504019672e-07
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999991785106346,
+          "confidenceAbsoluteDifference": 7.131968688955936e-07
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 5,
+          "dotnetIndex": 5,
+          "iou": 0.9999994673263839,
+          "confidenceAbsoluteDifference": 5.348878479027874e-07
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 6,
+          "dotnetIndex": 6,
+          "iou": 0.9999997082581729,
+          "confidenceAbsoluteDifference": 1.8340637208957844e-07
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 7,
+          "dotnetIndex": 7,
+          "iou": 0.9999994458584082,
+          "confidenceAbsoluteDifference": 2.392910766202405e-07
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 8,
+          "dotnetIndex": 8,
+          "iou": 0.999999633640938,
+          "confidenceAbsoluteDifference": 2.4237792972670036e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003969.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "af0fc8a4ad603d95474b9ad39201dddc17016269dc508389636a5c237664299d",
+      "referenceBoxes": 4,
+      "dotnetBoxes": 4,
+      "matched": [
+        {
+          "classId": 6,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999998870987744,
+          "confidenceAbsoluteDifference": 2.489013661843842e-09
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999998097436121,
+          "confidenceAbsoluteDifference": 1.234750366396753e-07
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999995775914619,
+          "confidenceAbsoluteDifference": 2.3389648440286237e-07
+        },
+        {
+          "classId": 7,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999993178649303,
+          "confidenceAbsoluteDifference": 1.194552612382438e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003996.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "06b10b8bcb67c10bdc5df244f38e90faf14a14404f7d7da921692a2a68215fa7",
+      "referenceBoxes": 4,
+      "dotnetBoxes": 4,
+      "matched": [
+        {
+          "classId": 4,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999993924695109,
+          "confidenceAbsoluteDifference": 1.1836578373003448e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.999999822818263,
+          "confidenceAbsoluteDifference": 1.1500823970944651e-07
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999997219006513,
+          "confidenceAbsoluteDifference": 2.384698486457282e-07
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999996216058508,
+          "confidenceAbsoluteDifference": 2.8991697931246563e-10
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_003999.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e",
+      "referenceBoxes": 5,
+      "dotnetBoxes": 5,
+      "matched": [
+        {
+          "classId": 2,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999997919674237,
+          "confidenceAbsoluteDifference": 3.2385253367905875e-09
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999998382867485,
+          "confidenceAbsoluteDifference": 6.433334354127851e-08
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999996184993172,
+          "confidenceAbsoluteDifference": 3.2650756542906834e-09
+        },
+        {
+          "classId": 7,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999993724304876,
+          "confidenceAbsoluteDifference": 1.2167694096731907e-07
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.999999178639174,
+          "confidenceAbsoluteDifference": 2.4015472410710004e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004023.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "89a5a6c21bcfeb167381fa5ee8928eee19e305a7d67a697bc9c3ee8405c23abd",
+      "referenceBoxes": 4,
+      "dotnetBoxes": 4,
+      "matched": [
+        {
+          "classId": 0,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999997360875225,
+          "confidenceAbsoluteDifference": 1.2377563474164077e-07
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999996542102773,
+          "confidenceAbsoluteDifference": 1.1491790774531552e-07
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999997222584919,
+          "confidenceAbsoluteDifference": 1.227868652309283e-07
+        },
+        {
+          "classId": 7,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999997634552741,
+          "confidenceAbsoluteDifference": 3.598028563978062e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004049.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "0b058f6d605a37c01f4c35d8870a8c195fcb1330964b453643df52980e3a363e",
+      "referenceBoxes": 4,
+      "dotnetBoxes": 4,
+      "matched": [
+        {
+          "classId": 6,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999996040329865,
+          "confidenceAbsoluteDifference": 2.8002929974846325e-09
+        },
+        {
+          "classId": 0,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999993257651555,
+          "confidenceAbsoluteDifference": 1.8253784184185662e-07
+        },
+        {
+          "classId": 3,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999996852676402,
+          "confidenceAbsoluteDifference": 2.976434325674404e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999996842220629,
+          "confidenceAbsoluteDifference": 1.8359375131282718e-09
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004076.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "c7439a7e66e2883a926d305a68182dcc222d9f490bc7df3666dcccf31aa4c176",
+      "referenceBoxes": 4,
+      "dotnetBoxes": 4,
+      "matched": [
+        {
+          "classId": 0,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999996911963436,
+          "confidenceAbsoluteDifference": 1.188131714124907e-07
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999995442912322,
+          "confidenceAbsoluteDifference": 1.211602783657284e-07
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999995689019158,
+          "confidenceAbsoluteDifference": 1.209689330927688e-07
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999997787817226,
+          "confidenceAbsoluteDifference": 1.1717102055275319e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004103.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "491da60cb90475abff6bce33136281b036118dff139a6c10445a899148df8c8d",
+      "referenceBoxes": 5,
+      "dotnetBoxes": 5,
+      "matched": [
+        {
+          "classId": 3,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.999999517590399,
+          "confidenceAbsoluteDifference": 5.796859736673099e-08
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999998531437381,
+          "confidenceAbsoluteDifference": 6.035003663473759e-08
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.999999730832719,
+          "confidenceAbsoluteDifference": 1.758953857011747e-07
+        },
+        {
+          "classId": 4,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999996014568845,
+          "confidenceAbsoluteDifference": 6.240341188235021e-08
+        },
+        {
+          "classId": 1,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999996294026542,
+          "confidenceAbsoluteDifference": 7.009888225439909e-10
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004112.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "fffd1008d70348d5fdb916182a95bc96c30b2f8cfb0b3d97d0a4fb1a5ade00ad",
+      "referenceBoxes": 10,
+      "dotnetBoxes": 10,
+      "matched": [
+        {
+          "classId": 8,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999981247539731,
+          "confidenceAbsoluteDifference": 1.7960021969631867e-07
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999993244724764,
+          "confidenceAbsoluteDifference": 1.1547882083906558e-07
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999984420289922,
+          "confidenceAbsoluteDifference": 6.753539949500009e-10
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999982851905562,
+          "confidenceAbsoluteDifference": 1.4404296644343617e-09
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999972190009543,
+          "confidenceAbsoluteDifference": 2.3821701045090293e-07
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 5,
+          "dotnetIndex": 5,
+          "iou": 0.9999986547178937,
+          "confidenceAbsoluteDifference": 1.7303469768137347e-10
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 6,
+          "dotnetIndex": 6,
+          "iou": 0.999998584435934,
+          "confidenceAbsoluteDifference": 4.783364868643503e-07
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 7,
+          "dotnetIndex": 7,
+          "iou": 0.9999989483420149,
+          "confidenceAbsoluteDifference": 4.790606689120125e-07
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 8,
+          "dotnetIndex": 8,
+          "iou": 0.9999981881412094,
+          "confidenceAbsoluteDifference": 8.071899815220718e-10
+        },
+        {
+          "classId": 8,
+          "referenceIndex": 9,
+          "dotnetIndex": 9,
+          "iou": 0.9999986419702694,
+          "confidenceAbsoluteDifference": 2.3530761716905602e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004130.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "21f8302646dd5ff348bf1900191ee7fdea2052e6a5c1350e96b118d4efe8c744",
+      "referenceBoxes": 3,
+      "dotnetBoxes": 3,
+      "matched": [
+        {
+          "classId": 5,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999995061518181,
+          "confidenceAbsoluteDifference": 1.1547424316749044e-07
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999996748292469,
+          "confidenceAbsoluteDifference": 7.176623535443127e-07
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999995112974549,
+          "confidenceAbsoluteDifference": 8.310263061028778e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004135.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "2affc931dd8ab40db40a6848e1abda7e5c0a7c76ed9118885c196d8fe41cf6da",
+      "referenceBoxes": 1,
+      "dotnetBoxes": 1,
+      "matched": [
+        {
+          "classId": 2,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999993710982825,
+          "confidenceAbsoluteDifference": 1.0166552734114376e-06
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004142.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "96b5fca90887924e22ddb7e1802531e3c6050cd4078e2f59362df21d483c5ba3",
+      "referenceBoxes": 5,
+      "dotnetBoxes": 5,
+      "matched": [
+        {
+          "classId": 3,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999996112832226,
+          "confidenceAbsoluteDifference": 4.067992609435578e-10
+        },
+        {
+          "classId": 3,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999995467546339,
+          "confidenceAbsoluteDifference": 5.539154057654372e-08
+        },
+        {
+          "classId": 3,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999997268807751,
+          "confidenceAbsoluteDifference": 6.180480960349399e-08
+        },
+        {
+          "classId": 3,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999992869273617,
+          "confidenceAbsoluteDifference": 1.8373703003504716e-07
+        },
+        {
+          "classId": 3,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999994508009366,
+          "confidenceAbsoluteDifference": 1.2092315671008436e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004155.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "be5d03cb3da3fc05f0de9b5c705c67dd4bdbf9a3e4ab58dcc4819b245a5dadec",
+      "referenceBoxes": 6,
+      "dotnetBoxes": 6,
+      "matched": [
+        {
+          "classId": 2,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999994526601891,
+          "confidenceAbsoluteDifference": 1.7988052369855012e-07
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999997023465159,
+          "confidenceAbsoluteDifference": 1.2377929792251052e-09
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999995295564501,
+          "confidenceAbsoluteDifference": 1.801300049120158e-07
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999991396253186,
+          "confidenceAbsoluteDifference": 2.4218750338533823e-09
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 4,
+          "dotnetIndex": 4,
+          "iou": 0.9999990059398893,
+          "confidenceAbsoluteDifference": 2.630615725252028e-10
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 5,
+          "dotnetIndex": 5,
+          "iou": 0.9999995814427063,
+          "confidenceAbsoluteDifference": 4.602050740487584e-09
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004157.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "6107a3d1d39694c79be6f188fc63c2da56f9db7f392f98a0ed121d1adb115576",
+      "referenceBoxes": 1,
+      "dotnetBoxes": 1,
+      "matched": [
+        {
+          "classId": 3,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999997885780896,
+          "confidenceAbsoluteDifference": 2.3814605709659986e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004184.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "825a64c092219cb3163260408a08b05cc08efaf9f0e338b00af8355c71034f1f",
+      "referenceBoxes": 4,
+      "dotnetBoxes": 4,
+      "matched": [
+        {
+          "classId": 2,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999995759381922,
+          "confidenceAbsoluteDifference": 1.1061096483189203e-09
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999996363790059,
+          "confidenceAbsoluteDifference": 1.1874755856400299e-07
+        },
+        {
+          "classId": 3,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999998413066293,
+          "confidenceAbsoluteDifference": 1.794792174880655e-07
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999997158139364,
+          "confidenceAbsoluteDifference": 2.3785064695580616e-07
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004211.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "38ae6e3d775b621ca2e64322efa2e46dd5818632dcdecc34a205bf2a9bf02119",
+      "referenceBoxes": 4,
+      "dotnetBoxes": 4,
+      "matched": [
+        {
+          "classId": 4,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999998381595778,
+          "confidenceAbsoluteDifference": 1.1511566166966247e-07
+        },
+        {
+          "classId": 6,
+          "referenceIndex": 1,
+          "dotnetIndex": 1,
+          "iou": 0.9999997873504362,
+          "confidenceAbsoluteDifference": 2.518157904418672e-09
+        },
+        {
+          "classId": 2,
+          "referenceIndex": 2,
+          "dotnetIndex": 2,
+          "iou": 0.9999996923642445,
+          "confidenceAbsoluteDifference": 5.96372985439686e-08
+        },
+        {
+          "classId": 5,
+          "referenceIndex": 3,
+          "dotnetIndex": 3,
+          "iou": 0.9999996705304276,
+          "confidenceAbsoluteDifference": 1.2384032688217417e-09
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    },
+    {
+      "image": "sample_004238.jpg",
+      "width": 640,
+      "height": 640,
+      "sha256": "c28dc1f64e8a36154358cd1da6df9c87f13866fd1bcaa414120b348e073d2daf",
+      "referenceBoxes": 1,
+      "dotnetBoxes": 1,
+      "matched": [
+        {
+          "classId": 0,
+          "referenceIndex": 0,
+          "dotnetIndex": 0,
+          "iou": 0.9999997826413582,
+          "confidenceAbsoluteDifference": 5.7960510280175015e-08
+        }
+      ],
+      "unmatchedReference": [],
+      "unmatchedDotnet": []
+    }
+  ]
+}

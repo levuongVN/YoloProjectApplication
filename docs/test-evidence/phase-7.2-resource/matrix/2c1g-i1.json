@@ -1,0 +1,436 @@
+{
+  "case": "2c1g-i1",
+  "cpus": 2,
+  "memory": "1g",
+  "intraOp": 1,
+  "image": "tomatocare-backend:phase72-resource-test",
+  "modelTimeoutSeconds": 15,
+  "artifactSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "sampleSha256": "90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e",
+  "startedAt": "2026-12-08T02:28:46.181404+00:00",
+  "readinessMs": 7018.31,
+  "afterReadiness": {
+    "cgroup": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 6406176\nuser_usec 6040885\nsystem_usec 365290\nnice_usec 0\nnr_periods 69\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+      "memory.current": "435662848",
+      "memory.max": "1073741824",
+      "memory.peak": "438300672",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0"
+    },
+    "process": "VmHWM:\t  436756 kB\nVmRSS:\t  436756 kB\nThreads:\t20\nCpus_allowed_list:\t0-7\naffinityCount: 8\nonlineCount: 8"
+  },
+  "warmups": [
+    {
+      "status": 200,
+      "httpMs": 5887.93,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5461.84
+    },
+    {
+      "status": 200,
+      "httpMs": 5530.86,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5467.98
+    },
+    {
+      "status": 200,
+      "httpMs": 5540.48,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5472.44
+    }
+  ],
+  "afterWarmup": {
+    "cgroup": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 24193840\nuser_usec 23685456\nsystem_usec 508383\nnice_usec 0\nnr_periods 244\nnr_throttled 1\nthrottled_usec 5170\nnr_bursts 0\nburst_usec 0",
+      "memory.current": "583057408",
+      "memory.max": "1073741824",
+      "memory.peak": "584339456",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0"
+    },
+    "process": "VmHWM:\t  586464 kB\nVmRSS:\t  586464 kB\nThreads:\t21\nCpus_allowed_list:\t0-7\naffinityCount: 8\nonlineCount: 8"
+  },
+  "samples": [
+    {
+      "status": 200,
+      "httpMs": 5484.18,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5443.86,
+      "preprocessMs": 20.11,
+      "postprocessMs": 0.37,
+      "pipelineMs": 5464.36
+    },
+    {
+      "status": 200,
+      "httpMs": 5507.52,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5458.54,
+      "preprocessMs": 18.59,
+      "postprocessMs": 0.62,
+      "pipelineMs": 5477.76
+    },
+    {
+      "status": 200,
+      "httpMs": 5708.03,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5657.7,
+      "preprocessMs": 19.39,
+      "postprocessMs": 0.55,
+      "pipelineMs": 5677.65
+    },
+    {
+      "status": 200,
+      "httpMs": 5728.67,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5680.65,
+      "preprocessMs": 19.35,
+      "postprocessMs": 1.12,
+      "pipelineMs": 5703.4
+    },
+    {
+      "status": 200,
+      "httpMs": 5493.68,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5449.24,
+      "preprocessMs": 17.8,
+      "postprocessMs": 0.4,
+      "pipelineMs": 5467.45
+    },
+    {
+      "status": 200,
+      "httpMs": 5488.67,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5447.8,
+      "preprocessMs": 17.0,
+      "postprocessMs": 0.7,
+      "pipelineMs": 5465.5
+    },
+    {
+      "status": 200,
+      "httpMs": 5485.34,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5443.51,
+      "preprocessMs": 19.41,
+      "postprocessMs": 0.5,
+      "pipelineMs": 5463.43
+    },
+    {
+      "status": 200,
+      "httpMs": 5528.6,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5480.43,
+      "preprocessMs": 20.7,
+      "postprocessMs": 0.44,
+      "pipelineMs": 5501.58
+    },
+    {
+      "status": 200,
+      "httpMs": 5486.71,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5444.7,
+      "preprocessMs": 18.94,
+      "postprocessMs": 0.26,
+      "pipelineMs": 5463.91
+    },
+    {
+      "status": 200,
+      "httpMs": 5542.93,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5501.08,
+      "preprocessMs": 18.64,
+      "postprocessMs": 0.35,
+      "pipelineMs": 5520.09
+    },
+    {
+      "status": 200,
+      "httpMs": 5481.93,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5444.89,
+      "preprocessMs": 16.87,
+      "postprocessMs": 0.55,
+      "pipelineMs": 5462.31
+    },
+    {
+      "status": 200,
+      "httpMs": 5467.61,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5427.86,
+      "preprocessMs": 17.57,
+      "postprocessMs": 0.25,
+      "pipelineMs": 5445.7
+    },
+    {
+      "status": 200,
+      "httpMs": 5484.89,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5437.72,
+      "preprocessMs": 23.6,
+      "postprocessMs": 0.41,
+      "pipelineMs": 5461.75
+    },
+    {
+      "status": 200,
+      "httpMs": 5489.41,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5446.51,
+      "preprocessMs": 18.9,
+      "postprocessMs": 0.44,
+      "pipelineMs": 5465.86
+    },
+    {
+      "status": 200,
+      "httpMs": 5510.63,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5472.14,
+      "preprocessMs": 16.95,
+      "postprocessMs": 0.21,
+      "pipelineMs": 5489.31
+    },
+    {
+      "status": 200,
+      "httpMs": 5782.24,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5728.9,
+      "preprocessMs": 18.22,
+      "postprocessMs": 0.85,
+      "pipelineMs": 5747.98
+    },
+    {
+      "status": 200,
+      "httpMs": 5575.72,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5529.29,
+      "preprocessMs": 20.1,
+      "postprocessMs": 0.39,
+      "pipelineMs": 5549.78
+    },
+    {
+      "status": 200,
+      "httpMs": 5486.72,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5439.8,
+      "preprocessMs": 21.21,
+      "postprocessMs": 0.57,
+      "pipelineMs": 5461.6
+    },
+    {
+      "status": 200,
+      "httpMs": 5503.05,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5463.26,
+      "preprocessMs": 17.89,
+      "postprocessMs": 0.24,
+      "pipelineMs": 5481.4
+    },
+    {
+      "status": 200,
+      "httpMs": 5521.71,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5477.97,
+      "preprocessMs": 19.15,
+      "postprocessMs": 0.24,
+      "pipelineMs": 5497.36
+    },
+    {
+      "status": 200,
+      "httpMs": 5491.84,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5451.89,
+      "preprocessMs": 19.66,
+      "postprocessMs": 0.25,
+      "pipelineMs": 5471.81
+    },
+    {
+      "status": 200,
+      "httpMs": 5532.21,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5484.56,
+      "preprocessMs": 19.64,
+      "postprocessMs": 0.86,
+      "pipelineMs": 5505.07
+    },
+    {
+      "status": 200,
+      "httpMs": 5697.46,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5655.21,
+      "preprocessMs": 18.99,
+      "postprocessMs": 0.21,
+      "pipelineMs": 5674.43
+    },
+    {
+      "status": 200,
+      "httpMs": 5489.62,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5446.55,
+      "preprocessMs": 18.33,
+      "postprocessMs": 0.4,
+      "pipelineMs": 5465.3
+    },
+    {
+      "status": 200,
+      "httpMs": 5498.34,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5456.48,
+      "preprocessMs": 19.33,
+      "postprocessMs": 0.26,
+      "pipelineMs": 5476.08
+    },
+    {
+      "status": 200,
+      "httpMs": 5512.11,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5472.48,
+      "preprocessMs": 19.11,
+      "postprocessMs": 0.4,
+      "pipelineMs": 5492.0
+    },
+    {
+      "status": 200,
+      "httpMs": 5496.35,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5454.12,
+      "preprocessMs": 18.95,
+      "postprocessMs": 0.57,
+      "pipelineMs": 5473.65
+    },
+    {
+      "status": 200,
+      "httpMs": 5501.57,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5459.62,
+      "preprocessMs": 19.73,
+      "postprocessMs": 0.53,
+      "pipelineMs": 5479.88
+    },
+    {
+      "status": 200,
+      "httpMs": 5493.76,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5443.18,
+      "preprocessMs": 23.61,
+      "postprocessMs": 4.22,
+      "pipelineMs": 5471.02
+    },
+    {
+      "status": 200,
+      "httpMs": 5495.41,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 5456.89,
+      "preprocessMs": 17.62,
+      "postprocessMs": 0.21,
+      "pipelineMs": 5474.73
+    }
+  ],
+  "memoryTimeline": [],
+  "afterSamples": {
+    "cgroup": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 191573140\nuser_usec 190833487\nsystem_usec 739653\nnice_usec 0\nnr_periods 1908\nnr_throttled 3\nthrottled_usec 6064\nnr_bursts 0\nburst_usec 0",
+      "memory.current": "531566592",
+      "memory.max": "1073741824",
+      "memory.peak": "634359808",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0"
+    },
+    "process": "VmHWM:\t  635788 kB\nVmRSS:\t  537716 kB\nThreads:\t21\nCpus_allowed_list:\t0-7\naffinityCount: 8\nonlineCount: 8"
+  },
+  "ortDiagnostics": [
+    "ORT bench sees dotnetCpus=2 intraOp=1 interOp=0 execution=ORT_SEQUENTIAL workerDelta=0",
+    "Loaded YOLO26-M fp32-500087cc5768 with ONNX Runtime 1.24.4, input images [1,3,640,640], output output0 [1,13,8400]"
+  ],
+  "statusCounts": {
+    "200": 30
+  },
+  "wallSeconds": 165.97,
+  "successPerSecond": 0.1808,
+  "latencyMs": {
+    "nativeMs": {
+      "median": 5456.68,
+      "p95": 5670.32
+    },
+    "pipelineMs": {
+      "median": 5475.4,
+      "p95": 5691.81
+    },
+    "httpMs": {
+      "median": 5497.35,
+      "p95": 5719.38
+    }
+  },
+  "state": {
+    "Status": "running",
+    "OOMKilled": false,
+    "ExitCode": 0
+  },
+  "finishedAt": "2026-12-08T02:31:57.390514+00:00"
+}

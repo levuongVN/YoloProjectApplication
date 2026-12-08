@@ -1,0 +1,93 @@
+{
+  "scope": "Production backend, PostgreSQL runtime, Nginx reverse proxy. Guest inference with no persistence.",
+  "rateLimit": "10 per minute per client IP",
+  "intraOp": 2,
+  "health": {
+    "status": "ok",
+    "predictionMode": "onnx",
+    "modelLoaded": true,
+    "modelReady": true,
+    "model": {
+      "name": "YOLO26-M",
+      "version": "fp32-500087cc5768",
+      "taskType": "detection"
+    },
+    "failureCode": null
+  },
+  "timedWindowSeconds": 9.02,
+  "warmup": {
+    "status": 200,
+    "httpMs": 3685.19,
+    "code": null,
+    "mode": "model",
+    "boxes": 5,
+    "nativeMs": 3020.28
+  },
+  "successfulSamples": [
+    {
+      "status": 200,
+      "httpMs": 3132.89,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 3051.93
+    },
+    {
+      "status": 200,
+      "httpMs": 2925.8,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 2856
+    },
+    {
+      "status": 200,
+      "httpMs": 2962.45,
+      "code": null,
+      "mode": "model",
+      "boxes": 5,
+      "nativeMs": 2909.4
+    }
+  ],
+  "rateProbeStatuses": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    429
+  ],
+  "afterRateWindow": {
+    "status": 200,
+    "httpMs": 3059.84,
+    "code": null,
+    "mode": "model",
+    "boxes": 5,
+    "nativeMs": 2949.77
+  },
+  "beforeWarmup": {
+    "cgroup": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 6918506\nuser_usec 6387237\nsystem_usec 531269\nnice_usec 0\nnr_periods 46\nnr_throttled 11\nthrottled_usec 65847\nnr_bursts 0\nburst_usec 0",
+      "memory.current": "447426560",
+      "memory.max": "1073741824",
+      "memory.peak": "448540672",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0"
+    },
+    "process": "VmHWM:\t  450680 kB\nVmRSS:\t  450680 kB\nThreads:\t21\nCpus_allowed_list:\t0-7\naffinityCount: 8\nonlineCount: 8"
+  },
+  "afterTest": {
+    "cgroup": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 38695659\nuser_usec 37697081\nsystem_usec 998578\nnice_usec 0\nnr_periods 711\nnr_throttled 74\nthrottled_usec 1428137\nnr_bursts 0\nburst_usec 0",
+      "memory.current": "608489472",
+      "memory.max": "1073741824",
+      "memory.peak": "610422784",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0"
+    },
+    "process": "VmHWM:\t  616600 kB\nVmRSS:\t  616600 kB\nThreads:\t23\nCpus_allowed_list:\t0-7\naffinityCount: 8\nonlineCount: 8"
+  }
+}

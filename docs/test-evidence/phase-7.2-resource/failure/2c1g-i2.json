@@ -1,0 +1,125 @@
+{
+  "case": "2c1g-i2",
+  "cpus": 2,
+  "memory": "1g",
+  "intraOp": 2,
+  "image": "tomatocare-backend:phase72-resource-test",
+  "modelTimeoutSeconds": 1,
+  "artifactSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "sampleSha256": "90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e",
+  "startedAt": "2026-12-08T02:50:46.274676+00:00",
+  "readinessMs": 3783.68,
+  "afterReadiness": {
+    "cgroup": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 6353361\nuser_usec 6030916\nsystem_usec 322445\nnice_usec 0\nnr_periods 38\nnr_throttled 13\nthrottled_usec 74989\nnr_bursts 0\nburst_usec 0",
+      "memory.current": "435802112",
+      "memory.max": "1073741824",
+      "memory.peak": "438280192",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0"
+    },
+    "process": "VmHWM:\t  435596 kB\nVmRSS:\t  435596 kB\nThreads:\t21\nCpus_allowed_list:\t0-7\naffinityCount: 8\nonlineCount: 8"
+  },
+  "warmups": [
+    {
+      "status": 504,
+      "httpMs": 1125.27,
+      "code": "model_timeout",
+      "mode": null,
+      "boxes": 0,
+      "nativeMs": null
+    },
+    {
+      "status": 504,
+      "httpMs": 1069.51,
+      "code": "model_timeout",
+      "mode": null,
+      "boxes": 0,
+      "nativeMs": null
+    },
+    {
+      "status": 504,
+      "httpMs": 1062.59,
+      "code": "model_timeout",
+      "mode": null,
+      "boxes": 0,
+      "nativeMs": null
+    }
+  ],
+  "afterWarmup": {
+    "cgroup": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 12758982\nuser_usec 12373566\nsystem_usec 385416\nnice_usec 0\nnr_periods 76\nnr_throttled 28\nthrottled_usec 687779\nnr_bursts 0\nburst_usec 0",
+      "memory.current": "498049024",
+      "memory.max": "1073741824",
+      "memory.peak": "499744768",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0"
+    },
+    "process": "VmHWM:\t  502132 kB\nVmRSS:\t  502132 kB\nThreads:\t21\nCpus_allowed_list:\t0-7\naffinityCount: 8\nonlineCount: 8"
+  },
+  "samples": [
+    {
+      "status": 504,
+      "httpMs": 1306.66,
+      "code": "model_timeout",
+      "mode": null,
+      "boxes": 0,
+      "nativeMs": null
+    },
+    {
+      "status": 504,
+      "httpMs": 1040.26,
+      "code": "model_timeout",
+      "mode": null,
+      "boxes": 0,
+      "nativeMs": null
+    },
+    {
+      "status": 504,
+      "httpMs": 1027.52,
+      "code": "model_timeout",
+      "mode": null,
+      "boxes": 0,
+      "nativeMs": null
+    }
+  ],
+  "memoryTimeline": [],
+  "afterSamples": {
+    "cgroup": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 19420242\nuser_usec 19006661\nsystem_usec 413581\nnice_usec 0\nnr_periods 114\nnr_throttled 44\nthrottled_usec 820430\nnr_bursts 0\nburst_usec 0",
+      "memory.current": "533504000",
+      "memory.max": "1073741824",
+      "memory.peak": "535285760",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0"
+    },
+    "process": "VmHWM:\t  536620 kB\nVmRSS:\t  536620 kB\nThreads:\t22\nCpus_allowed_list:\t0-7\naffinityCount: 8\nonlineCount: 8"
+  },
+  "ortDiagnostics": [
+    "ORT bench sees dotnetCpus=2 intraOp=2 interOp=0 execution=ORT_SEQUENTIAL workerDelta=1",
+    "Loaded YOLO26-M fp32-500087cc5768 with ONNX Runtime 1.24.4, input images [1,3,640,640], output output0 [1,13,8400]"
+  ],
+  "statusCounts": {
+    "504": 3
+  },
+  "wallSeconds": 3.37,
+  "successPerSecond": 0.0,
+  "latencyMs": {
+    "nativeMs": null,
+    "pipelineMs": null,
+    "httpMs": null
+  },
+  "readinessAfterRun": {
+    "status": 200,
+    "modelReady": true
+  },
+  "state": {
+    "Status": "running",
+    "OOMKilled": false,
+    "ExitCode": 0
+  },
+  "finishedAt": "2026-12-08T02:50:58.084557+00:00"
+}

@@ -1,0 +1,18 @@
+--- a/backend/TomatoCare.Api/Program.cs
++++ b/backend/TomatoCare.Api/Program.cs
+@@ -121 +121,2 @@
+-            PermitLimit = 10,
++            PermitLimit = builder.Environment.IsEnvironment("Testing") &&
++                builder.Configuration.GetValue<bool>("Benchmark:RaisedLimit") ? 600 : 10,
+--- a/backend/TomatoCare.Api/Services/Onnx/OnnxPredictionService.cs
++++ b/backend/TomatoCare.Api/Services/Onnx/OnnxPredictionService.cs
+@@ -40,0 +41,4 @@
++            var benchThreads = Environment.GetEnvironmentVariable("TOMATOCARE_BENCH_INTRA_OP");
++            if (int.TryParse(benchThreads, out var intraOp) && intraOp > 0) options.IntraOpNumThreads = intraOp;
++            var benchMode = Environment.GetEnvironmentVariable("TOMATOCARE_BENCH_INTRA_OP") is not null;
++            var threadsBefore = Process.GetCurrentProcess().Threads.Count;
+@@ -43,0 +48,4 @@
++                if (benchMode)
++                    _logger.LogInformation("ORT bench sees dotnetCpus={Cpus} intraOp={Intra} interOp={Inter} execution={Execution} workerDelta={WorkerDelta}",
++                        Environment.ProcessorCount, options.IntraOpNumThreads, options.InterOpNumThreads, options.ExecutionMode,
++                        Process.GetCurrentProcess().Threads.Count - threadsBefore);
