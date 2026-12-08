@@ -100,4 +100,5 @@
 - [x] Kiểm thử AI tích hợp, parity 39 ảnh, regression, phân quyền/RLS, hiệu năng local và screenshots.
 - [x] Diễn tập ngắt PostgreSQL/Auth/Storage, xử lý lỗi giữa DB và Storage, hết hạn URL ký và khôi phục DB/ảnh fixture trên stack riêng.
 - [x] Closeout cross-browser, security regression và đo lại ONNX/API.
-- [ ] Xác thực toàn bộ archive bằng manifest gốc và đọc báo cáo 12C. [Bàn giao Phase 7.1](PHASE_7_1.md)
+- [x] Đối chiếu benchmark và parity 12C từ output notebook, 45/45 box trên 16 ảnh Validation.
+- [ ] AI-04 BLOCKED/PARTIAL. Cần manifest và metadata gốc để xác thực fingerprint toàn bộ archive. [Bàn giao Phase 7.1](PHASE_7_1.md)

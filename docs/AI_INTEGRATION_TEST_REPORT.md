@@ -7,7 +7,39 @@
 - Notebook lưu local có cùng tên và dung lượng 2.844.570 byte với notebook Drive. Đọc nguồn cell chuẩn bị bộ dữ liệu, khóa Validation và mô tả export 12C. [Notebook](https://colab.research.google.com/drive/1aDSeJcG_dvZ0nBOCd6tsxXskBmgJk86N)
 - Archive local có 3.431 ảnh Train, 404 Validation và 404 Test, cùng số file nhãn theo split. Fingerprint `92f022dc76c42aefbfc264c2df7c40ef5402b3189aad699caad233772df8cb50` khớp dataset lock local và báo cáo 12D/12F. Fingerprint của notebook được tính từ lớp và các dòng manifest. Bản archive local chỉ có ảnh và nhãn. Việc xác minh độc lập toàn bộ fingerprint và hash annotation cần `experiment_medium_clean_v1/metadata/clean_manifest.csv` cùng `data.yaml`. Các bytes Validation trong bộ tham chiếu đã được đối chiếu với SHA-256 trong golden reference.
 - Báo cáo 12D ghi lựa chọn YOLO26-M theo Validation mAP@50:95 86,91%. Số làm tròn ở bản 12D (93,81% Precision và 88,14% mAP@50:95) chênh 0,01 điểm % với bộ số liệu chính thức trong Model Card. Phần 12F đánh giá chính sách ngưỡng đã khóa từ Validation. Tại Global 0.50 và IoU ghép 0.50, báo cáo ghi Macro-F1 91,13%, 1.172 TP, 93 FP và 140 FN. [12D](https://drive.google.com/file/d/1JCO0lvCPrFBTxBoouJ-cjTir-RB3DQXV/view) · [12F](https://drive.google.com/file/d/1AopmZ6-x5z2q5GZ5aOmgqueOyI7Fy6Pt/view)
-- Thư mục báo cáo 12C trả 404 qua connector. Thông tin export đọc từ notebook và [bằng chứng parity trước đó](MODEL_PARITY_REPORT.md).
+- Kết quả Test của YOLO26-M trong bảng đã lưu ở cell 42 lần lượt là 0,938180 Precision, 0,892226 Recall, 0,962047 mAP@50 và 0,881326 mAP@50:95. Các giá trị làm tròn khớp Model Card. Dòng Validation của YOLO26-M trong cell 22 và 42 có mAP@50:95 0,869362, cao nhất trong bảy model hiển thị.
+
+## Bằng chứng 12C được khôi phục từ notebook
+
+Gói `TomatoCare_AI04_Partial_Evidence.zip` có SHA-256 `9a4a4417035f884fec7d617a04193912be8a258a1552c3006bb3d94c2bbf1cab`. Đã đọc README, kiểm tra toàn vẹn ZIP và đối chiếu toàn bộ 10 mục. SHA-256 của notebook local khớp README (`453bc24a918b210350beca3ec7ee6eb3e34f22c6654d079ecb1b7ca4d1dafcaa`). Năm cell trích dẫn, số 4, 14, 22, 40 và 42 theo chỉ số bắt đầu từ 0, trùng JSON với notebook local, gồm mã và output đã lưu. [Notebook Colab](https://colab.research.google.com/drive/1aDSeJcG_dvZ0nBOCd6tsxXskBmgJk86N)
+
+| Tệp trong gói | Nguồn và mức xác minh |
+| --- | --- |
+| `notebook_cells/*.json` | Bản trích nguyên nội dung cell từ notebook; đối chiếu cấu trúc JSON với bản notebook local. |
+| `12C_cpu_latency_from_display.csv` và `12C_onnx_pt_parity_from_display.csv` | Bảng khôi phục từ HTML output cell 40. Hai dòng benchmark và 16 dòng parity khớp từng ô ở độ chính xác hiển thị. CSV gốc, thời gian riêng từng ảnh và tọa độ box PyTorch gốc chưa có để tính lại thống kê hoặc chạy lại phép ghép. |
+| `12C_export_metadata.json` | Bản metadata được cung cấp riêng. Nội dung về đường dẫn, cấu hình, số ảnh và tỷ lệ agreement phù hợp với mã và output của cell 40. Chưa đối chiếu được bytes với bản gốc tại thư mục 12C. |
+| `12F_test_evaluation_manifest.json` | Bản metadata Test được cung cấp riêng, khớp từng byte với file 12F truy cập được trên Drive. Trường `checkpoint_sha256` là giá trị được khai báo trong 12F; chưa có checkpoint gốc để băm độc lập. Chính sách `priority_A` thuộc thí nghiệm 12F. [Manifest 12F](https://drive.google.com/file/d/1YOtAo_FKHNVj88HBYqvEauXpm95cZfv4/view) |
+
+### Benchmark CPU và parity PyTorch–ONNX
+
+Cell 40 chạy cả hai backend qua Ultralytics 8.4.202 trên Intel Xeon 2,20 GHz, ảnh 640 × 640, batch 1, confidence 0,50 và NMS IoU 0,50. ONNX dùng ONNX Runtime 1.32.0 với CPUExecutionProvider. Mỗi backend làm nóng bằng 3 ảnh rồi đo 16 ảnh Validation. Thời gian bao quanh lời gọi `model.predict`; số đo thuộc môi trường notebook. [Benchmark .NET local chạy riêng](PERFORMANCE_BASELINE.md)
+
+| Backend | Median (ms) | P95 (ms) | Mean (ms) | Dung lượng (MB, hệ thập phân) |
+| --- | ---: | ---: | ---: | ---: |
+| PyTorch PT | 402,689077 | 449,792337 | 411,282942 | 44,053593 |
+| ONNX FP32 | 158,351861 | 177,007849 | 153,984637 | 81,680450 |
+
+Median giảm **60,68%**, tương đương PyTorch có độ trễ median **2,54 lần** ONNX trong phép đo này. P95 giảm **60,65%**. Đây là so sánh các thống kê hiển thị đã được ghi lại, với 16 mẫu cho mỗi backend.
+
+Cộng 16 dòng parity cho **45 box PyTorch, 45 box ONNX, 45 cặp khớp**, 0 box không ghép ở mỗi phía. Notebook ghép tham lam một-một theo cùng lớp và IoU ≥ 0,90. Chỉ số `mean_prediction_agreement_to_PT` bằng 45/45 = 1,0. IoU trung bình theo ảnh hiển thị từ 0,999999 đến 1,000000; giá trị đã làm tròn. Đây là phép đối chiếu dự đoán giữa hai backend. Độ chính xác so với ground truth được đánh giá riêng.
+
+Áp dụng quy tắc lấy 16 vị trí cách đều như cell 40 lên 404 tên ảnh Validation đã sắp xếp từ ZIP dataset local cho đúng 16 tên trong bảng. SHA-256 của từng ảnh khớp golden reference; số box ONNX trên từng ảnh cũng trùng với golden và số cặp ghép trong parity .NET đã lưu. Hai phép parity có phạm vi riêng: **45/45** là PyTorch–ONNX ở 12C; **160/160** là ONNX chạy qua Ultralytics–.NET trên 39 ảnh/fixture của dự án. [Golden ONNX](model-parity/ultralytics-8.4.202.json) · [Parity .NET](test-evidence/phase-7.1/parity-comparison.json)
+
+### Metadata export và nguồn gốc dataset
+
+Cell 40 ghi export từ `checkpoints/YOLO26-M/best.pt` sang `reports/12C_deployment/YOLO26-M_FP32.onnx` với batch 1, kích thước cố định, `dynamic=False`, `simplify=False`, CPU và opset 17. Đọc trực tiếp artifact local xác nhận opset 17, metadata exporter Ultralytics 8.4.202, input `[1,3,640,640]`, output `[1,13,8400]` và **81.680.450 byte**, khớp 81,680450 MB trong bảng. SHA-256 local khớp artifact triển khai đã đăng ký. Metadata 12C được cung cấp chỉ có đường dẫn artifact, nên việc xác minh SHA-256 giữa bản export 12C gốc và artifact hiện tại vẫn cần checksum hoặc bytes của bản gốc.
+
+Fingerprint được khai báo nhất quán giữa metadata 12C, manifest 12F, dataset lock local và hồ sơ Phase 7.1. Cell 14 ghi đã dùng manifest có sẵn cho **4.239 ảnh**, chia **3.431/404/404**; output lưu không chứa các dòng manifest. Cell 22 xác nhận bảng xếp hạng Validation và mã ghi selection lock. Việc truy xuất nội dung selection lock gốc, hash từng annotation theo manifest và tái tính fingerprint logic của cả bộ dữ liệu vẫn cần hồ sơ gốc.
 
 ## Cấu hình triển khai
 
@@ -34,16 +66,18 @@ Trên Chromium, cùng bốn ảnh được upload và đối chiếu overlay v�
 
 Ảnh Test `sample_000000.jpg` được chọn theo thứ tự tên trước khi chạy. Cả .NET và Ultralytics 8.4.202 trả 4 box của lớp 0. Bốn box khớp một-một theo lớp và có IoU ≥ 0,90. Đối chiếu với 3 box annotation tại IoU 0,50 cho 3 cặp và một dự đoán dư ở cả hai engine. Với ảnh này, chênh lệch nằm ở đầu ra của model/cấu hình cố định. Ảnh Validation `sample_003937.jpg` có 15 box gốc và 10 box model. Ghép một-một tại IoU 0,50 cho 9 cặp, 6 box nhãn gốc chưa được ghép và 1 dự đoán chưa được ghép. Parity giữa runtime chỉ đánh giá mức tương đồng giữa hai pipeline. [Evidence Test HTTP](test-evidence/phase-7.1/ai-http-test.json) · [Đối chiếu box closeout](test-evidence/phase-7.1/closeout/test-image-parity.json)
 
-## Xác minh archive closeout
+## AI-04 · BLOCKED/PARTIAL
 
 SHA-256 của file ZIP local là `7a84d28f17baebd15b6de507fa9391ffba5475380ee53b8e31662a530ff6a780`. Đã đối chiếu danh sách ảnh và annotation từng split, ID lớp 0–8, định dạng toạ độ và SHA-256 ảnh Validation có trong golden reference. SHA-256 của file ZIP và fingerprint của notebook là hai đại lượng khác nhau. Notebook tính fingerprint bằng JSON của tên lớp và các dòng manifest, gồm đường dẫn ảnh nguồn, group, SHA-256 ảnh và label. Việc tái tính fingerprint cần manifest gốc. [Kết quả kiểm tra archive](test-evidence/phase-7.1/closeout/dataset-identity.json)
 
-Các file cần chủ dự án cung cấp trong `MyDrive/YOLO_TOMATO_TRAINING/experiment_medium_clean_v1/`:
+Benchmark, parity 12C và sự nhất quán của metadata đã được xác minh từ các bằng chứng còn truy xuất được. Trạng thái tổng thể giữ **BLOCKED/PARTIAL** vì thiếu dữ liệu nguồn để xác thực fingerprint toàn bộ dataset. Đây là hạn chế truy xuất hồ sơ nghiên cứu; việc chuẩn bị Phase 7.2 có thể tiếp tục.
+
+Các hồ sơ gốc còn thiếu trong `MyDrive/YOLO_TOMATO_TRAINING/experiment_medium_clean_v1/`:
 
 - `metadata/clean_dataset_lock.json` bản gốc từ Drive. Bản local hiện có ghi fingerprint như 12D/12F.
 - `metadata/clean_manifest.csv` và `metadata/validation_selection_lock.json`.
 - `data.yaml` trong bộ dataset xuất từ notebook. Notebook ghi local tại `/content/yolo_tomato_clean_v1/dataset/data.yaml`. ZIP local không chứa file này.
-- `reports/12C_deployment/`, gồm `12C_onnx_pt_parity.csv` và `12C_cpu_latency.csv`. Thư mục Drive được cung cấp tiếp tục trả HTTP 404.
+- Các CSV gốc trong `reports/12C_deployment/` gồm `12C_onnx_pt_parity.csv` và `12C_cpu_latency.csv`. Bảng khôi phục đã xác minh phần số liệu hiển thị, còn bản gốc cần để đối chiếu toàn bộ độ chính xác và nguồn file.
 
 ## Parity và số liệu nghiên cứu
 

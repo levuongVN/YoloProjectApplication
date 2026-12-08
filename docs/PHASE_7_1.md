@@ -15,7 +15,7 @@ Baseline `260a278da5421f9e4224a128c1583f73de748388`. Phase 7.1 giữ artifact v�
 
 ## Trạng thái nghiệm thu
 
-**Phần mềm đã qua lượt xác minh cuối. Nghiệm thu toàn bộ Phase 7.1 còn chờ AI-04.** Baseline closeout là `1686432b84264cf8fe5c3346105cf42e3962e65e`. Drive chưa cấp manifest gốc và báo cáo 12C. Việc xác thực fingerprint toàn bộ bộ dữ liệu cần các file được liệt kê trong [báo cáo AI](AI_INTEGRATION_TEST_REPORT.md).
+**Phần mềm đã qua lượt xác minh cuối. AI-04 vẫn ở trạng thái BLOCKED/PARTIAL.** Baseline closeout là `1686432b84264cf8fe5c3346105cf42e3962e65e`. Bảng benchmark 12C khôi phục từ notebook khớp output đã lưu, parity PyTorch–ONNX xác nhận 45/45 box trên 16 ảnh Validation, và các metadata đối chiếu khai báo cùng fingerprint. Thiếu manifest gốc để tái tính fingerprint toàn bộ dataset. Đây là hạn chế truy xuất hồ sơ nghiên cứu. Việc chuẩn bị Phase 7.2 có thể tiếp tục. [Báo cáo AI và hiện trạng hồ sơ gốc](AI_INTEGRATION_TEST_REPORT.md)
 
 - Thử ngắt và phục hồi PostgreSQL, Supabase Auth và Storage thật trên stack Docker riêng. Thử lỗi ghi PostgreSQL ngay sau upload và ngay sau xóa object. API giới hạn request Storage ở 10 giây, vẫn giữ nguyên trạng thái bền vững và retry hiện có.
 - Đã diễn tập phục hồi DB và 4 object private vào stack khác. Đã kiểm tra tài khoản, hash, signed URL mới, bounding box, phản hồi, registry và quyền RLS. Báo cáo ghi riêng chính sách phiên và receipt lúc restore.
