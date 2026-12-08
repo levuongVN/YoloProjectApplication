@@ -5,7 +5,7 @@
 ## Nguồn và định danh
 
 - Notebook lưu local có cùng tên và dung lượng 2.844.570 byte với notebook Drive. Đọc nguồn cell chuẩn bị bộ dữ liệu, khóa Validation và mô tả export 12C. [Notebook](https://colab.research.google.com/drive/1aDSeJcG_dvZ0nBOCd6tsxXskBmgJk86N)
-- Archive local có 3.431 ảnh Train, 404 Validation và 404 Test, cùng số file nhãn theo split. Fingerprint `92f022dc76c42aefbfc264c2df7c40ef5402b3189aad699caad233772df8cb50` khớp dataset lock local và báo cáo 12D/12F. Fingerprint của notebook được tính từ lớp và các dòng manifest. Bản archive local chỉ có ảnh và nhãn. Việc xác minh độc lập toàn bộ fingerprint và hash annotation cần `experiment_medium_clean_v1/metadata/clean_manifest.csv` cùng `data.yaml`. Các bytes Validation trong bộ tham chiếu đã được đối chiếu với SHA-256 trong golden reference.
+- Archive local có 3.431 ảnh Train, 404 Validation và 404 Test, cùng số file nhãn theo split. Fingerprint `92f022dc76c42aefbfc264c2df7c40ef5402b3189aad699caad233772df8cb50` khớp dataset lock local và báo cáo 12D/12F. Fingerprint của notebook được tính từ thứ tự lớp và các dòng manifest. Bản archive local có ảnh và nhãn. Metadata Medium Baseline và audit trùng ảnh bổ sung đủ dữ liệu để khôi phục các dòng Clean Retrain và tái tính fingerprint, như trình bày ở phần AI-04.
 - Báo cáo 12D ghi lựa chọn YOLO26-M theo Validation mAP@50:95 86,91%. Số làm tròn ở bản 12D (93,81% Precision và 88,14% mAP@50:95) chênh 0,01 điểm % với bộ số liệu chính thức trong Model Card. Phần 12F đánh giá chính sách ngưỡng đã khóa từ Validation. Tại Global 0.50 và IoU ghép 0.50, báo cáo ghi Macro-F1 91,13%, 1.172 TP, 93 FP và 140 FN. [12D](https://drive.google.com/file/d/1JCO0lvCPrFBTxBoouJ-cjTir-RB3DQXV/view) · [12F](https://drive.google.com/file/d/1AopmZ6-x5z2q5GZ5aOmgqueOyI7Fy6Pt/view)
 - Kết quả Test của YOLO26-M trong bảng đã lưu ở cell 42 lần lượt là 0,938180 Precision, 0,892226 Recall, 0,962047 mAP@50 và 0,881326 mAP@50:95. Các giá trị làm tròn khớp Model Card. Dòng Validation của YOLO26-M trong cell 22 và 42 có mAP@50:95 0,869362, cao nhất trong bảy model hiển thị.
 
@@ -66,18 +66,36 @@ Trên Chromium, cùng bốn ảnh được upload và đối chiếu overlay v�
 
 Ảnh Test `sample_000000.jpg` được chọn theo thứ tự tên trước khi chạy. Cả .NET và Ultralytics 8.4.202 trả 4 box của lớp 0. Bốn box khớp một-một theo lớp và có IoU ≥ 0,90. Đối chiếu với 3 box annotation tại IoU 0,50 cho 3 cặp và một dự đoán dư ở cả hai engine. Với ảnh này, chênh lệch nằm ở đầu ra của model/cấu hình cố định. Ảnh Validation `sample_003937.jpg` có 15 box gốc và 10 box model. Ghép một-một tại IoU 0,50 cho 9 cặp, 6 box nhãn gốc chưa được ghép và 1 dự đoán chưa được ghép. Parity giữa runtime chỉ đánh giá mức tương đồng giữa hai pipeline. [Evidence Test HTTP](test-evidence/phase-7.1/ai-http-test.json) · [Đối chiếu box closeout](test-evidence/phase-7.1/closeout/test-image-parity.json)
 
-## AI-04 · BLOCKED/PARTIAL
+## AI-04 · VERIFIED FROM RECONSTRUCTED METADATA
 
-SHA-256 của file ZIP local là `7a84d28f17baebd15b6de507fa9391ffba5475380ee53b8e31662a530ff6a780`. Đã đối chiếu danh sách ảnh và annotation từng split, ID lớp 0–8, định dạng toạ độ và SHA-256 ảnh Validation có trong golden reference. SHA-256 của file ZIP và fingerprint của notebook là hai đại lượng khác nhau. Notebook tính fingerprint bằng JSON của tên lớp và các dòng manifest, gồm đường dẫn ảnh nguồn, group, SHA-256 ảnh và label. Việc tái tính fingerprint cần manifest gốc. [Kết quả kiểm tra archive](test-evidence/phase-7.1/closeout/dataset-identity.json)
+**Đã tái tính fingerprint Clean Retrain và khớp chính xác giá trị công bố** `92f022dc76c42aefbfc264c2df7c40ef5402b3189aad699caad233772df8cb50`. Truy xuất được đường dẫn nguồn cho **4.239/4.239 ảnh (100%)** theo SHA-256, với **0 ảnh không khớp** và **0 đường dẫn nguồn chưa xác định**. Các file Clean Retrain gốc vẫn chưa được tìm thấy. [Manifest khôi phục](test-evidence/phase-7.1/ai04/clean_manifest.reconstructed.csv) · [Kết quả đối chiếu JSON](test-evidence/phase-7.1/ai04/provenance.reconstructed.summary.json)
 
-Benchmark, parity 12C và sự nhất quán của metadata đã được xác minh từ các bằng chứng còn truy xuất được. Trạng thái tổng thể giữ **BLOCKED/PARTIAL** vì thiếu dữ liệu nguồn để xác thực fingerprint toàn bộ dataset. Đây là hạn chế truy xuất hồ sơ nghiên cứu; việc chuẩn bị Phase 7.2 có thể tiếp tục.
+| Phiên bản | Train | Validation | Test | Tổng | Fingerprint |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Medium Baseline cũ | 9.699 | 659 | 420 | 10.778 | `596f2beed9e52c19434f3389de9ce923c2c26a9cb879beb2d83d4e8624720ca0` |
+| Clean Retrain chính thức | 3.431 | 404 | 404 | 4.239 | `92f022dc76c42aefbfc264c2df7c40ef5402b3189aad699caad233772df8cb50` |
 
-Các hồ sơ gốc còn thiếu trong `MyDrive/YOLO_TOMATO_TRAINING/experiment_medium_clean_v1/`:
+Fingerprint Medium Baseline ở đây lấy từ lock và training protocol cũ. Clean Retrain dùng lock riêng. SHA-256 của file ZIP Clean Retrain local là `7a84d28f17baebd15b6de507fa9391ffba5475380ee53b8e31662a530ff6a780`; fingerprint ở bảng trên băm cấu trúc metadata theo notebook. [Manifest cũ](https://drive.google.com/file/d/19Ndyj3apcrZBvARNKOD2pf1FtVZ8VNL-/view) · [Lock cũ](https://drive.google.com/file/d/1eg5vdHcXL36OTmfmUYFzn8n1DUg3pdv1/view) · [Protocol cũ](https://drive.google.com/file/d/1kNoISYyjGI5xw5xxN2cC3feSLc-GRdva/view)
 
-- `metadata/clean_dataset_lock.json` bản gốc từ Drive. Bản local hiện có ghi fingerprint như 12D/12F.
-- `metadata/clean_manifest.csv` và `metadata/validation_selection_lock.json`.
-- `data.yaml` trong bộ dataset xuất từ notebook. Notebook ghi local tại `/content/yolo_tomato_clean_v1/dataset/data.yaml`. ZIP local không chứa file này.
-- Các CSV gốc trong `reports/12C_deployment/` gồm `12C_onnx_pt_parity.csv` và `12C_cpu_latency.csv`. Bảng khôi phục đã xác minh phần số liệu hiển thị, còn bản gốc cần để đối chiếu toàn bộ độ chính xác và nguồn file.
+### Đối chiếu split
+
+| Split Clean Retrain | Khớp Train cũ | Khớp Validation cũ | Khớp Test cũ | Tổng khớp | Không khớp |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Train | 2.582 | 520 | 329 | 3.431 | 0 |
+| Validation | 311 | 49 | 44 | 404 | 0 |
+| Test | 295 | 63 | 46 | 404 | 0 |
+| **Tổng** | **3.188** | **632** | **419** | **4.239** | **0** |
+
+Trong 34 ảnh Validation của parity Phase 7.1, split Medium Baseline tương ứng là 28 Train, 3 Validation và 3 Test. SHA-256 ảnh Test `sample_000000.jpg` khớp một ảnh Train cũ. Split là thuộc tính của từng thí nghiệm. Kiểm tra isolation của Clean Retrain dựa trên split và nhóm nguồn trong manifest khôi phục; mỗi nhóm xuất hiện trong đúng một split Clean Retrain.
+
+### Cách khôi phục theo notebook
+
+1. `canonical_manifest.csv` cũ ghi SHA-256 và pHash của bản giữ lại. Audit exact duplicates ghi đủ **4.323** đường dẫn biến thể `Dataset without augmentation` cùng SHA-256 và đường dẫn bản giữ lại. Tất cả 4.323 SHA trong biến thể này phân biệt được từng đường dẫn nguồn. Bằng chứng pHash được nối qua chính SHA-256 của ảnh trùng byte. Trong manifest khôi phục, `image_src` lấy phần đường dẫn tương đối với thư mục biến thể đó. [Audit exact duplicates](https://drive.google.com/file/d/1ok7Y9kypjLi9XaLgJrjOrkKzTL-Y0bp_/view)
+2. Khôi phục thứ tự ảnh thô theo Train, Validation, Test và đường dẫn trong mỗi split nguồn. Tạo lại các thành phần liên thông bằng quy tắc notebook: stem đã chuẩn hóa, SHA-256 hoặc khoảng cách Hamming pHash ≤ 3. Có **4.053** nhóm thô, trong đó **4.037** được đại diện trong archive. **16** nhóm còn lại gồm **40** ảnh; ID gốc và số thành viên khớp bảng quarantine đã lưu ở cell 16. **44** ảnh còn lại thuộc các nhóm holdout chỉ giữ một đại diện. Đánh số nhóm hợp lệ theo lần xuất hiện đầu tiên và đối chiếu ID trên split hiện có, với 3.229 nhóm Train, 404 Validation và 404 Test.
+3. Lấy `image_dest` và `split` từ ZIP. Tái định dạng annotation theo notebook, giữ thứ tự box và ghi tọa độ với 9 chữ số thập phân. Ngăn cách các dòng bằng LF. Công thức `label_sha256` băm UTF-8 của chuỗi **trước LF cuối file**; file nhãn có nội dung trong ZIP có LF kết thúc. Kiểm tra dạng ghi khớp byte với cả **4.239** file nhãn. Mapping 9 lớp khớp hai lock và YAML template cũ; số box của từng lớp trên ba split khớp bảng audit cell 16. [YAML template cũ](https://drive.google.com/file/d/1dd3O4Ui-AKt8dEwTB_yNEIge9_f0QZ_Q/view)
+4. Khôi phục đủ bảy trường `image_src`, `image_dest`, `split`, `group`, `sha256`, `source_name` và `label_sha256`. Sắp xếp theo `(split, group, image_src)`, xác nhận đúng thứ tự tên `sample_000000` đến `sample_004238`, rồi băm SHA-256 trên JSON UTF-8 của `{"classes": CLASS_NAMES, "rows": manifest_rows}` bằng `sort_keys=True, ensure_ascii=False` và các separator mặc định của notebook. Đọc lại CSV khôi phục, chuyển `group` về số nguyên và băm lại cho cùng fingerprint. [Script tái lập, Python 3.10+](../scripts/reconstruct_ai04_provenance.py)
+
+**Giới hạn hồ sơ gốc:** Còn thiếu file `clean_manifest.csv` gốc, bản Drive của `clean_dataset_lock.json`, `validation_selection_lock.json`, `data.yaml` xuất từ Clean Retrain và hai CSV gốc của 12C. Các trường cần cho fingerprint của 4.239 ảnh đã được phục hồi có căn cứ. CSV khôi phục mang tên riêng và có checksum riêng. Kết quả 12C ở trên tiếp tục dựa vào output notebook đã đối chiếu với gói evidence do chủ dự án cung cấp. AI-04 được đóng ở mức xác minh provenance và fingerprint từ metadata khôi phục; lưu trữ hồ sơ gốc là hạn chế còn lại.
 
 ## Parity và số liệu nghiên cứu
 

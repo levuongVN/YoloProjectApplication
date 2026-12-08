@@ -1,0 +1,108 @@
+{
+  "baselineFingerprintDeclared": "596f2beed9e52c19434f3389de9ce923c2c26a9cb879beb2d83d4e8624720ca0",
+  "cleanFingerprintDeclared": "92f022dc76c42aefbfc264c2df7c40ef5402b3189aad699caad233772df8cb50",
+  "cleanFingerprintReconstructed": "92f022dc76c42aefbfc264c2df7c40ef5402b3189aad699caad233772df8cb50",
+  "originalCleanManifestAvailable": false,
+  "oldCanonicalManifestSha256": "49d828df47ad812466d19a9395703e6e03c6f1b6cff4114b2152bf650ef54655",
+  "oldExactDuplicatesAuditSha256": "939e3fed405e7ac0efc7c0e1b2e75b2178d0a5130e483909e81875183ecfc561",
+  "reconstructedCsvSha256": "b8a3a68bfe15c080aa6e626f23f7032b6ce7be0e0f3bd904ae8cc0abc81cb94e",
+  "baselineCounts": {
+    "train": 9699,
+    "val": 659,
+    "test": 420
+  },
+  "cleanCounts": {
+    "train": 3431,
+    "val": 404,
+    "test": 404
+  },
+  "oldCanonicalSplitByCleanSplit": {
+    "train": {
+      "train": 2582,
+      "val": 520,
+      "test": 329
+    },
+    "val": {
+      "train": 311,
+      "test": 44,
+      "val": 49
+    },
+    "test": {
+      "train": 295,
+      "test": 46,
+      "val": 63
+    }
+  },
+  "totalImageHashesChecked": 4239,
+  "matchedOldCanonicalSha256": 4239,
+  "unmatchedOldCanonicalSha256": 0,
+  "unresolvedSourcePaths": 0,
+  "sourcePathsFromExactDuplicateAudit": 4239,
+  "recalculatedAnnotationSha256": 4239,
+  "rawWithoutAugmentation": 4323,
+  "rawComponents": 4053,
+  "representedComponents": 4037,
+  "unrepresentedComponents": 16,
+  "imagesInUnrepresentedComponents": 40,
+  "additionalImagesOmittedByHeldOutRepresentativeRule": 44,
+  "notebookSha256": "453bc24a918b210350beca3ec7ee6eb3e34f22c6654d079ecb1b7ca4d1dafcaa",
+  "notebookClassDistributionMatched": true,
+  "notebookQuarantineGroupIdsAndSizesMatched": 16,
+  "groupsByCleanSplit": {
+    "train": 3229,
+    "val": 404,
+    "test": 404
+  },
+  "classes": [
+    "Early Blight",
+    "Healthy",
+    "Late Blight",
+    "Leaf Miner",
+    "Leaf Mold",
+    "Mosaic Virus",
+    "Septoria",
+    "Spider Mites",
+    "Yellow Leaf Curl Virus"
+  ],
+  "annotationBoxCountsByClassId": {
+    "train": {
+      "0": 1114,
+      "1": 1375,
+      "2": 1500,
+      "3": 1132,
+      "4": 1548,
+      "5": 1417,
+      "6": 1358,
+      "7": 1013,
+      "8": 1674
+    },
+    "val": {
+      "0": 120,
+      "1": 165,
+      "2": 182,
+      "3": 121,
+      "4": 146,
+      "5": 186,
+      "6": 174,
+      "7": 82,
+      "8": 223
+    },
+    "test": {
+      "0": 135,
+      "1": 120,
+      "2": 181,
+      "3": 106,
+      "4": 156,
+      "5": 181,
+      "6": 173,
+      "7": 98,
+      "8": 162
+    }
+  },
+  "validationReferenceOldSplits": {
+    "train": 28,
+    "val": 3,
+    "test": 3
+  },
+  "testReferenceOriginalCanonicalSplit": "train"
+}
