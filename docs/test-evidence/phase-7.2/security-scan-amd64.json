@@ -1,0 +1,65 @@
+{
+  "tool": "Trivy 0.77.0",
+  "scanner": "vuln",
+  "source": "Docker local image",
+  "images": [
+    {
+      "image": "tomatocare-backend:phase72-amd64",
+      "imageId": "sha256:2a0b8d553e2e5256d2d9229f6ba0be802e5fab4424d727aa435613f6ca0ee10b",
+      "os": {
+        "Family": "ubuntu",
+        "Name": "24.04"
+      },
+      "scannedAt": "2026-12-08T08:59:24+07:00",
+      "severityCounts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 60,
+        "LOW": 5,
+        "UNKNOWN": 0
+      },
+      "scannedTargets": [
+        {
+          "class": "os-pkgs",
+          "type": "ubuntu"
+        },
+        {
+          "class": "lang-pkgs",
+          "type": "dotnet-core"
+        },
+        {
+          "class": "lang-pkgs",
+          "type": "dotnet-core"
+        },
+        {
+          "class": "lang-pkgs",
+          "type": "dotnet-core"
+        }
+      ],
+      "highOrCritical": []
+    },
+    {
+      "image": "tomatocare-frontend:phase72-amd64",
+      "imageId": "sha256:2a3e926be80a7470e48dded6c9380ab60c4fceba456cd0b6746b93fc9df2549a",
+      "os": {
+        "Family": "alpine",
+        "Name": "3.24.4"
+      },
+      "scannedAt": "2026-12-08T08:59:25+07:00",
+      "severityCounts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "scannedTargets": [
+        {
+          "class": "os-pkgs",
+          "type": "alpine"
+        }
+      ],
+      "highOrCritical": []
+    }
+  ]
+}

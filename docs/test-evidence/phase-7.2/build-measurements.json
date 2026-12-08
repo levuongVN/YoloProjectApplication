@@ -1,0 +1,8 @@
+{
+  "initialBothServicesWithDebianFrontendSeconds": {"arm64": 95.05, "amd64Emulated": 399.94},
+  "alpineFrontendWithPartiallyWarmCacheSeconds": {"arm64": 31.838, "amd64Emulated": 50.342},
+  "cachedBothServicesArm64Seconds": 9.245,
+  "dockerHostTotals": {"images": "21.69 GB", "containers": "6.664 MB", "volumes": "269.3 MB", "buildCache": "16.96 GB"},
+  "dockerHostTotalsScope": "Shared Docker Desktop, including projects outside Phase 7.2.",
+  "modelBytes": 81680450
+}

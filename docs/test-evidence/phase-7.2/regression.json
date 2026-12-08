@@ -1,0 +1,50 @@
+{
+  "frontend": {
+    "npmCi": "pass (Docker build stage)",
+    "lint": "pass",
+    "build": "pass",
+    "vitest": {
+      "passed": 9,
+      "failed": 0
+    },
+    "playwrightChromium": {
+      "passed": 25,
+      "failed": 0
+    },
+    "npmAuditProduction": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "backend": {
+    "restoreLocked": "pass",
+    "buildRelease": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "xunitDefault": {
+      "passed": 36,
+      "failed": 0,
+      "optInSkipped": 2
+    },
+    "linuxOptIn": [
+      "ONNX parity",
+      "native timing"
+    ]
+  },
+  "dockerArm64": {
+    "mountAndReadiness": "pass",
+    "publicRoutesAndAdminUnauthorized": "pass",
+    "authMailpit": "pass",
+    "onnxBrowser": "pass",
+    "supabaseRls": "pass (isolated transaction rolled back)",
+    "supabaseStorageMaintenance": "pass (isolated Supabase)",
+    "receiptAndPersistence": "pass",
+    "gracefulShutdown": "pass (in-flight inference HTTP 200, exit 0, readiness 200 after start)",
+    "adminBrowserAndApi": "pass (four Validation images covering nine classes)"
+  }
+}

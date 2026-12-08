@@ -1,0 +1,19 @@
+{
+  "signal": "SIGTERM",
+  "requestInFlightAtStop": true,
+  "stopTimeoutSeconds": 40,
+  "request": {
+    "status": 200,
+    "httpMs": 11709.75,
+    "nativeMs": 11050.91,
+    "failureCode": null,
+    "boxes": 5,
+    "mode": "model"
+  },
+  "stopped": {
+    "Status": "exited",
+    "OOMKilled": false,
+    "ExitCode": 0
+  },
+  "readinessAfterStart": 200
+}

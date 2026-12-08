@@ -64,14 +64,16 @@ async function login(user) {
 async function logout() {
   await page.getByRole("button", { name: "Tùy chọn tài khoản" }).click();
   await page.getByRole("menuitem", { name: "Đăng xuất" }).click();
+  await expect(page.getByRole("button", { name: "Tùy chọn tài khoản" })).toHaveCount(0);
   await page.waitForURL((url) => url.pathname === "/");
 }
 
 async function assertOverlay(scope, result) {
   const overlay = scope.locator("[data-detection-overlay]");
   await expect(overlay.locator("[data-detection-index]")).toHaveCount(result.detections.length);
-  const error = await overlay.evaluate((svg, data) => {
+  await expect.poll(() => overlay.evaluate((svg, data) => {
     const viewport = svg.parentElement.querySelector("img");
+    if (!viewport?.naturalWidth || !viewport.naturalHeight) return Number.POSITIVE_INFINITY;
     const imageRect = viewport.getBoundingClientRect();
     const box = svg.querySelector('[data-detection-index="0"] rect').getBoundingClientRect();
     const scale = Math.min(imageRect.width / viewport.naturalWidth, imageRect.height / viewport.naturalHeight);
@@ -81,8 +83,7 @@ async function assertOverlay(scope, result) {
     return Math.max(Math.abs(imageRect.left + (imageRect.width - w) / 2 + x1 * w - box.left),
       Math.abs(imageRect.top + (imageRect.height - h) / 2 + y1 * h - box.top),
       Math.abs((x2 - x1) * w - box.width), Math.abs((y2 - y1) * h - box.height));
-  }, result);
-  assert.ok(error < 1, `bbox drift ${error}px`);
+  }, result), { message: "Bounding box aligns after the image and responsive layout settle." }).toBeLessThan(1);
 }
 
 try {

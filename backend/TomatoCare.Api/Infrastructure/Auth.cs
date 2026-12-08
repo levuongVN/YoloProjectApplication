@@ -39,9 +39,10 @@ public static class Auth
             };
             if (!string.IsNullOrWhiteSpace(issuer))
             {
-                var keysUrl = $"{issuer}/.well-known/jwks.json";
+                var keysUrl = supabase is null ? new Uri($"{issuer}/.well-known/jwks.json")
+                    : new Uri(supabase.TransportUrl, "/auth/v1/.well-known/jwks.json");
                 options.ConfigurationManager = new ConfigurationManager<OpenIdConnectConfiguration>(
-                    keysUrl, new JwksRetriever(issuer), new HttpDocumentRetriever { RequireHttps = new Uri(issuer).Scheme == "https" });
+                    keysUrl.AbsoluteUri, new JwksRetriever(issuer), new HttpDocumentRetriever { RequireHttps = keysUrl.Scheme == "https" });
             }
             options.Events = new JwtBearerEvents
             {

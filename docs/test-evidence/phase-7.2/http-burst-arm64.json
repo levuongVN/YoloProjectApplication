@@ -1,0 +1,310 @@
+{
+  "image": "tomatocare-backend:phase72-arm64",
+  "platform": "linux/arm64",
+  "artifactSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "sampleSha256": "90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e",
+  "concurrency": 1,
+  "runs": [
+    {
+      "configuration": "E",
+      "requestedCpus": 4,
+      "requestedRam": "2g",
+      "platform": "linux/arm64",
+      "limits": {
+        "nanoCpus": 4000000000,
+        "memory": 2147483648,
+        "memorySwap": 2147483648
+      },
+      "starting": {
+        "cpu.max": "400000 100000",
+        "cpu.stat": "usage_usec 151715\nuser_usec 112051\nsystem_usec 39664\nnice_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "180731904",
+        "memory.max": "2147483648",
+        "memory.peak": "285855744",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.swap.max": "0"
+      },
+      "livenessMs": 2887.93,
+      "readinessStatus": 200,
+      "health": {
+        "status": "ok",
+        "predictionMode": "onnx",
+        "modelLoaded": true,
+        "modelReady": true,
+        "model": {
+          "name": "YOLO26-M",
+          "version": "fp32-500087cc5768",
+          "taskType": "detection"
+        },
+        "failureCode": null
+      },
+      "readinessMs": 2904.54,
+      "afterStartup": {
+        "cpu.max": "400000 100000",
+        "cpu.stat": "usage_usec 8059324\nuser_usec 7645915\nsystem_usec 413409\nnice_usec 0\nnr_periods 29\nnr_throttled 17\nthrottled_usec 4352657\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "440958976",
+        "memory.max": "2147483648",
+        "memory.peak": "442097664",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.swap.max": "0"
+      },
+      "scenarios": [
+        {
+          "scenario": "sequential",
+          "concurrency": 1,
+          "durationSeconds": 3.957,
+          "requests": [
+            {
+              "status": 200,
+              "httpMs": 2241.39,
+              "nativeMs": 1831.58,
+              "failureCode": null,
+              "boxes": 5,
+              "mode": "model"
+            },
+            {
+              "status": 200,
+              "httpMs": 1714.58,
+              "nativeMs": 1636.92,
+              "failureCode": null,
+              "boxes": 5,
+              "mode": "model"
+            }
+          ]
+        },
+        {
+          "scenario": "parallel-2",
+          "concurrency": 2,
+          "durationSeconds": 1.808,
+          "requests": [
+            {
+              "status": 429,
+              "httpMs": 135.48,
+              "nativeMs": null,
+              "failureCode": "model_busy",
+              "boxes": 0,
+              "mode": null
+            },
+            {
+              "status": 200,
+              "httpMs": 1806.52,
+              "nativeMs": 1635.01,
+              "failureCode": null,
+              "boxes": 5,
+              "mode": "model"
+            }
+          ]
+        },
+        {
+          "scenario": "parallel-4",
+          "concurrency": 4,
+          "durationSeconds": 1.702,
+          "requests": [
+            {
+              "status": 429,
+              "httpMs": 27.79,
+              "nativeMs": null,
+              "failureCode": "model_busy",
+              "boxes": 0,
+              "mode": null
+            },
+            {
+              "status": 429,
+              "httpMs": 26.06,
+              "nativeMs": null,
+              "failureCode": null,
+              "boxes": 0,
+              "mode": null
+            },
+            {
+              "status": 200,
+              "httpMs": 1699.0,
+              "nativeMs": 1640.65,
+              "failureCode": null,
+              "boxes": 5,
+              "mode": "model"
+            },
+            {
+              "status": 429,
+              "httpMs": 25.31,
+              "nativeMs": null,
+              "failureCode": "model_busy",
+              "boxes": 0,
+              "mode": null
+            }
+          ]
+        },
+        {
+          "scenario": "client-cancellation",
+          "concurrency": 1,
+          "durationSeconds": 0.118,
+          "requests": [
+            {
+              "status": 0,
+              "httpMs": 118.15,
+              "nativeMs": null,
+              "failureCode": null,
+              "boxes": 0,
+              "mode": null
+            }
+          ]
+        },
+        {
+          "scenario": "after-cancellation",
+          "concurrency": 1,
+          "durationSeconds": 0.047,
+          "requests": [
+            {
+              "status": 429,
+              "httpMs": 46.46,
+              "nativeMs": null,
+              "failureCode": "model_busy",
+              "boxes": 0,
+              "mode": null
+            }
+          ]
+        },
+        {
+          "scenario": "parallel-8",
+          "concurrency": 8,
+          "durationSeconds": 2.538,
+          "requests": [
+            {
+              "status": 429,
+              "httpMs": 74.51,
+              "nativeMs": null,
+              "failureCode": null,
+              "boxes": 0,
+              "mode": null
+            },
+            {
+              "status": 200,
+              "httpMs": 2536.21,
+              "nativeMs": 2426.91,
+              "failureCode": null,
+              "boxes": 5,
+              "mode": "model"
+            },
+            {
+              "status": 429,
+              "httpMs": 79.01,
+              "nativeMs": null,
+              "failureCode": "model_busy",
+              "boxes": 0,
+              "mode": null
+            },
+            {
+              "status": 429,
+              "httpMs": 71.42,
+              "nativeMs": null,
+              "failureCode": null,
+              "boxes": 0,
+              "mode": null
+            },
+            {
+              "status": 429,
+              "httpMs": 65.8,
+              "nativeMs": null,
+              "failureCode": null,
+              "boxes": 0,
+              "mode": null
+            },
+            {
+              "status": 429,
+              "httpMs": 58.61,
+              "nativeMs": null,
+              "failureCode": null,
+              "boxes": 0,
+              "mode": null
+            },
+            {
+              "status": 429,
+              "httpMs": 56.34,
+              "nativeMs": null,
+              "failureCode": null,
+              "boxes": 0,
+              "mode": null
+            },
+            {
+              "status": 429,
+              "httpMs": 52.42,
+              "nativeMs": null,
+              "failureCode": null,
+              "boxes": 0,
+              "mode": null
+            }
+          ]
+        },
+        {
+          "scenario": "rate-limit",
+          "concurrency": 1,
+          "durationSeconds": 4.05,
+          "requests": [
+            {
+              "status": 200,
+              "httpMs": 2021.41,
+              "nativeMs": 1954.94,
+              "failureCode": null,
+              "boxes": 5,
+              "mode": "model"
+            },
+            {
+              "status": 200,
+              "httpMs": 2008.37,
+              "nativeMs": 1955.16,
+              "failureCode": null,
+              "boxes": 5,
+              "mode": "model"
+            },
+            {
+              "status": 429,
+              "httpMs": 19.93,
+              "nativeMs": null,
+              "failureCode": null,
+              "boxes": 0,
+              "mode": null
+            }
+          ]
+        },
+        {
+          "scenario": "after-burst",
+          "concurrency": 1,
+          "durationSeconds": 4.018,
+          "requests": [
+            {
+              "status": 200,
+              "httpMs": 2137.82,
+              "nativeMs": 2065.54,
+              "failureCode": null,
+              "boxes": 5,
+              "mode": "model"
+            },
+            {
+              "status": 200,
+              "httpMs": 1877.09,
+              "nativeMs": 1821.01,
+              "failureCode": null,
+              "boxes": 5,
+              "mode": "model"
+            }
+          ]
+        }
+      ],
+      "afterSamples": {
+        "cpu.max": "400000 100000",
+        "cpu.stat": "usage_usec 79105182\nuser_usec 77737032\nsystem_usec 1368149\nnice_usec 0\nnr_periods 1026\nnr_throttled 178\nthrottled_usec 40269908\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "519270400",
+        "memory.max": "2147483648",
+        "memory.peak": "602791936",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.swap.max": "0"
+      },
+      "passes": true,
+      "finalState": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0
+      }
+    }
+  ]
+}

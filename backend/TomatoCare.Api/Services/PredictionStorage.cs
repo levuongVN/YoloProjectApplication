@@ -74,7 +74,7 @@ public sealed class PredictionStorage(HttpClient client, SupabaseSettings? setti
 
     private HttpRequestMessage Request(HttpMethod method, string endpoint)
     {
-        var request = new HttpRequestMessage(method, new Uri(settings!.Url, "/storage/v1/" + endpoint));
+        var request = new HttpRequestMessage(method, new Uri(settings!.TransportUrl, "/storage/v1/" + endpoint));
         request.Headers.Add("apikey", settings.Secret);
         if (settings.Secret.StartsWith("eyJ", StringComparison.Ordinal))
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", settings.Secret);

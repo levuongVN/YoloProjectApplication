@@ -1,0 +1,19 @@
+x86_64
+Microsoft.AspNetCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007ffffe292000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007ffffe28d000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007ffffe288000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007ffffe00a000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ffffdf21000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007ffffdef3000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ffffdcde000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ffffffc6000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007ffffec2d000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007ffffec28000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007ffffec23000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ffffeb3a000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ffffe927000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ffffffc6000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007ffffe922000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007ffffe8f2000)

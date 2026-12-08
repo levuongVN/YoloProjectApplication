@@ -2,8 +2,10 @@ using Npgsql;
 
 namespace TomatoCare.Api.Infrastructure;
 
-public sealed record SupabaseSettings(Uri Url, string Issuer, string Bucket, string Secret)
+public sealed record SupabaseSettings(Uri Url, string Issuer, string Bucket, string Secret, Uri? InternalUrl = null)
 {
+    public Uri TransportUrl => InternalUrl ?? Url;
+
     public static SupabaseSettings? Load(IConfiguration config, bool development, bool postgres)
     {
         if (!postgres) return null;
@@ -11,10 +13,17 @@ public sealed record SupabaseSettings(Uri Url, string Issuer, string Bucket, str
         if (connection.NoResetOnClose || string.IsNullOrWhiteSpace(connection.Username))
             throw new InvalidOperationException("PostgreSQL requires a runtime username and pooled connection reset.");
 
-        if (!Uri.TryCreate(config["Supabase:Url"], UriKind.Absolute, out var url) ||
-            url.AbsolutePath != "/" || url.UserInfo.Length + url.Query.Length + url.Fragment.Length != 0 ||
-            (url.Scheme != "https" && !(development && url.IsLoopback && url.Scheme == "http")))
-            throw new InvalidOperationException("Supabase:Url must be the project base URL over HTTPS or local development loopback.");
+        var localTransport = config.GetValue<bool>("Supabase:AllowLocalTransport");
+        if (!TryBaseUrl(config["Supabase:Url"], out var url) ||
+            url!.Scheme != "https" && !((development || localTransport) && url.IsLoopback && url.Scheme == "http"))
+            throw new InvalidOperationException("Supabase:Url must be the project base HTTPS URL or an explicitly enabled local loopback URL.");
+
+        Uri? internalUrl = null;
+        if (config["Supabase:InternalUrl"] is { Length: > 0 } internalSetting &&
+            (!localTransport || !url.IsLoopback || url.Scheme != "http" ||
+             !TryBaseUrl(internalSetting, out internalUrl) || internalUrl!.Scheme != "http" ||
+             internalUrl.Host != "host.docker.internal" || internalUrl.Port != url.Port))
+            throw new InvalidOperationException("Supabase:InternalUrl is available only for explicit local Docker transport on the same Supabase port.");
 
         var issuer = url.GetLeftPart(UriPartial.Authority) + "/auth/v1";
         if (config["Supabase:JwtIssuer"] is { Length: > 0 } configured && configured.TrimEnd('/') != issuer)
@@ -26,8 +35,12 @@ public sealed record SupabaseSettings(Uri Url, string Issuer, string Bucket, str
         if (string.IsNullOrWhiteSpace(key) || !(key.StartsWith("sb_secret_", StringComparison.Ordinal) ||
             development && url.IsLoopback && key.StartsWith("eyJ", StringComparison.Ordinal)))
             throw new InvalidOperationException("Configure a server-only Supabase secret key.");
-        return new(url, issuer, bucket, key);
+        return new(url, issuer, bucket, key, internalUrl);
     }
+
+    private static bool TryBaseUrl(string? value, out Uri? url) =>
+        Uri.TryCreate(value, UriKind.Absolute, out url) &&
+        url.AbsolutePath == "/" && url.UserInfo.Length + url.Query.Length + url.Fragment.Length == 0;
 
     public static async Task VerifyRuntimeAsync(string connectionString)
     {

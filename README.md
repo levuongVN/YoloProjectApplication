@@ -103,3 +103,15 @@ Có thể thử nhanh bằng ba ảnh chụp JPEG và một bản làm mờ tron
 - Chưa có `best.pt`; không có suy luận AI thật.
 - Nội dung bệnh ở giao diện là dữ liệu minh họa được đánh dấu và cần được chuyên gia/nguồn đáng tin cậy duyệt trước production.
 
+
+## Chạy bản Docker song song
+
+Sao chép `.env.docker.example` thành `.env.docker.local`, điền cấu hình Supabase và chuẩn bị model theo [hướng dẫn Docker](docs/DOCKER_GUIDE.md). Docker chạy tại [localhost:5196](http://127.0.0.1:5196) theo cấu hình mặc định.
+
+```sh
+sh scripts/docker-app.sh start
+sh scripts/verify-docker.sh http://127.0.0.1:5196
+sh scripts/docker-app.sh stop
+```
+
+[Xác minh Phase 7.2](docs/PHASE_7_2.md) · [Hiệu năng Linux](docs/LINUX_PERFORMANCE_REPORT.md) · [Chuẩn bị triển khai](docs/DEPLOYMENT_PREPARATION.md)

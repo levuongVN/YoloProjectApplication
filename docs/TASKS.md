@@ -102,3 +102,12 @@
 - [x] Closeout cross-browser, security regression và đo lại ONNX/API.
 - [x] Đối chiếu benchmark và parity 12C từ output notebook, 45/45 box trên 16 ảnh Validation.
 - [x] AI-04 xác minh được fingerprint toàn bộ Clean Retrain từ metadata khôi phục. Hồ sơ gốc vẫn chưa tìm được. [Bàn giao Phase 7.1](PHASE_7_1.md)
+
+## Phase 7.2 · Docker và runtime Linux
+
+- [x] Build Frontend production và Backend Release cho ARM64 và AMD64.
+- [x] Xác minh ONNX ARM64, AMD64 giả lập, benchmark cgroup và theo dõi lỗi artifact.
+- [x] Kiểm tra Auth, PostgreSQL, private Storage, RLS và receipt qua reverse proxy.
+- [ ] Chạy validation tải trên CPU native của hosting dự kiến trong bước chuẩn bị triển khai.
+
+[Báo cáo Phase 7.2](PHASE_7_2.md) · [Checklist Phase 7.3](DEPLOYMENT_PREPARATION.md)

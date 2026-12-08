@@ -1,0 +1,21 @@
+{
+  "user": "nginx",
+  "readOnly": true,
+  "privileged": false,
+  "capsDropped": [
+    "ALL"
+  ],
+  "securityOpt": [
+    "no-new-privileges:true"
+  ],
+  "pidLimit": 128,
+  "published": {
+    "8080/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "5196"
+      }
+    ]
+  },
+  "mounts": []
+}

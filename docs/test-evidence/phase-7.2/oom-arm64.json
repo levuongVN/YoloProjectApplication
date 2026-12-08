@@ -1,0 +1,35 @@
+{
+  "image": "tomatocare-backend:phase72-arm64",
+  "platform": "linux/arm64",
+  "artifactSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "sampleSha256": "90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e",
+  "concurrency": 1,
+  "runs": [
+    {
+      "configuration": "F",
+      "requestedCpus": 1,
+      "requestedRam": "256m",
+      "platform": "linux/arm64",
+      "limits": {
+        "nanoCpus": 1000000000,
+        "memory": 268435456,
+        "memorySwap": 268435456
+      },
+      "starting": {
+        "cpu.max": "100000 100000",
+        "cpu.stat": "usage_usec 192501\nuser_usec 120566\nsystem_usec 71934\nnice_usec 0\nnr_periods 3\nnr_throttled 1\nthrottled_usec 203\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "51367936",
+        "memory.max": "268435456",
+        "memory.peak": "181735424",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.swap.max": "0"
+      },
+      "finalState": {
+        "Status": "exited",
+        "OOMKilled": true,
+        "ExitCode": 137
+      },
+      "passes": false
+    }
+  ]
+}

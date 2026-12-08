@@ -1,0 +1,93 @@
+name: tomatocare
+
+services:
+  frontend:
+    image: tomatocare-frontend:${TOMATOCARE_IMAGE_TAG:-local}
+    platform: ${TOMATOCARE_PLATFORM:-linux/arm64}
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:?Set VITE_SUPABASE_URL}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:?Set VITE_SUPABASE_PUBLISHABLE_KEY}
+    ports:
+      - "127.0.0.1:${TOMATOCARE_DOCKER_PORT:-5196}:8080"
+    networks:
+      app:
+        ipv4_address: 172.31.72.10
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/healthz]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    depends_on:
+      backend:
+        condition: service_started
+    restart: "on-failure:3"
+
+  backend:
+    image: tomatocare-backend:${TOMATOCARE_IMAGE_TAG:-local}
+    platform: ${TOMATOCARE_PLATFORM:-linux/arm64}
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Database__Mode: postgres
+      AllowedHosts: "${AllowedHosts:-localhost;127.0.0.1}"
+      ConnectionStrings__DefaultConnection: ${ConnectionStrings__DefaultConnection:?Set the restricted runtime database connection}
+      Supabase__Url: ${VITE_SUPABASE_URL:?Set VITE_SUPABASE_URL}
+      Supabase__SecretKey: ${Supabase__SecretKey:?Set the backend-only secret}
+      Supabase__AllowLocalTransport: ${Supabase__AllowLocalTransport:-false}
+      Supabase__InternalUrl: ${Supabase__InternalUrl:-}
+      Prediction__Mode: onnx
+      Prediction__ModelPath: /models/YOLO26-M_FP32.onnx
+      Prediction__MaxConcurrentInference: ${Prediction__MaxConcurrentInference:-1}
+      Prediction__TimeoutSeconds: ${Prediction__TimeoutSeconds:-15}
+      DataProtection__KeysPath: /var/lib/tomatocare/keys
+      ReverseProxy__KnownProxy: 172.31.72.10
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - type: bind
+        source: ${TOMATOCARE_MODEL_FILE:-./backend/models/YOLO26-M_FP32.onnx}
+        target: /models/YOLO26-M_FP32.onnx
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: volume
+        source: protection-keys
+        target: /var/lib/tomatocare/keys
+    networks: [app]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    cpus: ${TOMATOCARE_BACKEND_CPUS:-2}
+    mem_limit: ${TOMATOCARE_BACKEND_MEMORY:-2g}
+    memswap_limit: ${TOMATOCARE_BACKEND_MEMORY:-2g}
+    stop_grace_period: 40s
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:8080/api/health/ready]
+      interval: 10s
+      timeout: 3s
+      start_period: 60s
+      retries: 3
+    restart: "on-failure:3"
+
+networks:
+  app:
+    ipam:
+      config:
+        - subnet: 172.31.72.0/24
+
+volumes:
+  protection-keys:

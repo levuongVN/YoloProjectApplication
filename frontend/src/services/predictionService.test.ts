@@ -32,6 +32,8 @@ afterEach(() => {
 describe("frontend configuration", () => {
   it("uses defaults and validates overrides", () => {
     expect(parseEnvironment({})).toEqual({ apiUrl: "http://localhost:5080/api", maxUploadMb: 5, mode: "api", supabase: null });
+    expect(parseEnvironment({ VITE_API_URL: "/api", PROD: true }).apiUrl).toBe("/api");
+    expect(() => parseEnvironment({ VITE_API_URL: "//another.example/api" })).toThrow();
     expect(parseEnvironment({ VITE_PREDICTION_MODE: "mock" }).mode).toBe("mock");
     expect(() => parseEnvironment({ VITE_PREDICTION_MODE: "mock", PROD: true })).toThrow("mô phỏng");
     expect(parseEnvironment({ VITE_API_URL: "https://api.example.test/api/", VITE_MAX_UPLOAD_MB: "2.5", VITE_PREDICTION_MODE: "api" }))

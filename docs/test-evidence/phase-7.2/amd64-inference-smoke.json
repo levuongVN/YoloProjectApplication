@@ -1,0 +1,48 @@
+{
+  "architecture": "linux/amd64 on Apple M1 (emulated)",
+  "image": "sample_003999.jpg",
+  "imageSha256": "90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e",
+  "model": {
+    "name": "YOLO26-M",
+    "version": "fp32-500087cc5768",
+    "taskType": "detection"
+  },
+  "boxCount": 5,
+  "pairs": [
+    {
+      "classId": 2,
+      "referenceIndex": 0,
+      "dotnetIndex": 0,
+      "iou": 0.9999993275546891,
+      "confidenceAbsoluteDifference": 3.2385253367905875e-09
+    },
+    {
+      "classId": 6,
+      "referenceIndex": 1,
+      "dotnetIndex": 1,
+      "iou": 0.9999998382867485,
+      "confidenceAbsoluteDifference": 6.433334354127851e-08
+    },
+    {
+      "classId": 4,
+      "referenceIndex": 2,
+      "dotnetIndex": 2,
+      "iou": 0.9999998706184912,
+      "confidenceAbsoluteDifference": 3.2650756542906834e-09
+    },
+    {
+      "classId": 7,
+      "referenceIndex": 3,
+      "dotnetIndex": 3,
+      "iou": 0.9999996509226898,
+      "confidenceAbsoluteDifference": 1.2167694096731907e-07
+    },
+    {
+      "classId": 1,
+      "referenceIndex": 4,
+      "dotnetIndex": 4,
+      "iou": 0.9999989732745226,
+      "confidenceAbsoluteDifference": 2.4015472410710004e-07
+    }
+  ]
+}

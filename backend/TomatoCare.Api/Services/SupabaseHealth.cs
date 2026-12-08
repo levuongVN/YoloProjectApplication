@@ -51,7 +51,7 @@ public sealed class SupabaseHealth(HttpClient client, TimeProvider clock, Supaba
         if (settings is null) return Task.FromResult(ServiceCheck.NotChecked);
         return ServiceCheck.MeasureAsync(clock, service, async token =>
         {
-            using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(settings.Url, path));
+            using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(settings.TransportUrl, path));
             request.Headers.Add("apikey", settings.Secret);
             if (settings.Secret.StartsWith("eyJ", StringComparison.Ordinal))
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", settings.Secret);

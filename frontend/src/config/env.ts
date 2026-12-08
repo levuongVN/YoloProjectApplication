@@ -14,9 +14,14 @@ export function parseEnvironment(values: Record<string, unknown>) {
     throw new Error("VITE_MAX_UPLOAD_MB phải lớn hơn 0 và tối đa 5.");
   }
 
-  const apiUrl = new URL(String(values.VITE_API_URL ?? defaults.apiUrl));
-  if (!["http:", "https:"].includes(apiUrl.protocol) || apiUrl.username || apiUrl.password || apiUrl.search || apiUrl.hash) {
-    throw new Error("VITE_API_URL phải là URL HTTP(S) hợp lệ, không kèm thông tin đăng nhập, query hoặc fragment.");
+  const configuredApiUrl = String(values.VITE_API_URL ?? defaults.apiUrl);
+  let apiUrl = "/api";
+  if (configuredApiUrl !== "/api") {
+    const url = new URL(configuredApiUrl);
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
+      throw new Error("VITE_API_URL phải là /api hoặc URL HTTP(S) hợp lệ, không kèm thông tin đăng nhập, query hoặc fragment.");
+    }
+    apiUrl = url.href.replace(/\/+$/, "");
   }
   const supabaseUrl = String(values.VITE_SUPABASE_URL ?? "").trim();
   const publishableKey = String(values.VITE_SUPABASE_PUBLISHABLE_KEY ?? "").trim();
@@ -32,7 +37,7 @@ export function parseEnvironment(values: Record<string, unknown>) {
       throw new Error("Supabase yêu cầu URL dự án và publishable key công khai hợp lệ.");
     }
   }
-  return { mode, maxUploadMb, apiUrl: apiUrl.href.replace(/\/+$/, ""),
+  return { mode, maxUploadMb, apiUrl,
     supabase: supabaseUrl && mode === "api" ? { url: supabaseUrl, publishableKey } : null };
 }
 

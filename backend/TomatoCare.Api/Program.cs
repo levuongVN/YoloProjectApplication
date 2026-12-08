@@ -2,6 +2,7 @@ using System.Net;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -38,6 +39,27 @@ builder.Services.AddDbContext<TomatoCareDb>((services, options) =>
 builder.Services.AddScoped<DiseaseCatalog>();
 var protection = builder.Services.AddDataProtection().SetApplicationName("TomatoCare.Api");
 if (!postgres) protection.UseEphemeralDataProtectionProvider();
+else if (builder.Configuration["DataProtection:KeysPath"] is { Length: > 0 } keysPath)
+{
+    if (!Path.IsPathFullyQualified(keysPath))
+        throw new InvalidOperationException("DataProtection:KeysPath must be an absolute directory path.");
+    protection.PersistKeysToFileSystem(Directory.CreateDirectory(keysPath));
+}
+var proxyAddress = builder.Configuration["ReverseProxy:KnownProxy"];
+if (!string.IsNullOrEmpty(proxyAddress))
+{
+    if (!IPAddress.TryParse(proxyAddress, out var proxy))
+        throw new InvalidOperationException("ReverseProxy:KnownProxy must be a single IP address.");
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        options.KnownIPNetworks.Clear();
+        options.KnownProxies.Clear();
+        options.KnownProxies.Add(proxy);
+        options.ForwardLimit = 1;
+        options.RequireHeaderSymmetry = true;
+    });
+}
 builder.Services.AddSingleton<PredictionReceipts>();
 builder.Services.AddScoped<SavedPredictions>();
 builder.Services.AddHttpClient<PredictionStorage>(client => client.Timeout = TimeSpan.FromSeconds(10))
@@ -103,6 +125,7 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+if (!string.IsNullOrEmpty(proxyAddress)) app.UseForwardedHeaders();
 var onnx = app.Services.GetRequiredService<IPredictionService>() as OnnxPredictionService;
 app.Use(async (context, next) =>
 {
@@ -133,6 +156,13 @@ if (development)
 
 app.MapGet("/api/health", () => TypedResults.Ok(onnx?.Health ??
     new PredictionHealth("ok", "mock", false, false, null, null))).WithTags("Health");
+app.MapGet("/api/health/live", () => TypedResults.Ok(new { status = "ok" })).WithTags("Health");
+app.MapGet("/api/health/ready", () =>
+{
+    var health = onnx?.Health ?? new PredictionHealth("ok", "mock", false, false, null, null);
+    var ready = health is { PredictionMode: "onnx", ModelLoaded: true, ModelReady: true };
+    return Results.Json(health, statusCode: ready ? StatusCodes.Status200OK : StatusCodes.Status503ServiceUnavailable);
+}).WithTags("Health");
 app.MapControllers();
 app.Run();
 

@@ -86,3 +86,10 @@ Các danh sách phân trang trả `{ items, page, pageSize, total }` với `page
 ## Timeout Storage closeout
 
 Các request HTTP của backend tới private Storage có thời hạn 10 giây. Timeout hoặc lỗi kết nối trả 503 ở luồng lưu, xóa hoặc tạo signed URL. Retry vẫn dùng receipt và trạng thái pending/deleting đã ghi trong PostgreSQL.
+
+## Health container
+
+- `GET /api/health/live` trả HTTP 200 khi process API phục vụ request.
+- `GET /api/health/ready` trả HTTP 200 lúc ONNX warm-up thành công. HTTP 503 biểu thị model chưa sẵn sàng, kèm thông tin health và `failureCode` nếu có.
+- `GET /api/health` tiếp tục trả schema health đã dùng ở Phase 7.1.
+- Trong Docker, browser gọi API cùng origin. Nginx đáp ứng `GET /healthz` riêng cho proxy.

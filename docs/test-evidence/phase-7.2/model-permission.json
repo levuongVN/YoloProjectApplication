@@ -1,0 +1,15 @@
+{
+  "statusCode": 503,
+  "health": {
+    "status": "ok",
+    "predictionMode": "onnx",
+    "modelLoaded": false,
+    "modelReady": false,
+    "model": {
+      "name": "YOLO26-M",
+      "version": "fp32-500087cc5768",
+      "taskType": "detection"
+    },
+    "failureCode": "model_unreadable"
+  }
+}

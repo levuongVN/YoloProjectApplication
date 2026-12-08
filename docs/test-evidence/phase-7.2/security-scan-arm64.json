@@ -1,0 +1,88 @@
+{
+  "tool": "Trivy 0.77.0",
+  "scanner": "vuln",
+  "source": "Docker local image",
+  "images": [
+    {
+      "image": "tomatocare-backend:phase72-arm64",
+      "imageId": "sha256:ca4b8949e2f365fe87de1fc8e70cb26e3a37c0361d13888ac7e81b838a49e93c",
+      "os": {
+        "Family": "ubuntu",
+        "Name": "24.04"
+      },
+      "scannedAt": "2026-12-08T08:52:01+07:00",
+      "severityCounts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 60,
+        "LOW": 5,
+        "UNKNOWN": 0
+      },
+      "scannedTargets": [
+        {
+          "class": "os-pkgs",
+          "type": "ubuntu"
+        },
+        {
+          "class": "lang-pkgs",
+          "type": "dotnet-core"
+        },
+        {
+          "class": "lang-pkgs",
+          "type": "dotnet-core"
+        },
+        {
+          "class": "lang-pkgs",
+          "type": "dotnet-core"
+        }
+      ],
+      "highOrCritical": []
+    },
+    {
+      "image": "tomatocare-frontend:phase72-arm64",
+      "imageId": "sha256:bb10b9902bd667c72f57074c7ce82b054bf8f23e56e431ba7044152248104479",
+      "os": {
+        "Family": "alpine",
+        "Name": "3.24.4"
+      },
+      "scannedAt": "2026-12-08T08:56:34+07:00",
+      "severityCounts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "scannedTargets": [
+        {
+          "class": "os-pkgs",
+          "type": "alpine"
+        }
+      ],
+      "highOrCritical": []
+    }
+  ],
+  "supersededDebianFrontend": {
+    "image": "tomatocare-frontend:phase72-arm64",
+    "imageId": "sha256:6c8d3139548b04aceddd77ec9025e2cc24fd909521b6c9f0d27394dc3acedfe9",
+    "os": {
+      "Family": "debian",
+      "Name": "12.12"
+    },
+    "scannedAt": "2026-12-08T08:52:45+07:00",
+    "severityCounts": {
+      "CRITICAL": 11,
+      "HIGH": 172,
+      "MEDIUM": 292,
+      "LOW": 252,
+      "UNKNOWN": 38
+    },
+    "scannedTargets": [
+      {
+        "class": "os-pkgs",
+        "type": "debian"
+      }
+    ],
+    "highOrCritical": []
+  }
+}

@@ -76,3 +76,7 @@ Phân quyền quản trị đến từ profile và policy Backend. Dashboard tá
 - Public health giữ hợp đồng liveness/readiness ONNX. Kết nối phụ thuộc chi tiết được kiểm tra sau policy Admin, qua các thao tác đọc có timeout, để giới hạn thông tin lộ ra ngoài và tránh thay đổi Auth/Storage.
 - Registry truy xuất bản ghi chính thức theo định danh artifact. `isActive` mô tả metadata đăng ký. Readiness và model đang chạy đến từ phiên inference.
 - Benchmark SQL dùng bảng tạm để giữ dữ liệu người dùng độc lập với tải tổng hợp. Việc tạo index về sau dựa trên query plan và dữ liệu đo. [Kết quả](PERFORMANCE_BASELINE.md)
+
+## ADR-018 · Nginx cùng origin và artifact gắn lúc chạy
+
+Hai Docker image tách build khỏi runtime. Nginx phục vụ SPA và proxy API cùng origin, ASP.NET Core chạy inference trong process. Artifact được cung cấp qua bind mount read-only để kiểm soát checksum và phân phối độc lập với image. Key ring giữ trong named volume với application name ổn định để process mới tiếp tục mở receipt hợp lệ.

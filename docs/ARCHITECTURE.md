@@ -61,3 +61,7 @@ React tải riêng module `/admin` với nested routes. API xác minh role `admi
 ## Kiểm tra trạng thái và frontend Phase 7.1
 
 Public `/api/health` báo liveness và readiness ONNX từ phiên đã warm-up. Chi tiết `/api/admin/system` được kiểm tra quyền theo profile DB rồi chạy các probe có thời hạn cho DB, Supabase Auth và metadata bucket private. Admin shell và Model Registry dùng projection nhẹ `probe=false`; trang System Status chạy probe thật. Registry lấy bản ghi chính thức theo tên và phiên bản của artifact. Route Dashboard tải Recharts riêng, còn tính năng animation được nạp động. [Báo cáo Phase 7.1](PHASE_7_1.md)
+
+## Docker Phase 7.2
+
+Nginx non-root phục vụ React production build và proxy `/api/` tới ASP.NET Core trên mạng Compose. Nginx publish loopback cổng 5196, Backend tiếp tục chạy ONNX trong process. Model mount chỉ đọc và Data Protection dùng volume riêng. Supabase giữ database, Auth và ảnh private. Smoke local dùng public issuer của Supabase và URL vận chuyển nội bộ chỉ khi bật cấu hình local. [Docker Guide](DOCKER_GUIDE.md)

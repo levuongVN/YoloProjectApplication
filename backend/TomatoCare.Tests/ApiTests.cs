@@ -24,6 +24,10 @@ public sealed class ApiTests
         var status = await health.Content.ReadFromJsonAsync<JsonElement>();
         Assert.Equal("mock", status.GetProperty("predictionMode").GetString());
         Assert.False(status.GetProperty("modelReady").GetBoolean());
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/health/live")).StatusCode);
+        using var ready = await client.GetAsync("/api/health/ready");
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, ready.StatusCode);
+        Assert.Equal("mock", (await ready.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("predictionMode").GetString());
         using var swagger = await client.GetAsync("/swagger/index.html");
         Assert.Equal(HttpStatusCode.OK, swagger.StatusCode);
         using var document = JsonDocument.Parse(await client.GetStringAsync("/openapi/v1.json"));
@@ -58,6 +62,10 @@ public sealed class ApiTests
             Assert.False(health.GetProperty("modelReady").GetBoolean());
             Assert.Equal(code, health.GetProperty("failureCode").GetString());
             Assert.DoesNotContain(path, health.GetRawText());
+            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/health/live")).StatusCode);
+            using var ready = await client.GetAsync("/api/health/ready");
+            Assert.Equal(HttpStatusCode.ServiceUnavailable, ready.StatusCode);
+            Assert.Equal(code, (await ready.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("failureCode").GetString());
             using var form = ImageForm(MakeImage(SKEncodedImageFormat.Png));
             using var result = await client.PostAsync("/api/predictions", form);
             Assert.Equal(HttpStatusCode.ServiceUnavailable, result.StatusCode);

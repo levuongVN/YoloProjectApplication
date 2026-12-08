@@ -1,0 +1,27 @@
+{
+  "user": "app",
+  "readOnly": true,
+  "privileged": false,
+  "capsDropped": [
+    "ALL"
+  ],
+  "securityOpt": [
+    "no-new-privileges:true"
+  ],
+  "pidLimit": 256,
+  "published": {
+    "8080/tcp": null
+  },
+  "mounts": [
+    {
+      "type": "volume",
+      "destination": "/var/lib/tomatocare/keys",
+      "rw": true
+    },
+    {
+      "type": "bind",
+      "destination": "/models/YOLO26-M_FP32.onnx",
+      "rw": false
+    }
+  ]
+}

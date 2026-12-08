@@ -47,3 +47,4 @@
 - Local defaults: frontend 5173, backend HTTP 5080 bound to localhost. Document any fallback port.
 - Keep dedicated regression evidence in the relevant phase folder. Use the locked splits for AI integration checks and record sample SHA-256. Technical image fixtures are for software regression. Use scoped synthetic or temporary data for load, storage and role tests. Mark unverified cases explicitly.
 
+- Docker production-like local runs separately on 5196 by default. Keep backend private, mount the official artifact read-only, and persist the Data Protection key ring outside the container. Follow `docs/DOCKER_GUIDE.md`.

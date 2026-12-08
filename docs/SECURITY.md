@@ -35,3 +35,7 @@ Profile do API cung cấp quyết định quyền hiển thị route. Policy Adm
 ## Rà soát Phase 7.1
 
 API bổ sung `nosniff`, `X-Frame-Options: DENY` và `Referrer-Policy: no-referrer`. Supabase Auth và Storage được probe bằng request đọc từ backend với timeout và mã lỗi an toàn. Trang Admin tải lại role khi mutation quản trị nhận 403. Review local và các hạng mục chưa kiểm chứng được ghi trong [SECURITY_AUDIT.md](SECURITY_AUDIT.md).
+
+## Container Phase 7.2
+
+Image runtime chạy non-root với filesystem chỉ đọc, capability drop và no-new-privileges. Proxy định tuyến API trong mạng riêng và thay X-Forwarded-For bằng IP kết nối thực. ASP.NET Core chỉ chấp nhận forwarded headers từ IP proxy được cấu hình. Supabase Secret Key và DSN chỉ đưa vào lúc chạy Backend. Artifact model mount chỉ đọc. Key ring dùng volume bền vững, file mode 600, container UID 1654. Bản local cần quyền truy cập host được kiểm soát vì XML key chưa mã hóa ở tầng ứng dụng. [Hướng dẫn Docker](DOCKER_GUIDE.md)
