@@ -1,0 +1,14 @@
+{
+  "commit":"c9c3a5daf19bcf3a8bd7cd55432396105b45a718",
+  "cleanWorktree":true,
+  "npmCi":"pass",
+  "lint":"pass",
+  "frontendBuild":"pass",
+  "vitest":{"passed":9},
+  "playwrightChromium":{"passed":25},
+  "dotnetLockedRestore":"pass",
+  "dotnetReleaseBuild":{"warnings":0,"errors":0},
+  "xunit":{"passed":36,"skippedOptIn":2},
+  "modelBytes":81680450,
+  "modelSha256":"500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248"
+}

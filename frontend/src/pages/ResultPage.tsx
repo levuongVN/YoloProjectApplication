@@ -10,6 +10,7 @@ import { useAuth } from "../features/auth/authContext";
 import { authConfigured } from "../features/auth/supabase";
 import { DetectionRegions } from "../features/prediction/DetectionRegions";
 import { PredictionSummary, TopPredictions } from "../features/prediction/PredictionSummary";
+import { ImageQualityNotice } from "../features/prediction/ImageQualityNotice";
 import { ResultImageViewer, ResultMetadata, type ResultImageSource } from "../features/prediction/ResultImageViewer";
 import { savePrediction, writeFeedback, type Feedback } from "../services/accountService";
 import { formatPercent } from "../lib/utils";
@@ -119,6 +120,7 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
   const mixedHealth = multipleClasses && result.detections.some((item) => item.className === "healthy");
   const summary = <>
     <PredictionSummary result={result} />
+    <ImageQualityNotice issues={live?.imageQualityIssues ?? []} />
     {multipleClasses && <p role="status" className="panel px-4 py-3 text-sm text-secondary">
       {mixedHealth ? "Ảnh có cả vùng lá khỏe và vùng có dấu hiệu bệnh hoặc sâu hại." : "Ảnh có nhiều lớp được phát hiện."} Chọn một vùng để xem kiến thức tương ứng.
     </p>}

@@ -1,0 +1,24 @@
+{
+  "runtime": "Docker Nginx and real ONNX / isolated local Supabase",
+  "model": {
+    "name": "YOLO26-M",
+    "version": "fp32-500087cc5768",
+    "taskType": "detection"
+  },
+  "inputBytes": 6712994,
+  "normalizedBytes": 408588,
+  "orientation": "EXIF 6 baked into pixels",
+  "dimensions": [
+    1706,
+    2560
+  ],
+  "normalizedSha256": "65499ed04eb0bec7a9f48241e30b3e7787987076b4dc1a21c9c455c2c58d9952",
+  "responseStatus": 200,
+  "saveStatus": 200,
+  "reportStatus": 200,
+  "privateObjectStatus": 200,
+  "boxes": 1,
+  "highestOverlayErrorPx": 0.000006349218750756336,
+  "inferenceRequests": 1,
+  "samePreviewInferenceReceiptSaveAndStorageBytes": true
+}

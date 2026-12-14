@@ -28,7 +28,12 @@ export async function predict(file: File, scenario: MockScenario, signal: AbortS
     if (reason === "model_checksum_invalid") throw new Error("Tệp model YOLO26-M không vượt qua bước kiểm tra toàn vẹn.");
     if (reason?.startsWith("model_")) throw new Error("Model nhận diện chưa sẵn sàng.");
     if (error.response?.status === 413) throw new Error("Ảnh vượt quá giới hạn của máy chủ.");
-    if (error.response?.status === 400) throw new Error("Máy chủ không đọc được ảnh đã chọn.");
+    if (error.response?.status === 400) {
+      const body = error.response.data as { errors?: { image?: unknown } } | undefined;
+      const imageError = body?.errors?.image;
+      if (Array.isArray(imageError) && typeof imageError[0] === "string") throw new Error(imageError[0]);
+      throw new Error("Máy chủ không đọc được ảnh đã chọn.");
+    }
     if (error.response?.status === 429) throw new Error("Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.");
     throw new Error("Không thể kết nối dịch vụ nhận diện. Vui lòng thử lại.");
   }

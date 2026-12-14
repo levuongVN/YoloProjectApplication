@@ -115,3 +115,7 @@ sh scripts/docker-app.sh stop
 ```
 
 [Xác minh Phase 7.2](docs/PHASE_7_2.md) · [Hiệu năng Linux](docs/LINUX_PERFORMANCE_REPORT.md) · [Chuẩn bị triển khai](docs/DEPLOYMENT_PREPARATION.md)
+
+## Checkpoint chất lượng đầu vào
+
+[Audit baseline](docs/PRE_DEPLOYMENT_AUDIT.md) · [Phase 7.2.1](docs/PHASE_7_2_1.md) · [Đo chất lượng ảnh](docs/AI_INPUT_QUALITY_REPORT.md) · [Kiểm thử ngoài phạm vi](docs/OUT_OF_DOMAIN_TEST_REPORT.md)

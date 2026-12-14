@@ -1,0 +1,1163 @@
+{
+  "chromium": {
+    "version": "159.0.8154.6",
+    "cases": [
+      {
+        "fixture": "frontend/src/assets/photos/healthy.jpg",
+        "subject": "lá cà chua khỏe, nhiều lá chồng lên nhau",
+        "issues": [],
+        "metrics": {
+          "brightness": 118.07671856268173,
+          "contrast": 51.46602442664281,
+          "laplacianVariance": 995.1994671225277
+        },
+        "width": 960,
+        "height": 643,
+        "durationMs": [
+          13.600000023841858,
+          1.5,
+          1.1999999284744263,
+          1.2000000476837158,
+          1.1999999284744263,
+          1.5,
+          1.4000000953674316,
+          1.399999976158142,
+          1.5,
+          2.600000023841858,
+          1.399999976158142,
+          1.2999999523162842
+        ]
+      },
+      {
+        "fixture": "frontend/src/assets/photos/late.jpg",
+        "subject": "lá cà chua có triệu chứng mốc sương",
+        "issues": [],
+        "metrics": {
+          "brightness": 121.71990257675233,
+          "contrast": 33.13430912537285,
+          "laplacianVariance": 390.726762840211
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          4.5,
+          1.7000000476837158,
+          1.6999999284744263,
+          1.2000000476837158,
+          1.100000023841858,
+          1.399999976158142,
+          1.5,
+          1.6999999284744263,
+          1.5,
+          1.4000000953674316,
+          1.2999999523162842,
+          1.399999976158142
+        ]
+      },
+      {
+        "fixture": "frontend/src/assets/photos/curl.jpg",
+        "subject": "cây cà chua chụp trong bối cảnh nhiều lá và nền phức tạp",
+        "issues": [],
+        "metrics": {
+          "brightness": 121.57061618652374,
+          "contrast": 54.30525179472791,
+          "laplacianVariance": 9773.679756679563
+        },
+        "width": 375,
+        "height": 500,
+        "durationMs": [
+          5.299999952316284,
+          1.600000023841858,
+          1.5,
+          1.5,
+          1.600000023841858,
+          1.5,
+          1.600000023841858,
+          1.600000023841858,
+          1.5999999046325684,
+          1.4000000953674316,
+          1.5999999046325684,
+          1.7000000476837158
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/maple.jpg",
+        "subject": "lá phong",
+        "issues": [],
+        "metrics": {
+          "brightness": 86.31103571363275,
+          "contrast": 56.75054352670207,
+          "laplacianVariance": 3172.9433051602346
+        },
+        "width": 900,
+        "height": 600,
+        "durationMs": [
+          12.5,
+          1.600000023841858,
+          1.600000023841858,
+          1.5,
+          1.899999976158142,
+          1.8000000715255737,
+          1.5,
+          1.2999999523162842,
+          1.399999976158142,
+          1.3000000715255737,
+          1.399999976158142,
+          1.2999999523162842
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/flower-fruit.jpg",
+        "subject": "hoa và quả xanh cà chua là chủ thể",
+        "issues": [],
+        "metrics": {
+          "brightness": 124.94877572339013,
+          "contrast": 51.74742126097866,
+          "laplacianVariance": 341.3907620106167
+        },
+        "width": 900,
+        "height": 760,
+        "durationMs": [
+          8.600000023841858,
+          2.399999976158142,
+          2.3000000715255737,
+          2.299999952316284,
+          2.100000023841858,
+          2.299999952316284,
+          2,
+          1.8000000715255737,
+          1.6999999284744263,
+          1.7000000476837158,
+          1.7000000476837158,
+          1.899999976158142
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/mountains.jpg",
+        "subject": "phong cảnh núi",
+        "issues": [],
+        "metrics": {
+          "brightness": 150.19747168433784,
+          "contrast": 71.4621859870696,
+          "laplacianVariance": 438.73038813937364
+        },
+        "width": 900,
+        "height": 589,
+        "durationMs": [
+          7.700000047683716,
+          1.600000023841858,
+          1.600000023841858,
+          1.5,
+          1.5999999046325684,
+          1.4000000953674316,
+          1.5,
+          1.5,
+          1.5999999046325684,
+          1.7000000476837158,
+          1.600000023841858,
+          1.399999976158142
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/coffee.jpg",
+        "subject": "tách cà phê, không có người",
+        "issues": [],
+        "metrics": {
+          "brightness": 97.94247944079166,
+          "contrast": 57.223138589403895,
+          "laplacianVariance": 872.0787764337042
+        },
+        "width": 600,
+        "height": 400,
+        "durationMs": [
+          4.700000047683716,
+          1.5,
+          1.2999999523162842,
+          1.2000000476837158,
+          1.1999999284744263,
+          1.2000000476837158,
+          1.1999999284744263,
+          1.3000000715255737,
+          1.2999999523162842,
+          1.3000000715255737,
+          1.0999999046325684,
+          1.2000000476837158
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/black.png",
+        "subject": "nền đen tổng hợp",
+        "issues": [
+          "dark",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 0,
+          "contrast": 0,
+          "laplacianVariance": 0
+        },
+        "width": 640,
+        "height": 640,
+        "durationMs": [
+          3.9000000953674316,
+          2.299999952316284,
+          2.5,
+          2.399999976158142,
+          1.8000000715255737,
+          1.899999976158142,
+          1.7999999523162842,
+          1.7000000476837158,
+          1.600000023841858,
+          1.7999999523162842,
+          1.7999999523162842,
+          1.8000000715255737
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/white.png",
+        "subject": "nền trắng tổng hợp",
+        "issues": [
+          "bright",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 254.99999999999997,
+          "contrast": 0.0000026973983046972182,
+          "laplacianVariance": 0
+        },
+        "width": 640,
+        "height": 640,
+        "durationMs": [
+          3.8000000715255737,
+          1.899999976158142,
+          2.100000023841858,
+          2.5,
+          1.7999999523162842,
+          1.8000000715255737,
+          2,
+          2.0999999046325684,
+          1.9000000953674316,
+          1.7999999523162842,
+          1.7999999523162842,
+          1.9000000953674316
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/blur.jpg",
+        "subject": "lá bị làm mờ",
+        "issues": [
+          "blur"
+        ],
+        "metrics": {
+          "brightness": 121.7849197733894,
+          "contrast": 26.92485587506566,
+          "laplacianVariance": 3.001145882625567
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          3.299999952316284,
+          1.5,
+          2,
+          1.7000000476837158,
+          1.7999999523162842,
+          1.8000000715255737,
+          1.7999999523162842,
+          1.7000000476837158,
+          1.6999999284744263,
+          1.8000000715255737,
+          1.6999999284744263,
+          1.600000023841858
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/dark.jpg",
+        "subject": "lá giảm sáng",
+        "issues": [
+          "dark",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 26.012888486842147,
+          "contrast": 7.256557635782116,
+          "laplacianVariance": 21.634279663767014
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          3.5999999046325684,
+          1.9000000953674316,
+          1.7999999523162842,
+          1.7000000476837158,
+          1.6999999284744263,
+          1.3000000715255737,
+          1.1999999284744263,
+          1.2000000476837158,
+          1.1999999284744263,
+          1.3000000715255737,
+          1.1999999284744263,
+          1.3000000715255737
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/bright.jpg",
+        "subject": "lá tăng sáng",
+        "issues": [
+          "bright",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 249.6256988760922,
+          "contrast": 8.736483757211948,
+          "laplacianVariance": 102.2639680824904
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          3.299999952316284,
+          1.3000000715255737,
+          1.1999999284744263,
+          1.2000000476837158,
+          1.1999999284744263,
+          1.2000000476837158,
+          1.2000000476837158,
+          1.0999999046325684,
+          1.2000000476837158,
+          1.100000023841858,
+          1.2999999523162842,
+          1.100000023841858
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/flat.jpg",
+        "subject": "lá ít tương phản",
+        "issues": [
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 117.85645236201911,
+          "contrast": 4.901351012407014,
+          "laplacianVariance": 10.9367217548854
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          3.100000023841858,
+          1.600000023841858,
+          1.7999999523162842,
+          1.7000000476837158,
+          1.7999999523162842,
+          1.2000000476837158,
+          1.2999999523162842,
+          1.2000000476837158,
+          1.0999999046325684,
+          1.2000000476837158,
+          1.2000000476837158,
+          1.0999999046325684
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/low-resolution.jpg",
+        "subject": "lá thu nhỏ",
+        "issues": [
+          "resolution"
+        ],
+        "metrics": {
+          "brightness": 122.17486086448545,
+          "contrast": 32.9273085541831,
+          "laplacianVariance": 556.0059450869393
+        },
+        "width": 160,
+        "height": 107,
+        "durationMs": [
+          0.7000000476837158,
+          0.5,
+          0.2999999523162842,
+          0.3999999761581421,
+          0.40000009536743164,
+          0.3999999761581421,
+          0.5,
+          0.2999999523162842,
+          0.3999999761581421,
+          0.40000009536743164,
+          0.2999999523162842,
+          0.3999999761581421
+        ]
+      }
+    ]
+  },
+  "firefox": {
+    "version": "159.0",
+    "cases": [
+      {
+        "fixture": "frontend/src/assets/photos/healthy.jpg",
+        "subject": "lá cà chua khỏe, nhiều lá chồng lên nhau",
+        "issues": [],
+        "metrics": {
+          "brightness": 118.03117403600086,
+          "contrast": 51.83049180724687,
+          "laplacianVariance": 1417.5457264715537
+        },
+        "width": 960,
+        "height": 643,
+        "durationMs": [
+          8,
+          5,
+          2,
+          1,
+          3,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "fixture": "frontend/src/assets/photos/late.jpg",
+        "subject": "lá cà chua có triệu chứng mốc sương",
+        "issues": [],
+        "metrics": {
+          "brightness": 121.7406485105971,
+          "contrast": 33.394349433458885,
+          "laplacianVariance": 648.4509261542083
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "fixture": "frontend/src/assets/photos/curl.jpg",
+        "subject": "cây cà chua chụp trong bối cảnh nhiều lá và nền phức tạp",
+        "issues": [],
+        "metrics": {
+          "brightness": 121.57061618652374,
+          "contrast": 54.30525179472791,
+          "laplacianVariance": 9773.679756679563
+        },
+        "width": 375,
+        "height": 500,
+        "durationMs": [
+          2,
+          1,
+          1,
+          2,
+          1,
+          3,
+          1,
+          1,
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/maple.jpg",
+        "subject": "lá phong",
+        "issues": [],
+        "metrics": {
+          "brightness": 86.64936565241268,
+          "contrast": 58.09616753148661,
+          "laplacianVariance": 6272.896950349896
+        },
+        "width": 900,
+        "height": 600,
+        "durationMs": [
+          2,
+          1,
+          0,
+          1,
+          9,
+          2,
+          1,
+          4,
+          1,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/flower-fruit.jpg",
+        "subject": "hoa và quả xanh cà chua là chủ thể",
+        "issues": [],
+        "metrics": {
+          "brightness": 125.3281208875991,
+          "contrast": 51.94549572407378,
+          "laplacianVariance": 519.2851173997434
+        },
+        "width": 900,
+        "height": 760,
+        "durationMs": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/mountains.jpg",
+        "subject": "phong cảnh núi",
+        "issues": [],
+        "metrics": {
+          "brightness": 150.21831246279922,
+          "contrast": 71.63959988467762,
+          "laplacianVariance": 819.1581270311005
+        },
+        "width": 900,
+        "height": 589,
+        "durationMs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/coffee.jpg",
+        "subject": "tách cà phê, không có người",
+        "issues": [],
+        "metrics": {
+          "brightness": 98.32356549251003,
+          "contrast": 58.186048588657336,
+          "laplacianVariance": 3021.066949424476
+        },
+        "width": 600,
+        "height": 400,
+        "durationMs": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/black.png",
+        "subject": "nền đen tổng hợp",
+        "issues": [
+          "dark",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 0,
+          "contrast": 0,
+          "laplacianVariance": 0
+        },
+        "width": 640,
+        "height": 640,
+        "durationMs": [
+          4,
+          3,
+          1,
+          3,
+          3,
+          1,
+          2,
+          3,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/white.png",
+        "subject": "nền trắng tổng hợp",
+        "issues": [
+          "bright",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 254.99999999999997,
+          "contrast": 0.0000026973983046972182,
+          "laplacianVariance": 0
+        },
+        "width": 640,
+        "height": 640,
+        "durationMs": [
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/blur.jpg",
+        "subject": "lá bị làm mờ",
+        "issues": [
+          "blur"
+        ],
+        "metrics": {
+          "brightness": 121.85750437682441,
+          "contrast": 26.91418787353341,
+          "laplacianVariance": 3.303294903999074
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/dark.jpg",
+        "subject": "lá giảm sáng",
+        "issues": [
+          "dark",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 26.079675621345405,
+          "contrast": 7.308711839840505,
+          "laplacianVariance": 33.774272330123985
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          6,
+          1,
+          1,
+          7,
+          1,
+          0
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/bright.jpg",
+        "subject": "lá tăng sáng",
+        "issues": [
+          "bright",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 249.66517342379134,
+          "contrast": 8.999380991926502,
+          "laplacianVariance": 163.48302616243575
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          6,
+          2,
+          1,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/flat.jpg",
+        "subject": "lá ít tương phản",
+        "issues": [
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 117.92296562042507,
+          "contrast": 4.943697106270808,
+          "laplacianVariance": 16.546550328601835
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          2,
+          5
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/low-resolution.jpg",
+        "subject": "lá thu nhỏ",
+        "issues": [
+          "resolution"
+        ],
+        "metrics": {
+          "brightness": 122.17486086448545,
+          "contrast": 32.9273085541831,
+          "laplacianVariance": 556.0059450869393
+        },
+        "width": 160,
+        "height": 107,
+        "durationMs": [
+          0,
+          1,
+          4,
+          1,
+          0,
+          1,
+          1,
+          0,
+          2,
+          0,
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  "webkit": {
+    "version": "27.2",
+    "cases": [
+      {
+        "fixture": "frontend/src/assets/photos/healthy.jpg",
+        "subject": "lá cà chua khỏe, nhiều lá chồng lên nhau",
+        "issues": [],
+        "metrics": {
+          "brightness": 118.09960680281254,
+          "contrast": 51.868803841988395,
+          "laplacianVariance": 1471.3440833342304
+        },
+        "width": 960,
+        "height": 643,
+        "durationMs": [
+          882,
+          3,
+          4,
+          3,
+          5,
+          6,
+          8,
+          4,
+          3,
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "fixture": "frontend/src/assets/photos/late.jpg",
+        "subject": "lá cà chua có triệu chứng mốc sương",
+        "issues": [],
+        "metrics": {
+          "brightness": 121.81047008406226,
+          "contrast": 33.426915678558025,
+          "laplacianVariance": 685.7420470213433
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          82,
+          2,
+          2,
+          1,
+          4,
+          2,
+          3,
+          4,
+          3,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "fixture": "frontend/src/assets/photos/curl.jpg",
+        "subject": "cây cà chua chụp trong bối cảnh nhiều lá và nền phức tạp",
+        "issues": [],
+        "metrics": {
+          "brightness": 121.67542949218593,
+          "contrast": 54.98863350114741,
+          "laplacianVariance": 11329.905902418868
+        },
+        "width": 375,
+        "height": 500,
+        "durationMs": [
+          37,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/maple.jpg",
+        "subject": "lá phong",
+        "issues": [],
+        "metrics": {
+          "brightness": 86.83235036092901,
+          "contrast": 58.32068990079495,
+          "laplacianVariance": 6723.5584225032835
+        },
+        "width": 900,
+        "height": 600,
+        "durationMs": [
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/flower-fruit.jpg",
+        "subject": "hoa và quả xanh cà chua là chủ thể",
+        "issues": [],
+        "metrics": {
+          "brightness": 125.4417362594178,
+          "contrast": 51.95974403126601,
+          "laplacianVariance": 543.0887158875463
+        },
+        "width": 900,
+        "height": 760,
+        "durationMs": [
+          3,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/mountains.jpg",
+        "subject": "phong cảnh núi",
+        "issues": [],
+        "metrics": {
+          "brightness": 150.301931352316,
+          "contrast": 71.60032387022291,
+          "laplacianVariance": 876.7151036299001
+        },
+        "width": 900,
+        "height": 589,
+        "durationMs": [
+          3,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          12
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/coffee.jpg",
+        "subject": "tách cà phê, không có người",
+        "issues": [],
+        "metrics": {
+          "brightness": 98.52393101699757,
+          "contrast": 58.30613906438432,
+          "laplacianVariance": 3330.395197600369
+        },
+        "width": 600,
+        "height": 400,
+        "durationMs": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/black.png",
+        "subject": "nền đen tổng hợp",
+        "issues": [
+          "dark",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 0,
+          "contrast": 0,
+          "laplacianVariance": 0
+        },
+        "width": 640,
+        "height": 640,
+        "durationMs": [
+          3,
+          2,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/white.png",
+        "subject": "nền trắng tổng hợp",
+        "issues": [
+          "bright",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 254.99999999999997,
+          "contrast": 0.0000026973983046972182,
+          "laplacianVariance": 0
+        },
+        "width": 640,
+        "height": 640,
+        "durationMs": [
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/blur.jpg",
+        "subject": "lá bị làm mờ",
+        "issues": [
+          "blur"
+        ],
+        "metrics": {
+          "brightness": 121.89809483735213,
+          "contrast": 26.91550223310839,
+          "laplacianVariance": 3.4700192445362186
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          8,
+          7,
+          5,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/dark.jpg",
+        "subject": "lá giảm sáng",
+        "issues": [
+          "dark",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 26.127804299159543,
+          "contrast": 7.326748390350246,
+          "laplacianVariance": 35.3997668411378
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          2,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/bright.jpg",
+        "subject": "lá tăng sáng",
+        "issues": [
+          "bright",
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 249.68389093567,
+          "contrast": 9.016017513229905,
+          "laplacianVariance": 174.01154041914901
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          2,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/flat.jpg",
+        "subject": "lá ít tương phản",
+        "issues": [
+          "contrast"
+        ],
+        "metrics": {
+          "brightness": 117.96455158076819,
+          "contrast": 4.957913574681699,
+          "laplacianVariance": 16.936975062971605
+        },
+        "width": 960,
+        "height": 640,
+        "durationMs": [
+          3,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "fixture": "docs/test-evidence/phase-7.2.1/fixtures/low-resolution.jpg",
+        "subject": "lá thu nhỏ",
+        "issues": [
+          "resolution"
+        ],
+        "metrics": {
+          "brightness": 122.1675399766354,
+          "contrast": 32.91851680552254,
+          "laplacianVariance": 555.8317898333743
+        },
+        "width": 160,
+        "height": 107,
+        "durationMs": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          5,
+          20,
+          11
+        ]
+      }
+    ]
+  }
+}

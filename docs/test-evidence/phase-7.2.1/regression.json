@@ -1,0 +1,26 @@
+{
+  "baseline": "c9c3a5daf19bcf3a8bd7cd55432396105b45a718",
+  "frontend": {
+    "lint": "pass",
+    "build": "pass",
+    "vitest": {"passed": 13, "failed": 0},
+    "playwrightChromium": {"passed": 31, "failed": 0},
+    "focusedCrossEngine": {"chromium": 6, "firefox": 6, "webkit": 6, "failed": 0},
+    "androidPhysical": "NOT TESTED",
+    "iphonePhysical": "NOT TESTED",
+    "detectChunkGzipKB": {"before": 4.56, "after": 6.70}
+  },
+  "backend": {
+    "lockedRestoreBaseline": "pass",
+    "releaseBuild": "pass",
+    "xunit": {"passed": 36, "failed": 0, "optInSkipped": 2},
+    "apiOrSchemaMigration": false
+  },
+  "isolatedIntegration": {
+    "dockerFrontendProductionBuild": "pass",
+    "onnxReadyThroughNginx": "pass",
+    "resizedJpegReceiptAndPrivateStorage": "pass",
+    "realOnnxBrowserSmoke": "pass",
+    "outOfDomainFixtureCount": 14
+  }
+}

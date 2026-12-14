@@ -16,7 +16,7 @@ export function PredictionSummary({ result }: { result: PredictionResult }) {
       <section className="panel space-y-3 p-5 sm:p-6">
         <h2 className="text-xl font-bold">{detection ? "Chưa phát hiện vùng phù hợp" : "Không tìm thấy kết quả phù hợp"}</h2>
         <p className="text-sm leading-6 text-secondary">{detection
-          ? "Hãy chọn ảnh lá cà chua rõ nét, đủ sáng và đặt lá giữa khung hình."
+          ? "Kết quả này chưa đủ để đánh giá cây có khỏe hay không. Hãy chọn ảnh lá cà chua rõ nét, đủ sáng và đặt lá giữa khung hình."
           : "Hãy thử một ảnh khác với chiếc lá nằm giữa khung hình."}</p>
       </section>
     );

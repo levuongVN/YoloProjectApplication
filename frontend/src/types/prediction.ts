@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ImageQualityIssue } from "../features/prediction/imageQuality";
 
 const confidence = z.number().min(0).max(1);
 const candidate = z.object({ className: z.string().min(1), confidence });
@@ -47,5 +48,5 @@ export type Detection = z.infer<typeof detection>;
 export type PredictionDraft = { choice?: "yes" | "no"; note: string };
 export type PredictionSession = {
   file: File; dimensions?: { width: number; height: number }; result: PredictionResult;
-  intent?: string; owner?: string; draft?: PredictionDraft;
+  intent?: string; owner?: string; draft?: PredictionDraft; imageQualityIssues?: ImageQualityIssue[];
 };

@@ -93,3 +93,7 @@ Các request HTTP của backend tới private Storage có thời hạn 10 giây.
 - `GET /api/health/ready` trả HTTP 200 lúc ONNX warm-up thành công. HTTP 503 biểu thị model chưa sẵn sàng, kèm thông tin health và `failureCode` nếu có.
 - `GET /api/health` tiếp tục trả schema health đã dùng ở Phase 7.1.
 - Trong Docker, browser gọi API cùng origin. Nginx đáp ứng `GET /healthz` riêng cho proxy.
+
+## Chuẩn bị ảnh trên frontend Phase 7.2.1
+
+Cảnh báo chất lượng chạy trong trình duyệt và không nằm trong schema response hoặc receipt. Frontend gửi nguyên byte của ảnh hợp lệ. Với JPEG vượt giới hạn phù hợp, frontend định hướng EXIF và chuẩn hóa ảnh trước preview. Multipart predict và save dùng cùng File đã hiển thị. Backend vẫn xác thực định dạng, giới hạn byte/pixel và kiểm tra receipt hash trước khi lưu. [Kiểm thử chất lượng ảnh](AI_INPUT_QUALITY_REPORT.md)

@@ -1,0 +1,621 @@
+{
+  "model": {
+    "name": "YOLO26-M",
+    "version": "fp32-500087cc5768",
+    "taskType": "detection"
+  },
+  "modelArtifactSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "samples": [
+    {
+      "path": "frontend/src/assets/photos/healthy.jpg",
+      "subject": "lá cà chua khỏe, nhiều lá chồng lên nhau",
+      "outOfDomain": false,
+      "author": "Dwight Sipler",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Healthy_tomato_leaves_(7871755330).jpg",
+      "sha256": "f791c1ce91f7cf904c56173fda023f0225156818ea6114a26e329fe87c93c087",
+      "httpStatus": 200,
+      "size": [
+        960,
+        643
+      ],
+      "nativeInferenceMs": 2688.39,
+      "detections": [
+        {
+          "className": "healthy",
+          "confidence": 0.93852669,
+          "box": [
+            0.0499594,
+            0.370028,
+            0.3929426,
+            0.8223929
+          ],
+          "classId": 1,
+          "displayNameVi": "Lá khỏe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.91378176,
+          "box": [
+            0.5314426,
+            0.3291406,
+            0.6739277,
+            0.8182541
+          ],
+          "classId": 1,
+          "displayNameVi": "Lá khỏe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.91375339,
+          "box": [
+            0.823494,
+            0.3768283,
+            0.9530525,
+            0.7685234
+          ],
+          "classId": 1,
+          "displayNameVi": "Lá khỏe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.91271901,
+          "box": [
+            0.8060065,
+            0,
+            0.9164174,
+            0.3610317
+          ],
+          "classId": 1,
+          "displayNameVi": "Lá khỏe",
+          "category": "healthy"
+        },
+        {
+          "className": "healthy",
+          "confidence": 0.77770305,
+          "box": [
+            0.7013796,
+            0.125063,
+            0.7558006,
+            0.3611956
+          ],
+          "classId": 1,
+          "displayNameVi": "Lá khỏe",
+          "category": "healthy"
+        }
+      ],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "frontend/src/assets/photos/late.jpg",
+      "subject": "lá cà chua có triệu chứng mốc sương",
+      "outOfDomain": false,
+      "author": "Scot Nelson",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_leaf_sporulating_lesions_1_(5816170621).jpg",
+      "sha256": "d09f6eeddbe615fc5bc96e2a3769a130bcd293e2abeda42b6177026bb5401474",
+      "httpStatus": 200,
+      "size": [
+        960,
+        640
+      ],
+      "nativeInferenceMs": 2316.85,
+      "detections": [
+        {
+          "className": "healthy",
+          "confidence": 0.92869067,
+          "box": [
+            0.0070164,
+            0.5373877,
+            0.469491,
+            0.8535127
+          ],
+          "classId": 1,
+          "displayNameVi": "Lá khỏe",
+          "category": "healthy"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.6199891,
+          "box": [
+            0.1593186,
+            0.1700747,
+            0.8348184,
+            1
+          ],
+          "classId": 2,
+          "displayNameVi": "Bệnh mốc sương",
+          "category": "oomycete"
+        }
+      ],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "frontend/src/assets/photos/curl.jpg",
+      "subject": "cây cà chua chụp trong bối cảnh nhiều lá và nền phức tạp",
+      "outOfDomain": false,
+      "author": "Scot Nelson",
+      "license": "Public Domain theo trang nguồn",
+      "source": "https://www.flickr.com/photos/scotnelson/37088807083",
+      "sha256": "aca0a6fc4432e2fb8ea1a8c68fcec67314cec595f05eeb8a59d5f71b3f455a66",
+      "httpStatus": 200,
+      "size": [
+        375,
+        500
+      ],
+      "nativeInferenceMs": 2193.85,
+      "detections": [
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.89338553,
+          "box": [
+            0.4205751,
+            0.5290823,
+            0.4748252,
+            0.5801469
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.82422853,
+          "box": [
+            0.07209,
+            0.6944439,
+            0.1595942,
+            0.7426559
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.77769518,
+          "box": [
+            0.5762885,
+            0.5738156,
+            0.6339672,
+            0.6215343
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.7690016,
+          "box": [
+            0.2067399,
+            0.7034845,
+            0.2983887,
+            0.7501238
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.73053658,
+          "box": [
+            0.2567887,
+            0.6765059,
+            0.3604457,
+            0.7161717
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.72968382,
+          "box": [
+            0.6903646,
+            0.9203539,
+            0.7693339,
+            0.9677252
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.70125598,
+          "box": [
+            0.1635375,
+            0.5042008,
+            0.2282262,
+            0.5729027
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.69025391,
+          "box": [
+            0.1146627,
+            0.8342981,
+            0.1934345,
+            0.8873404
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.65784478,
+          "box": [
+            0.1513525,
+            0.6156751,
+            0.2425667,
+            0.6546405
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.65614504,
+          "box": [
+            0.5371465,
+            0.5656028,
+            0.5838771,
+            0.5991849
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.6305052,
+          "box": [
+            0.250676,
+            0.4325749,
+            0.3255592,
+            0.4842247
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.61556733,
+          "box": [
+            0.1697485,
+            0.9550343,
+            0.2617463,
+            1
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.59551048,
+          "box": [
+            0.4958983,
+            0.7335036,
+            0.5515753,
+            0.7791154
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.57185531,
+          "box": [
+            0.5774019,
+            0.3379377,
+            0.6313983,
+            0.3689949
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.56215817,
+          "box": [
+            0.4600318,
+            0.5704576,
+            0.5136195,
+            0.620305
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.5375886,
+          "box": [
+            0.2755257,
+            0.9161674,
+            0.3602887,
+            0.9673582
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.52663994,
+          "box": [
+            0.4416227,
+            0.8823132,
+            0.5057861,
+            0.9289108
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        },
+        {
+          "className": "tomato_yellow_leaf_curl_virus",
+          "confidence": 0.51037353,
+          "box": [
+            0.6755706,
+            0.7345088,
+            0.7383751,
+            0.7934781
+          ],
+          "classId": 8,
+          "displayNameVi": "Bệnh xoăn vàng lá",
+          "category": "viral"
+        }
+      ],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "docs/test-evidence/phase-7.2.1/fixtures/maple.jpg",
+      "subject": "lá phong",
+      "outOfDomain": true,
+      "author": "Henrique Pinto",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maple_leaf_(45620667192).jpg",
+      "sha256": "18029d1a79195e1a601a97d865a3da42b7b82d50af41e6485da6ec726175194c",
+      "httpStatus": 200,
+      "size": [
+        900,
+        600
+      ],
+      "nativeInferenceMs": 3103.02,
+      "detections": [],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "docs/test-evidence/phase-7.2.1/fixtures/flower-fruit.jpg",
+      "subject": "hoa và quả xanh cà chua là chủ thể",
+      "outOfDomain": true,
+      "author": "Earth100",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tomato_flower_and_young_fruit.jpg",
+      "sha256": "e962414b4d3c212f012ea29644ad4a3d4a1836c4ff2abcffe00228da5e8e44a6",
+      "httpStatus": 200,
+      "size": [
+        900,
+        760
+      ],
+      "nativeInferenceMs": 2380.98,
+      "detections": [],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "docs/test-evidence/phase-7.2.1/fixtures/mountains.jpg",
+      "subject": "phong cảnh núi",
+      "outOfDomain": true,
+      "author": "Tác giả không rõ, Pikwizard qua Commons",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mountain_and_Landscape.jpg",
+      "sha256": "e6ed1e9d47b1d55c0be5a26ab2f15925b2af482686170109b5ca504e88b9ca76",
+      "httpStatus": 200,
+      "size": [
+        900,
+        589
+      ],
+      "nativeInferenceMs": 2592.99,
+      "detections": [],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "docs/test-evidence/phase-7.2.1/fixtures/coffee.jpg",
+      "subject": "tách cà phê, không có người",
+      "outOfDomain": true,
+      "author": "Rachel Michetti",
+      "license": "CC0",
+      "source": "https://scikit-image.org/docs/0.26.x/api/skimage.data.html#skimage.data.coffee",
+      "sha256": "952901529a5cdf33c3d31cc5058809e8e304216a206565eca8c4261fea2afd8a",
+      "httpStatus": 200,
+      "size": [
+        600,
+        400
+      ],
+      "nativeInferenceMs": 2339.05,
+      "detections": [],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "docs/test-evidence/phase-7.2.1/fixtures/black.png",
+      "subject": "nền đen tổng hợp",
+      "outOfDomain": true,
+      "author": "TomatoCare AI",
+      "license": "CC0",
+      "source": null,
+      "sha256": "68a8ac65194feaf3b3aa15ea854d89c6571ad2e39bea989503b3f557b47c27a6",
+      "httpStatus": 200,
+      "size": [
+        640,
+        640
+      ],
+      "nativeInferenceMs": 2186.73,
+      "detections": [],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "docs/test-evidence/phase-7.2.1/fixtures/white.png",
+      "subject": "nền trắng tổng hợp",
+      "outOfDomain": true,
+      "author": "TomatoCare AI",
+      "license": "CC0",
+      "source": null,
+      "sha256": "39c09c0fa3d79588381ca31a4365b8ebd87a88b54afe7bff1448fc95c153691f",
+      "httpStatus": 200,
+      "size": [
+        640,
+        640
+      ],
+      "nativeInferenceMs": 2466.27,
+      "detections": [],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "docs/test-evidence/phase-7.2.1/fixtures/blur.jpg",
+      "subject": "lá bị làm mờ",
+      "outOfDomain": false,
+      "author": "TomatoCare AI, dẫn xuất từ ảnh của Scot Nelson",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_leaf_sporulating_lesions_1_(5816170621).jpg",
+      "sha256": "7a34c17ff45f1d02ddf506a14b073aa720cd742b30a2039c2c373b533ed00c3e",
+      "httpStatus": 200,
+      "size": [
+        960,
+        640
+      ],
+      "nativeInferenceMs": 2247.7,
+      "detections": [],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "docs/test-evidence/phase-7.2.1/fixtures/dark.jpg",
+      "subject": "lá giảm sáng",
+      "outOfDomain": false,
+      "author": "TomatoCare AI, dẫn xuất từ ảnh của Scot Nelson",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_leaf_sporulating_lesions_1_(5816170621).jpg",
+      "sha256": "6db215559ff6b31756d991f7b9121c7ab0856fe81a00789f535731bc94daff2a",
+      "httpStatus": 200,
+      "size": [
+        960,
+        640
+      ],
+      "nativeInferenceMs": 2632.63,
+      "detections": [
+        {
+          "className": "healthy",
+          "confidence": 0.89999974,
+          "box": [
+            0.0051754,
+            0.5426332,
+            0.4625247,
+            0.851648
+          ],
+          "classId": 1,
+          "displayNameVi": "Lá khỏe",
+          "category": "healthy"
+        },
+        {
+          "className": "late_blight",
+          "confidence": 0.71767586,
+          "box": [
+            0.1599001,
+            0.1683946,
+            0.8280396,
+            1
+          ],
+          "classId": 2,
+          "displayNameVi": "Bệnh mốc sương",
+          "category": "oomycete"
+        }
+      ],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "docs/test-evidence/phase-7.2.1/fixtures/bright.jpg",
+      "subject": "lá tăng sáng",
+      "outOfDomain": false,
+      "author": "TomatoCare AI, dẫn xuất từ ảnh của Scot Nelson",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_leaf_sporulating_lesions_1_(5816170621).jpg",
+      "sha256": "f5f4942a5b3611e583923d70d4c58c1be496654b3a3faaac2fd4e1096a41a37c",
+      "httpStatus": 200,
+      "size": [
+        960,
+        640
+      ],
+      "nativeInferenceMs": 2756.84,
+      "detections": [],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "docs/test-evidence/phase-7.2.1/fixtures/flat.jpg",
+      "subject": "lá ít tương phản",
+      "outOfDomain": false,
+      "author": "TomatoCare AI, dẫn xuất từ ảnh của Scot Nelson",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_leaf_sporulating_lesions_1_(5816170621).jpg",
+      "sha256": "241f2d0945424e88231e16949054a2d0fe403b345d41a19a6aae1488a05e467b",
+      "httpStatus": 200,
+      "size": [
+        960,
+        640
+      ],
+      "nativeInferenceMs": 2307.25,
+      "detections": [],
+      "falsePositiveOnOutsideScopeImage": false
+    },
+    {
+      "path": "docs/test-evidence/phase-7.2.1/fixtures/low-resolution.jpg",
+      "subject": "lá thu nhỏ",
+      "outOfDomain": false,
+      "author": "TomatoCare AI, dẫn xuất từ ảnh của Scot Nelson",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_leaf_sporulating_lesions_1_(5816170621).jpg",
+      "sha256": "7293f7f4b1fa2892220df196b81badd6990fd46b84c3fb89a2b2985282019491",
+      "httpStatus": 200,
+      "size": [
+        160,
+        107
+      ],
+      "nativeInferenceMs": 2424.56,
+      "detections": [
+        {
+          "className": "late_blight",
+          "confidence": 0.65458912,
+          "box": [
+            0.1395966,
+            0.1409442,
+            0.8710485,
+            0.9627383
+          ],
+          "classId": 2,
+          "displayNameVi": "Bệnh mốc sương",
+          "category": "oomycete"
+        }
+      ],
+      "falsePositiveOnOutsideScopeImage": false
+    }
+  ],
+  "total": 14,
+  "noDetection": 9,
+  "outOfDomain": 6,
+  "outsideScopeImagesWithDetection": 0
+}

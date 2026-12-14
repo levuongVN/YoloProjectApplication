@@ -111,3 +111,9 @@
 - [ ] Chạy validation tải trên CPU native của hosting dự kiến trong bước chuẩn bị triển khai.
 
 [Báo cáo Phase 7.2](PHASE_7_2.md) · [Checklist Phase 7.3](DEPLOYMENT_PREPARATION.md)
+
+## Checkpoint Phase 7.2.1
+
+- Audit baseline và trạng thái triển khai trong [PRE_DEPLOYMENT_AUDIT](PRE_DEPLOYMENT_AUDIT.md).
+- Xác minh cảnh báo chất lượng, JPEG trước upload, trạng thái API, camera file picker và ảnh ngoài phạm vi trong [bàn giao 7.2.1](PHASE_7_2_1.md).
+- Nghiệm thu Android Chrome/iPhone Safari trên thiết bị thật còn chờ. Phase 7.2.2–7.2.4 chờ chủ dự án cho phép tiếp tục.
