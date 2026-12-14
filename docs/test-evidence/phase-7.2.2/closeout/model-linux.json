@@ -1,0 +1,22 @@
+{
+  "runtime": "1.24.4",
+  "model": {
+    "name": "YOLO26-M",
+    "version": "fp32-500087cc5768",
+    "taskType": "detection"
+  },
+  "artifactSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "config": {
+    "provider": "CPU",
+    "imageSize": 640,
+    "batch": 1,
+    "confidence": 0.5,
+    "nmsIou": 0.5,
+    "classAware": true,
+    "maxDetections": 300
+  },
+  "os": "Ubuntu 24.04.5 LTS",
+  "arch": "Arm64",
+  "warmup": 3,
+  "peakWorkingSetBytes": 788066304
+}

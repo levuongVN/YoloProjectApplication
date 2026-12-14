@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;
 using TomatoCare.Api.Data;
+using TomatoCare.Api.Services;
 using Xunit;
 
 namespace TomatoCare.Tests;
@@ -168,6 +169,55 @@ public sealed class ApiTests
         var adminFeedback = await admin.GetFromJsonAsync<JsonElement>("/api/admin/feedbacks");
         Assert.Equal(0, adminFeedback.GetProperty("total").GetInt32());
     }
+
+    [Fact]
+    public async Task HistoryMetadataAndCsvArePrivateAndPreservePrediction()
+    {
+        using var app = new ApiFactory();
+        await app.SeedAsync();
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TomatoCareDb>();
+            (await db.Predictions.FindAsync(app.PredictionId))!.Confidence = .87m;
+            await db.SaveChangesAsync();
+        }
+        using var owner = app.SignedClient(app.UserId);
+        using var admin = app.SignedClient(app.AdminId);
+        using var guest = app.CreateClient();
+        var route = $"/api/predictions/{app.PredictionId}";
+        var original = await owner.GetFromJsonAsync<JsonElement>(route);
+        var metadata = new { title = "Lá tầng dưới", personalNote = " =1+1,\"lá\"\r\nDòng hai" };
+        Assert.Equal(HttpStatusCode.Unauthorized, (await guest.GetAsync("/api/predictions/export")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await admin.PutAsJsonAsync(route + "/metadata", metadata)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await owner.PutAsJsonAsync(route + "/metadata", new { title = new string('x', 121) })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await owner.PutAsJsonAsync(route + "/metadata", new { confidence = .01 })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await owner.PutAsJsonAsync(route + "/metadata", metadata)).StatusCode);
+        var detail = await owner.GetFromJsonAsync<JsonElement>(route);
+        Assert.Equal(metadata.title, detail.GetProperty("title").GetString());
+        Assert.Equal(original.GetProperty("confidence").GetDecimal(), detail.GetProperty("confidence").GetDecimal());
+        var visibleToAdmin = await admin.GetFromJsonAsync<JsonElement>(route);
+        Assert.Equal(JsonValueKind.Null, visibleToAdmin.GetProperty("personalNote").ValueKind);
+        using var exported = await owner.GetAsync("/api/predictions/export?query=L%C3%A1+t%E1%BA%A7ng");
+        Assert.Equal(HttpStatusCode.OK, exported.StatusCode);
+        Assert.Equal("text/csv", exported.Content.Headers.ContentType?.MediaType);
+        var csv = await exported.Content.ReadAsStringAsync();
+        Assert.Contains(app.PredictionId.ToString(), csv);
+        Assert.DoesNotContain(app.OtherPredictionId.ToString(), csv);
+        Assert.Contains("\"'=1+1,\"\"lá\"\"\r\nDòng hai\"", csv);
+    }
+
+    [Theory]
+    [InlineData("  @value", "\"'  @value\"")]
+    [InlineData("\tRecipe", "\"'\tRecipe\"")]
+    [InlineData("\rDòng mới", "\"'\rDòng mới\"")]
+    [InlineData("\u0001-42", "\"'\u0001-42\"")]
+    [InlineData(" \t+42", "\"' \t+42\"")]
+    [InlineData("=42", "\"'=42\"")]
+    [InlineData("\uFEFF＋1", "\"'\uFEFF＋1\"")]
+    [InlineData("Việt, \"Nam\"\n🍅", "\"Việt, \"\"Nam\"\"\n🍅\"")]
+    [InlineData("Lá cà chua", "\"Lá cà chua\"")]
+    public void CsvNeutralizesSpreadsheetFormulaPrefixes(string input, string expected) =>
+        Assert.Equal(expected, HistoryCsv.Escape(input));
 
     [Fact]
     public async Task AdminAnalyticsSeparateImagesBoxesAndPeriods()

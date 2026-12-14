@@ -117,3 +117,10 @@
 - Audit baseline và trạng thái triển khai trong [PRE_DEPLOYMENT_AUDIT](PRE_DEPLOYMENT_AUDIT.md).
 - Xác minh cảnh báo chất lượng, JPEG trước upload, trạng thái API, camera file picker và ảnh ngoài phạm vi trong [bàn giao 7.2.1](PHASE_7_2_1.md).
 - Nghiệm thu Android Chrome/iPhone Safari trên thiết bị thật còn chờ. Phase 7.2.2–7.2.4 chờ chủ dự án cho phép tiếp tục.
+
+## Checkpoint Phase 7.2.2
+
+- Tải PDF, ảnh dùng cho nhận diện, ảnh có box và ảnh theo lớp lọc.
+- Avatar private, xác minh đổi email, tiêu đề và ghi chú riêng, CSV theo bộ lọc.
+- Xóa tài khoản BLOCKED theo kế hoạch trong [ACCOUNT_LIFECYCLE](ACCOUNT_LIFECYCLE.md).
+- Kết quả chạy thực tế ở [PHASE_7_2_2](PHASE_7_2_2.md). Chờ review trước Phase 7.2.3.

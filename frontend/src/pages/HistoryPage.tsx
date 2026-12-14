@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Filter, History, ImageOff, ScanLine, Search, Trash2 } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Download, Filter, History, ImageOff, ScanLine, Search, Trash2 } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -12,7 +12,8 @@ import { historyStatus } from "../features/prediction/historyStatus";
 import { PrivateImage } from "../features/prediction/PrivateImage";
 import { useDiseases } from "../hooks/useDiseases";
 import { formatPercent } from "../lib/utils";
-import { deletePrediction, getHistory, getReport, type HistoryFilters, type HistoryItem } from "../services/accountService";
+import { deletePrediction, exportHistoryCsv, getHistory, getReport, type HistoryFilters, type HistoryItem } from "../services/accountService";
+import { downloadBlob } from "../features/prediction/downloadBlob";
 import { apiError } from "../services/apiClient";
 import { ResultReport } from "./ResultPage";
 
@@ -40,6 +41,7 @@ export function HistoryPage() {
   const [dateError, setDateError] = useState("");
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<HistoryItem | null>(null);
+  const [exportTruncated, setExportTruncated] = useState(false);
   const deleteTrigger = useRef<HTMLButtonElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const catalog = useDiseases();
@@ -48,6 +50,15 @@ export function HistoryPage() {
   const history = useQuery({
     queryKey: ["private", user, "history", page, filter],
     queryFn: ({ signal }) => getHistory({ page, ...filter }, signal, user),
+  });
+  const csv = useMutation({
+    mutationKey: ["private", user, "history-export"],
+    mutationFn: (applied: HistoryFilters) => exportHistoryCsv(applied, user),
+    onSuccess: ({ blob, truncated }) => {
+      if (!isCurrentAccount(user)) return;
+      setExportTruncated(truncated);
+      downloadBlob(blob, "tomatocare-lich-su.csv");
+    },
   });
   const removal = useMutation({
     mutationKey: ["private", user, "delete"],
@@ -90,14 +101,24 @@ export function HistoryPage() {
           <h1 ref={title} tabIndex={-1} className="page-title">Lịch sử nhận diện</h1>
           <p className="mt-2 text-sm leading-6 text-secondary">Xem lại ảnh, kết quả và phản hồi bạn đã lưu.</p>
         </div>
-        <Button asChild><Link to="/nhan-dien"><ScanLine /> Nhận diện ảnh mới</Link></Button>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variant="secondary" disabled={!user || csv.isPending}
+            onClick={() => { setExportTruncated(false); csv.mutate(filter); }}>
+            <Download /> {csv.isPending ? "Đang xuất…" : "Tải CSV theo bộ lọc"}
+          </Button>
+          <Button asChild><Link to="/nhan-dien"><ScanLine /> Nhận diện ảnh mới</Link></Button>
+        </div>
       </header>
+      {exportTruncated && <p role="status" className="text-sm text-secondary">
+        CSV chứa 1.000 kết quả mới nhất. Thu hẹp bộ lọc để tải các kết quả khác.
+      </p>}
+      {csv.isError && <p role="alert" className="text-sm text-alert">Không thể xuất lịch sử. Vui lòng thử lại.</p>}
       <form className="panel space-y-4 p-4 sm:p-5" onSubmit={(event) => { event.preventDefault(); apply(); }}>
         <h2 className="flex items-center gap-2 text-sm font-bold"><Filter className="size-4 text-forest" aria-hidden="true" /> Tìm kiếm và lọc</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
           <label className="relative min-w-0 text-sm font-semibold">Tìm kết quả
             <Search className="pointer-events-none absolute bottom-3.5 left-3 size-4 text-muted" aria-hidden="true" />
-            <input type="search" value={draft.query} maxLength={120} placeholder="Tên bệnh hoặc mã lớp"
+            <input type="search" value={draft.query} maxLength={120} placeholder="Tiêu đề, tên bệnh hoặc mã lớp"
               onChange={(event) => setDraft({ ...draft, query: event.target.value })} className={`${field} pl-9`} />
           </label>
           <div className="min-w-0 text-sm font-semibold">
@@ -161,7 +182,8 @@ export function HistoryPage() {
                     : <ImageOff className="size-5" aria-hidden="true" />}
                 </div>
                 <div className="min-w-0 space-y-1.5 text-sm">
-                  <h2 className="wrap-anywhere font-bold">{state.title}</h2>
+                  <h2 className="wrap-anywhere font-bold">{item.title || state.title}</h2>
+                  {item.title && <p className="wrap-anywhere text-xs text-secondary">{state.title}</p>}
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${statusColors[state.tone]}`}>{state.badge}</span>
                     <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-xs font-semibold text-secondary">{item.mode === "mock" ? "Mô phỏng" : "Model"}</span>
@@ -228,5 +250,7 @@ export function HistoryDetailPage() {
   if (report.isPending) return <p role="status" className="workbench py-8">Đang tải kết quả…</p>;
   if (report.isError) return <div className="workbench space-y-4 py-8" role="alert"><p>{apiError(report.error)}</p>
     <Button asChild variant="secondary"><Link to="/lich-su">Quay lại lịch sử</Link></Button></div>;
-  return <ResultReport key={id} result={report.data.result} source={{ id }} stored={{ id, feedback: report.data.feedback }} />;
+  return <ResultReport key={id} result={report.data.result} source={{ id }}
+    stored={{ id, feedback: report.data.feedback, savedAt: report.data.item.createdAt,
+      metadata: { title: report.data.item.title ?? null, personalNote: report.data.item.personalNote ?? null } }} />;
 }

@@ -1,0 +1,25 @@
+{
+  "totals": {
+    "images": 39,
+    "matchedBoxes": 160,
+    "referenceBoxes": 160,
+    "dotnetBoxes": 160,
+    "unmatchedReference": 0,
+    "unmatchedDotnet": 0,
+    "classesMatched": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "meanIou": 0.9999344337439657,
+    "minIou": 0.9972585829675255,
+    "maxConfidenceDelta": 0.0022435166276549845
+  },
+  "sampleCount": 39
+}

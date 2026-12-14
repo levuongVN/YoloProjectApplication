@@ -11,8 +11,10 @@ import { authConfigured } from "../features/auth/supabase";
 import { DetectionRegions } from "../features/prediction/DetectionRegions";
 import { PredictionSummary, TopPredictions } from "../features/prediction/PredictionSummary";
 import { ImageQualityNotice } from "../features/prediction/ImageQualityNotice";
+import { ResultExports } from "../features/prediction/ResultExports";
+import { HistoryMetadataEditor } from "../features/prediction/HistoryMetadataEditor";
 import { ResultImageViewer, ResultMetadata, type ResultImageSource } from "../features/prediction/ResultImageViewer";
-import { savePrediction, writeFeedback, type Feedback } from "../services/accountService";
+import { savePrediction, writeFeedback, type Feedback, type HistoryMetadata } from "../services/accountService";
 import { formatPercent } from "../lib/utils";
 import { apiError, apiProblemCode, needsSignIn } from "../services/apiClient";
 import { useDiseases } from "../hooks/useDiseases";
@@ -51,7 +53,8 @@ export function ResultPage({ session, onDraftChange, onClaim }: {
 
 export function ResultReport({ result, source, live, stored, onDraftChange, onClaim }: {
   result: PredictionResult; source: ResultImageSource; live?: PredictionSession;
-  stored?: { id: string; feedback: Feedback | null }; onDraftChange?: (draft: PredictionDraft) => void; onClaim?: (owner: string) => void;
+  stored?: { id: string; feedback: Feedback | null; savedAt?: string; metadata?: HistoryMetadata };
+  onDraftChange?: (draft: PredictionDraft) => void; onClaim?: (owner: string) => void;
 }) {
   const { session: account, loading, isCurrentAccount } = useAuth();
   const accountId = account?.user.id;
@@ -164,9 +167,15 @@ export function ResultReport({ result, source, live, stored, onDraftChange, onCl
           {result.mode === "mock" && <MockBadge />}
           <h1 className="page-title">Kết quả nhận diện</h1>
         </div>
-        <Button asChild variant="secondary">{stored ? <Link to="/lich-su">Quay lại lịch sử</Link>
-          : <Link to="/nhan-dien"><RefreshCw />Nhận diện ảnh khác</Link>}</Button>
+        <div className="flex flex-wrap items-start gap-2">
+          <ResultExports key={accountId ?? "guest"} source={source} result={result} classFilter={classFilter}
+            savedId={savedId} savedAt={stored?.savedAt} />
+          <Button asChild variant="secondary">{stored ? <Link to="/lich-su">Quay lại lịch sử</Link>
+            : <Link to="/nhan-dien"><RefreshCw />Nhận diện ảnh khác</Link>}</Button>
+        </div>
       </header>
+      {stored?.metadata && accountId && <HistoryMetadataEditor key={stored.id} id={stored.id}
+        initial={stored.metadata} owner={accountId} />}
       {desktop ? (
         <>
           <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-5">

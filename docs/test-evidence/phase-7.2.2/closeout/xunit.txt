@@ -1,0 +1,8 @@
+Test run for /src/TomatoCare.Tests/bin/Release/net10.0/TomatoCare.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.21]     TomatoCare.Tests.OnnxParityTests.MeasureTheOfficialModelOnTheReferenceInputs [SKIP]
+[xUnit.net 00:00:00.21]     TomatoCare.Tests.OnnxCloseoutBenchmark.MeasureSequentialInferenceWithoutHttpRateLimit [SKIP]
+  Skipped TomatoCare.Tests.OnnxParityTests.MeasureTheOfficialModelOnTheReferenceInputs [1 ms]
+  Skipped TomatoCare.Tests.OnnxCloseoutBenchmark.MeasureSequentialInferenceWithoutHttpRateLimit [1 ms]
+
+Passed!  - Failed:     0, Passed:    46, Skipped:     2, Total:    48, Duration: 7 s - TomatoCare.Tests.dll (net10.0)

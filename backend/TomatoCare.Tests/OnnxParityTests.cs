@@ -54,14 +54,23 @@ public sealed class OnnxParityTests
             });
         }
 
-        using var first = File.OpenRead(inputs[0]);
+        using var inputStarted = new ManualResetEventSlim();
+        using var releaseInput = new ManualResetEventSlim();
+        using var first = new PausedImage(await File.ReadAllBytesAsync(inputs[0]), inputStarted, releaseInput);
         using var second = File.OpenRead(inputs[0]);
         using var cancellation = new CancellationTokenSource();
         var inFlight = predictor.PredictAsync(first, cancellation.Token);
-        var saturation = await Assert.ThrowsAsync<PredictionFailure>(() => predictor.PredictAsync(second, default));
-        Assert.Equal("model_busy", saturation.Code);
-        await Task.Delay(30);
-        await cancellation.CancelAsync();
+        try
+        {
+            Assert.True(inputStarted.Wait(TimeSpan.FromSeconds(5)), "Prediction did not reach the image decoder.");
+            var saturation = await Assert.ThrowsAsync<PredictionFailure>(() => predictor.PredictAsync(second, default));
+            Assert.Equal("model_busy", saturation.Code);
+            await cancellation.CancelAsync();
+        }
+        finally
+        {
+            releaseInput.Set();
+        }
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => inFlight);
         using var afterCancellation = File.OpenRead(inputs[0]);
         Assert.Equal("model", (await predictor.PredictAsync(afterCancellation, default)).Mode);
@@ -82,6 +91,18 @@ public sealed class OnnxParityTests
             peakWorkingSetBytes = process.PeakWorkingSet64,
             samples,
         }, new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true }));
+    }
+
+    private sealed class PausedImage(byte[] bytes, ManualResetEventSlim started, ManualResetEventSlim release)
+        : MemoryStream(bytes, writable: false)
+    {
+        public override int Read(byte[] buffer, int offset, int count)
+        {
+            started.Set();
+            if (!release.Wait(TimeSpan.FromSeconds(10)))
+                throw new TimeoutException("Image read was not released by the test.");
+            return base.Read(buffer, offset, count);
+        }
     }
 }
 

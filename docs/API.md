@@ -97,3 +97,11 @@ Các request HTTP của backend tới private Storage có thời hạn 10 giây.
 ## Chuẩn bị ảnh trên frontend Phase 7.2.1
 
 Cảnh báo chất lượng chạy trong trình duyệt và không nằm trong schema response hoặc receipt. Frontend gửi nguyên byte của ảnh hợp lệ. Với JPEG vượt giới hạn phù hợp, frontend định hướng EXIF và chuẩn hóa ảnh trước preview. Multipart predict và save dùng cùng File đã hiển thị. Backend vẫn xác thực định dạng, giới hạn byte/pixel và kiểm tra receipt hash trước khi lưu. [Kiểm thử chất lượng ảnh](AI_INPUT_QUALITY_REPORT.md)
+
+## Dữ liệu cá nhân Phase 7.2.2
+
+- `PUT /api/predictions/{id}/metadata` chỉ nhận `title` (tối đa 120 ký tự) và `personalNote` (tối đa 1.000). Dùng `null` hoặc chuỗi trắng để xóa nội dung. Chỉ sửa bản ghi completed của chủ sở hữu. Lịch sử, chi tiết của chủ và report trả hai trường này. Chi tiết kỹ thuật Admin trả chúng là null đối với ảnh của tài khoản khác.
+- `GET /api/predictions/export` yêu cầu chủ thể xác thực và dùng cùng bộ lọc query/mode/diseaseId/from/to với lịch sử. Tệp CSV UTF-8 BOM chứa tối đa 1.000 kết quả mới nhất. Header `X-History-Export-Truncated` báo nếu còn dữ liệu. CSV không chứa URL Storage hay thông tin xác thực.
+- `PUT /api/users/me` vẫn cập nhật họ tên. API từ chối gán URL avatar mới. Avatar dùng bucket private riêng với RLS owner-only. Đổi email đi qua Auth SDK và callback hiện có.
+
+PDF và ảnh xuất tạo trong trình duyệt. Với lịch sử, API ký ảnh đúng chủ qua endpoint hiện có.

@@ -13,6 +13,7 @@ const historyItem = z.object({
   mode: z.enum(["mock", "model"]), createdAt: z.iso.datetime({ offset: true }),
   status: z.enum(["completed", "deleting"]), hasStoredImage: z.boolean(), isLowConfidence: z.boolean(),
   taskType: predictionResponse.shape.model.shape.taskType.nullish(), diseaseCategory: detectionCategory.nullish(),
+  title: z.string().nullish(), personalNote: z.string().nullish(),
 });
 const historyPage = z.object({
   items: z.array(historyItem), page: z.number(), pageSize: z.number(), total: z.number(),
@@ -68,4 +69,17 @@ export async function writeFeedback(id: string, data: Feedback, existing: boolea
   const reply = existing ? await apiClient.put(`/feedbacks/${encodeURIComponent(id)}`, data, { expectedAccount })
     : await apiClient.post("/feedbacks", { ...data, predictionId: id }, { expectedAccount });
   return feedback.parse(reply.data);
+}
+
+const metadata = z.object({ title: z.string().nullable(), personalNote: z.string().nullable() });
+export type HistoryMetadata = z.infer<typeof metadata>;
+
+export async function updateHistoryMetadata(id: string, data: HistoryMetadata, expectedAccount: string) {
+  const response = await apiClient.put(`/predictions/${encodeURIComponent(id)}/metadata`, data, { expectedAccount });
+  return metadata.parse(response.data);
+}
+
+export async function exportHistoryCsv(filter: HistoryFilters, expectedAccount: string) {
+  const response = await apiClient.get<Blob>("/predictions/export", { params: filter, expectedAccount, responseType: "blob" });
+  return { blob: response.data, truncated: response.headers["x-history-export-truncated"] === "true" };
 }

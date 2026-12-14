@@ -8,6 +8,8 @@ import { apiError } from "../../services/apiClient";
 import { updateProfile } from "../../services/accountService";
 import { PasswordField, passwordHint } from "./AuthPages";
 import { AccountAvatar } from "./AccountAvatar";
+import { AvatarSettings } from "./AvatarSettings";
+import { EmailSettings } from "./EmailSettings";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { useAuth } from "./authContext";
 import { authClient, signOutAccount } from "./supabase";
@@ -25,7 +27,7 @@ export function ProfilePage() {
   const name = profile.data?.fullName ?? "";
   const update = useMutation({
     mutationKey: ["private", session?.user.id, "profile"],
-    mutationFn: (name: string) => updateProfile(name, profile.data?.avatarUrl ?? null, session?.user.id),
+    mutationFn: (name: string) => updateProfile(name, null, session?.user.id),
     onSuccess: (data) => {
       if (!isCurrentAccount(data.id)) return;
       queryClient.setQueryData(["private", data.id, "profile"], data);
@@ -64,7 +66,7 @@ export function ProfilePage() {
       </header>
       <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <aside className="panel botanical-hero min-w-0 space-y-4 p-5 sm:p-6">
-          <AccountAvatar name={name} className="size-16 border border-green-200 bg-white text-xl" />
+          <AccountAvatar name={name} owner={session?.user.id} className="size-16 border border-green-200 bg-white text-xl" />
           <div>
             {profile.isPending ? <Skeleton className="h-6 w-32" /> : <h2 className="wrap-anywhere text-lg font-bold">{name || "Tài khoản TomatoCare AI"}</h2>}
             <p className="mt-1 wrap-anywhere text-sm text-secondary">{session?.user.email}</p>
@@ -106,6 +108,7 @@ export function ProfilePage() {
           <Button type="submit" disabled={update.isPending || nameDraft === null || nameDraft.trim() === name}>{update.isPending ? "Đang cập nhật…" : "Cập nhật hồ sơ"}</Button>
         </form>
       )}
+      {session && <><AvatarSettings owner={session.user.id} /><EmailSettings owner={session.user.id} email={session.user.email} /></>}
       <form className="panel space-y-4 p-5" onSubmit={(event) => void changePassword(event)}>
         <h2 className="flex items-center gap-2 text-lg font-bold"><LockKeyhole className="size-5 text-forest" />Đổi mật khẩu</h2>
         <PasswordField name="current" label="Mật khẩu hiện tại" autoComplete="current-password" minLength={1} />

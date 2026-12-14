@@ -85,6 +85,7 @@ def run_case(args, label, cpus, memory, model):
            "--mount", f"type=bind,source={model},target=/models/YOLO26-M_FP32.onnx,readonly",
            "-p", "127.0.0.1::8080", "-e", "ASPNETCORE_ENVIRONMENT=Testing",
            "-e", "Database__Mode=demo", "-e", "Prediction__Mode=onnx",
+           "-e", f"Prediction__IntraOpNumThreads={args.intra_op}",
            "-e", "Prediction__ModelPath=/models/YOLO26-M_FP32.onnx", args.image)
     result = {"configuration": label, "requestedCpus": cpus, "requestedRam": memory, "platform": args.platform}
     try:
@@ -149,12 +150,15 @@ if __name__ == "__main__":
     parser.add_argument("--platform", choices=["linux/arm64", "linux/amd64"], default="linux/arm64")
     parser.add_argument("--cases", default="DCBAE", help="Select resource configurations by letter")
     parser.add_argument("--burst", action="store_true", help="Run the HTTP concurrency and recovery scenarios instead")
+    parser.add_argument("--intra-op", type=int, default=0, help="ONNX intra-op threads (0 uses runtime defaults)")
     args = parser.parse_args()
     assert digest(args.model) == SHA256 and digest(args.sample) == IMAGE_SHA256
     if not args.cases or not set(args.cases) <= set("ABCDEF"):
         parser.error("Select one or more of A, B, C, D, E, F.")
+    if not 0 <= args.intra_op <= min(cpus for label, cpus, _ in CONFIGURATIONS if label in args.cases):
+        parser.error("Intra-op thread count must fit the selected CPU quotas.")
     context = {"image": args.image, "platform": args.platform, "artifactSha256": SHA256,
-               "sampleSha256": IMAGE_SHA256, "concurrency": 1, "runs": []}
+               "sampleSha256": IMAGE_SHA256, "concurrency": 1, "intraOp": args.intra_op, "runs": []}
     for label, cpus, memory in CONFIGURATIONS:
         if label in args.cases:
             context["runs"].append(run_case(args, label, cpus, memory, args.model.resolve()))

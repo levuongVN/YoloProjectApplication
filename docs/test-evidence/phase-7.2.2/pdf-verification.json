@@ -1,0 +1,51 @@
+{
+  "healthy.pdf": {
+    "a4": true,
+    "pageCount": 1,
+    "vietnameseTextExtracted": true,
+    "pageNumbersOnEveryPage": true,
+    "bytes": 350997
+  },
+  "many-regions.pdf": {
+    "a4": true,
+    "pageCount": 2,
+    "vietnameseTextExtracted": true,
+    "pageNumbersOnEveryPage": true,
+    "bytes": 268423
+  },
+  "multiple.pdf": {
+    "a4": true,
+    "pageCount": 1,
+    "vietnameseTextExtracted": true,
+    "pageNumbersOnEveryPage": true,
+    "bytes": 272578
+  },
+  "no-detection.pdf": {
+    "a4": true,
+    "pageCount": 1,
+    "vietnameseTextExtracted": true,
+    "pageNumbersOnEveryPage": true,
+    "bytes": 20772
+  },
+  "portrait-exif.pdf": {
+    "a4": true,
+    "pageCount": 1,
+    "vietnameseTextExtracted": true,
+    "pageNumbersOnEveryPage": true,
+    "bytes": 267132
+  },
+  "saved-report-fixture.pdf": {
+    "a4": true,
+    "pageCount": 2,
+    "vietnameseTextExtracted": true,
+    "pageNumbersOnEveryPage": true,
+    "bytes": 273739
+  },
+  "single.pdf": {
+    "a4": true,
+    "pageCount": 1,
+    "vietnameseTextExtracted": true,
+    "pageNumbersOnEveryPage": true,
+    "bytes": 37242
+  }
+}

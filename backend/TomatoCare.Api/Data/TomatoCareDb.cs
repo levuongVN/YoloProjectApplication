@@ -12,6 +12,12 @@ public sealed class TomatoCareDb(DbContextOptions<TomatoCareDb> options) : DbCon
     public DbSet<Feedback> Feedbacks => Set<Feedback>();
     public DbSet<ReceiptClaim> ReceiptClaims => Set<ReceiptClaim>();
 
+    public static int CountRegions(string detections)
+    {
+        using var document = JsonDocument.Parse(detections);
+        return document.RootElement.GetArrayLength();
+    }
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         builder.Entity<Profile>().ToTable("profiles", "public");
@@ -28,6 +34,8 @@ public sealed class TomatoCareDb(DbContextOptions<TomatoCareDb> options) : DbCon
         builder.Entity<AiModel>().HasIndex(row => row.IsActive).IsUnique().HasFilter("is_active");
         builder.Entity<Prediction>().Property(row => row.TopPredictions).HasColumnType("jsonb");
         builder.Entity<Prediction>().Property(row => row.Detections).HasColumnType("jsonb");
+        builder.HasDbFunction(typeof(TomatoCareDb).GetMethod(nameof(CountRegions))!)
+            .HasName("jsonb_array_length").IsBuiltIn();
         builder.Entity<Prediction>().HasIndex(row => new { row.UserId, row.CreatedAt }).IsDescending(false, true);
         builder.Entity<Prediction>().HasIndex(row => new { row.DiseaseId, row.CreatedAt });
         builder.Entity<Prediction>().HasIndex(row => row.CreatedAt);
@@ -89,6 +97,8 @@ public sealed class AiModel
 public sealed class Prediction
 {
     public Guid Id { get; set; }
+    public string? Title { get; set; }
+    public string? PersonalNote { get; set; }
     public Guid? UserId { get; set; }
     public Guid? DiseaseId { get; set; }
     public Disease? Disease { get; set; }

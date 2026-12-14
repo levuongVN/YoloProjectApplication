@@ -100,7 +100,7 @@ var origins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string
     (development ? ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:5174", "http://127.0.0.1:5174"] : []);
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
     policy.WithOrigins(origins).WithMethods("GET", "POST", "PUT", "DELETE").AllowAnyHeader()
-        .WithExposedHeaders("X-Correlation-ID", "Retry-After")));
+        .WithExposedHeaders("X-Correlation-ID", "Retry-After", "X-History-Export-Truncated")));
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;

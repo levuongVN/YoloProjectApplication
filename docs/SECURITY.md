@@ -39,3 +39,9 @@ API bổ sung `nosniff`, `X-Frame-Options: DENY` và `Referrer-Policy: no-referr
 ## Container Phase 7.2
 
 Image runtime chạy non-root với filesystem chỉ đọc, capability drop và no-new-privileges. Proxy định tuyến API trong mạng riêng và thay X-Forwarded-For bằng IP kết nối thực. ASP.NET Core chỉ chấp nhận forwarded headers từ IP proxy được cấu hình. Supabase Secret Key và DSN chỉ đưa vào lúc chạy Backend. Artifact model mount chỉ đọc. Key ring dùng volume bền vững, file mode 600, container UID 1654. Bản local cần quyền truy cập host được kiểm soát vì XML key chưa mã hóa ở tầng ứng dụng. [Hướng dẫn Docker](DOCKER_GUIDE.md)
+
+## Kiểm soát chức năng người dùng Phase 7.2.2
+
+Báo cáo PDF và JPEG vẽ box tại browser. PDF chỉ dùng text, hình vector và ảnh raster. Ảnh lịch sử dùng signed URL cùng Supabase origin đã cấu hình, không kèm credentials và không theo redirect. Export kiểm tra lại tài khoản trước khi tải. CSV quote từng trường và thêm dấu nháy đơn cho nội dung có thể bị diễn giải thành công thức. XLS/CSV đọc lại bằng phần mềm khác có thể cần xác nhận tùy chọn nhập dữ liệu.
+
+Avatar có bucket private và một path cố định từ subject JWT. Browser chỉ có grant Storage theo policy. Profile API chặn URL avatar tùy ý. Cơ chế Auth xác minh email và cập nhật session qua callback. Xóa toàn bộ tài khoản hiện BLOCKED vì cần đồng bộ khóa ghi, retry, session và kiểm tra Admin cuối cùng. [Vòng đời tài khoản](ACCOUNT_LIFECYCLE.md)

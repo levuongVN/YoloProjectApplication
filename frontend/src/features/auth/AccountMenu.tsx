@@ -27,14 +27,14 @@ export function AccountMenu() {
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
         <Button type="button" variant="secondary" className="max-w-44 gap-2 px-3" aria-label="Tùy chọn tài khoản">
-          <AccountAvatar name={profile.data?.fullName} className="size-7 text-xs" />
+          <AccountAvatar name={profile.data?.fullName} owner={session.user.id} className="size-7 text-xs" />
           <span className="hidden truncate lg:inline">{name}</span><ChevronDown className="hidden sm:block" />
         </Button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="end" sideOffset={9} collisionPadding={12} className="panel preview-enter z-50 w-72 max-w-[calc(100vw-1.5rem)] p-1.5 shadow-lg">
           <DropdownMenu.Label className="flex items-start gap-3 px-3 py-3">
-            <AccountAvatar name={profile.data?.fullName} className="size-10 text-sm" />
+            <AccountAvatar name={profile.data?.fullName} owner={session.user.id} className="size-10 text-sm" />
             <span className="min-w-0">
               <span className="block wrap-anywhere text-sm font-bold">{profile.isPending ? "Đang tải hồ sơ…" : name}</span>
               <span className="mt-0.5 block wrap-anywhere text-xs text-secondary">{session.user.email}</span>

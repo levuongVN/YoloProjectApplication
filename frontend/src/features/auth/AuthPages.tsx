@@ -65,7 +65,7 @@ export function ProtectedRoute() {
 export function AuthPage({ mode }: { mode: keyof typeof modes }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { loading } = useAuth();
+  const { loading, session } = useAuth();
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -173,6 +173,7 @@ export function AuthPage({ mode }: { mode: keyof typeof modes }) {
         )}
         {mode === "confirm" && verified && <><p role="status" className="flex items-center gap-2 rounded-xl bg-mist p-3 text-sm font-semibold text-forest">
           <CircleCheck className="size-5" aria-hidden="true" />Email đã được xác nhận.</p><Button asChild><Link to="/ho-so">Mở hồ sơ</Link></Button></>}
+        {mode === "confirm" && !verified && session && <Button asChild variant="secondary"><Link to="/ho-so">Về hồ sơ và kiểm tra trạng thái email</Link></Button>}
         {showForm && (
           <form onSubmit={(event) => void submit(event)} className="space-y-4">
             {mode === "register" && <label className="block space-y-1.5 text-sm font-semibold">Họ và tên

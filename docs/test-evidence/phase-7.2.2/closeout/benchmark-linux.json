@@ -1,0 +1,197 @@
+{
+  "image": "sample_003999.jpg",
+  "imageSha256": "90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e",
+  "artifactSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "runtime": "1.24.4",
+  "framework": ".NET 10.0.16",
+  "concurrency": 1,
+  "explicitWarmups": 3,
+  "rssBeforeBytes": 106704896,
+  "rssAfterWarmupBytes": 572211200,
+  "peakObservedRssBytes": 716578816,
+  "rssAfterBytes": 721539072,
+  "cpuMs": 168664.625,
+  "wallMs": 84916.3433,
+  "samples": [
+    {
+      "Preprocess": 17.0222,
+      "Inference": 2836.4066,
+      "Postprocess": 0.27870000000029904,
+      "Total": 2853.7186
+    },
+    {
+      "Preprocess": 16.6318,
+      "Inference": 2804.1142,
+      "Postprocess": 0.3047999999998865,
+      "Total": 2821.0611
+    },
+    {
+      "Preprocess": 16.772,
+      "Inference": 2865.1066,
+      "Postprocess": 0.2763999999997395,
+      "Total": 2882.1642
+    },
+    {
+      "Preprocess": 17.2952,
+      "Inference": 2794.0033,
+      "Postprocess": 0.46430000000009386,
+      "Total": 2811.7814
+    },
+    {
+      "Preprocess": 17.2383,
+      "Inference": 2824.527,
+      "Postprocess": 0.4076000000000022,
+      "Total": 2842.1913
+    },
+    {
+      "Preprocess": 19.2584,
+      "Inference": 2811.3862,
+      "Postprocess": 0.31530000000020664,
+      "Total": 2830.9894
+    },
+    {
+      "Preprocess": 18.2075,
+      "Inference": 2796.2182,
+      "Postprocess": 0.39780000000018845,
+      "Total": 2814.844
+    },
+    {
+      "Preprocess": 17.2258,
+      "Inference": 2824.6681,
+      "Postprocess": 0.3270999999999731,
+      "Total": 2842.231
+    },
+    {
+      "Preprocess": 17.8647,
+      "Inference": 2775.1287,
+      "Postprocess": 0.26779999999962456,
+      "Total": 2793.2747
+    },
+    {
+      "Preprocess": 18.1822,
+      "Inference": 2803.649,
+      "Postprocess": 0.23390000000017608,
+      "Total": 2822.0832
+    },
+    {
+      "Preprocess": 17.6214,
+      "Inference": 2801.733,
+      "Postprocess": 0.32849999999962165,
+      "Total": 2819.6971
+    },
+    {
+      "Preprocess": 17.4035,
+      "Inference": 2815.2464,
+      "Postprocess": 0.3811999999998079,
+      "Total": 2833.0497
+    },
+    {
+      "Preprocess": 18.3731,
+      "Inference": 2794.4301,
+      "Postprocess": 0.4011000000000422,
+      "Total": 2813.2237
+    },
+    {
+      "Preprocess": 17.8495,
+      "Inference": 2821.5705,
+      "Postprocess": 0.5350000000003092,
+      "Total": 2839.9706
+    },
+    {
+      "Preprocess": 17.4556,
+      "Inference": 2855.1225,
+      "Postprocess": 0.25129999999990105,
+      "Total": 2872.8411
+    },
+    {
+      "Preprocess": 17.1331,
+      "Inference": 2768.5285,
+      "Postprocess": 0.2393000000001848,
+      "Total": 2785.9103
+    },
+    {
+      "Preprocess": 17.2637,
+      "Inference": 2954.5238,
+      "Postprocess": 0.4841999999998734,
+      "Total": 2972.2845
+    },
+    {
+      "Preprocess": 18.12,
+      "Inference": 2788.2219,
+      "Postprocess": 0.3087000000000444,
+      "Total": 2806.6745
+    },
+    {
+      "Preprocess": 17.0031,
+      "Inference": 2843.3108,
+      "Postprocess": 0.3206999999997606,
+      "Total": 2860.6513
+    },
+    {
+      "Preprocess": 17.953,
+      "Inference": 2782.0595,
+      "Postprocess": 0.7642000000000735,
+      "Total": 2800.7922
+    },
+    {
+      "Preprocess": 19.1695,
+      "Inference": 2786.6129,
+      "Postprocess": 0.2667999999998756,
+      "Total": 2806.0665
+    },
+    {
+      "Preprocess": 17.1752,
+      "Inference": 2796.9088,
+      "Postprocess": 0.23589999999967404,
+      "Total": 2814.3327
+    },
+    {
+      "Preprocess": 18.6025,
+      "Inference": 2781.0013,
+      "Postprocess": 0.27919999999994616,
+      "Total": 2799.9069
+    },
+    {
+      "Preprocess": 17.3954,
+      "Inference": 2812.7716,
+      "Postprocess": 0.32560000000012224,
+      "Total": 2830.5022
+    },
+    {
+      "Preprocess": 18.068,
+      "Inference": 2789.6779,
+      "Postprocess": 0.3296999999997752,
+      "Total": 2808.0927
+    },
+    {
+      "Preprocess": 18.2901,
+      "Inference": 2795.7535,
+      "Postprocess": 0.42750000000023647,
+      "Total": 2814.4808
+    },
+    {
+      "Preprocess": 18.4746,
+      "Inference": 2783.6771,
+      "Postprocess": 0.5434000000000196,
+      "Total": 2802.7803
+    },
+    {
+      "Preprocess": 17.8584,
+      "Inference": 2826.7541,
+      "Postprocess": 0.33789999999999054,
+      "Total": 2844.9554
+    },
+    {
+      "Preprocess": 25.588,
+      "Inference": 2812.4403,
+      "Postprocess": 4.786899999999605,
+      "Total": 2842.8225
+    },
+    {
+      "Preprocess": 17.1372,
+      "Inference": 2792.6264,
+      "Postprocess": 0.2646999999997206,
+      "Total": 2810.0687
+    }
+  ]
+}

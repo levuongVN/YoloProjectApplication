@@ -1,0 +1,15 @@
+{
+  "sources": [
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "projects": [
+    {
+      "project": "TomatoCare.Api.csproj",
+      "findings": []
+    },
+    {
+      "project": "TomatoCare.Tests.csproj",
+      "findings": []
+    }
+  ]
+}

@@ -41,7 +41,10 @@ public sealed record HistoryItem(
     Guid Id, Guid? DiseaseId, Guid ModelId, string? PredictedClass, decimal? Confidence,
     int InferenceTimeMs, string Status, DateTimeOffset CreatedAt, bool HasStoredImage,
     string Mode, string? DiseaseName, string ModelVersion, bool IsLowConfidence,
-    string? TaskType = null, string? DiseaseCategory = null);
+    string? TaskType = null, string? DiseaseCategory = null, string? Title = null, string? PersonalNote = null);
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record HistoryMetadata([StringLength(120)] string? Title, [StringLength(1000)] string? PersonalNote);
 
 public sealed record SavedPredictionDetail(HistoryItem Item, PredictionResponse Result, FeedbackResponseData? Feedback);
 public sealed record FeedbackResponseData(bool IsCorrect, string? SuggestedClass, string? Comment);

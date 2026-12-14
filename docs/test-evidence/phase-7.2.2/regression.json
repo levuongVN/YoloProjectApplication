@@ -1,0 +1,19 @@
+{
+  "baseline": "26d180a",
+  "baselineRerun": {"vitest": 13, "playwrightChromium": 31, "xunit": 36, "onnxOptInSkipped": 2},
+  "frontend": {"npmCi": "pass", "lint": "pass", "typecheckAndProductionBuild": "pass",
+    "vitest": 13, "playwrightChromium": 34, "focusedChromiumFirefoxWebKit": 27, "productionAuditAdvisories": 0},
+  "backend": {"lockedRestore": "pass", "releaseBuild": "pass", "xunit": 41, "failed": 0, "onnxOptInSkipped": 2},
+  "migrations": {
+    "stack": "Disposable Supabase fixture",
+    "appliedInTransactions": ["20261214003044_phase722_private_avatars.sql", "20261214003630_phase722_history_metadata.sql"],
+    "avatarBucketPrivate": true,
+    "avatarMaxBytes": 524288,
+    "runtimeUpdateTitleAllowed": true,
+    "runtimeUpdateConfidenceAllowed": false,
+    "rlsSql": "pass; rolled back fixtures"
+  },
+  "docker": {"bothServicesBuilt": true, "realOnnxReady": true, "adminRegressionRealOnnx": "pass"},
+  "accountDeletion": "BLOCKED",
+  "physicalMobileCamera": "NOT TESTED"
+}

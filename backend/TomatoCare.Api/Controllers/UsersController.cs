@@ -25,8 +25,9 @@ public sealed class UsersController(TomatoCareDb db, TimeProvider clock) : Contr
     {
         var row = await db.Profiles.FindAsync([User.UserId()], cancellation);
         if (row is null) return NotFound();
+        if (input.AvatarUrl is not null && input.AvatarUrl != row.AvatarUrl)
+            return Problem(statusCode: 400, title: "Ảnh đại diện phải lấy từ kho ảnh riêng của tài khoản.");
         row.FullName = input.FullName?.Trim();
-        row.AvatarUrl = input.AvatarUrl;
         row.UpdatedAt = clock.GetUtcNow();
         await db.SaveChangesAsync(cancellation);
         return Ok(ProfileResponse.From(row));

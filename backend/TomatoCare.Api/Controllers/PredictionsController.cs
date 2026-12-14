@@ -21,7 +21,8 @@ public sealed class PredictionsController(
     private static readonly Expression<Func<Prediction, HistoryItem>> History = row =>
         new HistoryItem(row.Id, row.DiseaseId, row.ModelId, row.PredictedClass, row.Confidence, row.InferenceTimeMs,
             row.Status, row.CreatedAt, row.ImagePath != null, row.Mode, row.Disease == null ? null : row.Disease.DisplayNameVi,
-            row.Model.Version, row.IsLowConfidence, row.Model.TaskType, row.Disease == null ? null : row.Disease.Category);
+            row.Model.Version, row.IsLowConfidence, row.Model.TaskType, row.Disease == null ? null : row.Disease.Category,
+            row.Title, row.PersonalNote);
 
     [HttpPost, AllowAnonymous, EnableRateLimiting("prediction")]
     [Consumes("multipart/form-data")]
@@ -112,13 +113,73 @@ public sealed class PredictionsController(
             ModelState.AddModelError("from", "Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.");
             return ValidationProblem(ModelState);
         }
+        var rows = await FilterHistoryAsync(filter, cancellation);
+        var total = await rows.CountAsync(cancellation);
+        var items = await rows.OrderByDescending(row => row.CreatedAt).ThenBy(row => row.Id)
+            .Skip((filter.Page - 1) * filter.PageSize).Take(filter.PageSize)
+            .Select(History)
+            .ToListAsync(cancellation);
+        return Ok(new PageResult<HistoryItem>(items, filter.Page, filter.PageSize, total));
+    }
+
+    [HttpGet("export"), Authorize]
+    public async Task<IActionResult> Export([FromQuery] HistoryQuery filter, CancellationToken cancellation)
+    {
+        if (filter.From > filter.To)
+        {
+            ModelState.AddModelError("from", "Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.");
+            return ValidationProblem(ModelState);
+        }
+
+        var rows = await FilterHistoryAsync(filter, cancellation);
+        var results = await rows.OrderByDescending(row => row.CreatedAt).ThenBy(row => row.Id)
+            .Take(HistoryCsv.MaxRows + 1)
+            .Select(row => new HistoryCsvRow(row.Id, row.Title, row.CreatedAt,
+                row.Disease == null ? row.PredictedClass : row.Disease.DisplayNameVi, row.Confidence,
+                TomatoCareDb.CountRegions(row.Detections), row.Model.Version, row.InferenceTimeMs, row.PersonalNote,
+                db.Feedbacks.Any(reply => reply.PredictionId == row.Id && reply.UserId == row.UserId)))
+            .ToListAsync(cancellation);
+        Response.Headers.CacheControl = "no-store";
+        Response.Headers["X-History-Export-Truncated"] = results.Count > HistoryCsv.MaxRows ? "true" : "false";
+        return File(HistoryCsv.Encode(results.Take(HistoryCsv.MaxRows)), "text/csv; charset=utf-8", "tomatocare-lich-su.csv");
+    }
+
+    [HttpPut("{id:guid}/metadata"), Authorize]
+    public async Task<ActionResult<HistoryMetadata>> UpdateMetadata(Guid id, HistoryMetadata input, CancellationToken cancellation)
+    {
+        var user = User.UserId();
+        var title = Normalize(input.Title);
+        var note = Normalize(input.PersonalNote);
+        var rows = db.Predictions.Where(row => row.Id == id && row.UserId == user && row.Status == "completed");
+        if (db.Database.IsRelational())
+        {
+            if (await rows.ExecuteUpdateAsync(update => update.SetProperty(row => row.Title, title)
+                    .SetProperty(row => row.PersonalNote, note), cancellation) == 0)
+                return NotFound();
+        }
+        else
+        {
+            var row = await rows.SingleOrDefaultAsync(cancellation);
+            if (row is null) return NotFound();
+            row.Title = title;
+            row.PersonalNote = note;
+            await db.SaveChangesAsync(cancellation);
+        }
+        return Ok(new HistoryMetadata(title, note));
+    }
+
+    private static string? Normalize(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private async Task<IQueryable<Prediction>> FilterHistoryAsync(HistoryQuery filter, CancellationToken cancellation)
+    {
         var userId = User.UserId();
         var rows = db.Predictions.AsNoTracking().Where(row => row.UserId == userId && row.Status != "pending");
         if (!string.IsNullOrWhiteSpace(filter.Query))
         {
             var term = filter.Query.Trim().ToLowerInvariant();
             rows = rows.Where(row => row.PredictedClass != null && row.PredictedClass.ToLower().Contains(term) ||
-                row.Disease != null && row.Disease.DisplayNameVi.ToLower().Contains(term));
+                row.Disease != null && row.Disease.DisplayNameVi.ToLower().Contains(term) ||
+                row.Title != null && row.Title.ToLower().Contains(term));
         }
         if (filter.Mode is not null) rows = rows.Where(row => row.Mode == filter.Mode);
         if (filter.DiseaseId is Guid disease)
@@ -138,12 +199,7 @@ public sealed class PredictionsController(
         }
         if (filter.From is DateTimeOffset from) rows = rows.Where(row => row.CreatedAt >= from.ToUniversalTime());
         if (filter.To is DateTimeOffset to) rows = rows.Where(row => row.CreatedAt <= to.ToUniversalTime());
-        var total = await rows.CountAsync(cancellation);
-        var items = await rows.OrderByDescending(row => row.CreatedAt).ThenBy(row => row.Id)
-            .Skip((filter.Page - 1) * filter.PageSize).Take(filter.PageSize)
-            .Select(History)
-            .ToListAsync(cancellation);
-        return Ok(new PageResult<HistoryItem>(items, filter.Page, filter.PageSize, total));
+        return rows;
     }
 
     [HttpGet("{id:guid}"), Authorize]
@@ -151,10 +207,12 @@ public sealed class PredictionsController(
     {
         var userId = User.UserId();
         var isAdmin = await db.Profiles.AnyAsync(row => row.Id == userId && row.Role == "admin", cancellation);
-        var row = await db.Predictions.AsNoTracking().Where(item => item.Id == id && item.Status != "pending" &&
-            (item.UserId == userId || isAdmin)).Select(History).SingleOrDefaultAsync(cancellation);
-        if (row is null) return NotFound();
-        return Ok(row);
+        var rows = db.Predictions.AsNoTracking().Where(item => item.Id == id && item.Status != "pending");
+        var row = await rows.Where(item => item.UserId == userId).Select(History).SingleOrDefaultAsync(cancellation);
+        if (row is not null) return Ok(row);
+        if (!isAdmin) return NotFound();
+        var technical = await rows.Select(History).SingleOrDefaultAsync(cancellation);
+        return technical is null ? NotFound() : Ok(technical with { Title = null, PersonalNote = null });
     }
 
     [HttpGet("{id:guid}/report"), Authorize]
@@ -175,7 +233,7 @@ public sealed class PredictionsController(
             .Select(item => new FeedbackResponseData(item.IsCorrect, item.SuggestedClass, item.Comment)).SingleOrDefaultAsync(cancellation);
         var item = new HistoryItem(row.Id, row.DiseaseId, row.ModelId, row.PredictedClass, row.Confidence, row.InferenceTimeMs,
             row.Status, row.CreatedAt, row.ImagePath != null, row.Mode, row.Disease?.DisplayNameVi, row.Model.Version,
-            row.IsLowConfidence, row.Model.TaskType, row.Disease?.Category);
+            row.IsLowConfidence, row.Model.TaskType, row.Disease?.Category, row.Title, row.PersonalNote);
         return Ok(new SavedPredictionDetail(item, result, feedback));
     }
 

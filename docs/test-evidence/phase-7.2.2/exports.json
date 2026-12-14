@@ -1,0 +1,77 @@
+{
+  "model": {
+    "name": "YOLO26-M",
+    "version": "fp32-500087cc5768",
+    "taskType": "detection"
+  },
+  "samples": [
+    {
+      "name": "single",
+      "boxes": 1,
+      "modelInferenceMs": 4464.45,
+      "pdf": {
+        "ms": 2134,
+        "bytes": 37242
+      }
+    },
+    {
+      "name": "no-detection",
+      "boxes": 0,
+      "modelInferenceMs": 3969.1,
+      "pdf": {
+        "ms": 2116,
+        "bytes": 20772
+      }
+    },
+    {
+      "name": "healthy",
+      "boxes": 5,
+      "modelInferenceMs": 3847.98,
+      "pdf": {
+        "ms": 2134,
+        "bytes": 350997
+      }
+    },
+    {
+      "name": "many-regions",
+      "boxes": 18,
+      "modelInferenceMs": 4424.84,
+      "pdf": {
+        "ms": 84,
+        "bytes": 268423
+      }
+    },
+    {
+      "name": "portrait-exif",
+      "boxes": 1,
+      "modelInferenceMs": 3708.43,
+      "pdf": {
+        "ms": 2117,
+        "bytes": 267132
+      }
+    },
+    {
+      "name": "multiple",
+      "boxes": 2,
+      "modelInferenceMs": 4001.94,
+      "pdf": {
+        "ms": 2134,
+        "bytes": 272578
+      },
+      "overlay": {
+        "ms": 984,
+        "bytes": 132754
+      },
+      "filteredOverlay": {
+        "ms": 173,
+        "bytes": 123789
+      }
+    }
+  ],
+  "historicalPdf": {
+    "ms": 191,
+    "bytes": 273739
+  },
+  "verifiedGuestAndPrivateHistory": true,
+  "recoveredAfterExpiredSignedUrl": true
+}

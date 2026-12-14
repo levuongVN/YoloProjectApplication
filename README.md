@@ -119,3 +119,7 @@ sh scripts/docker-app.sh stop
 ## Checkpoint chất lượng đầu vào
 
 [Audit baseline](docs/PRE_DEPLOYMENT_AUDIT.md) · [Phase 7.2.1](docs/PHASE_7_2_1.md) · [Đo chất lượng ảnh](docs/AI_INPUT_QUALITY_REPORT.md) · [Kiểm thử ngoài phạm vi](docs/OUT_OF_DOMAIN_TEST_REPORT.md)
+
+## Báo cáo và dữ liệu người dùng
+
+Tải PDF hoặc ảnh từ kết quả và lịch sử. Hồ sơ có avatar private và đổi email xác minh. Kết quả đã lưu hỗ trợ tiêu đề, ghi chú và xuất CSV theo bộ lọc. [Bàn giao 7.2.2](docs/PHASE_7_2_2.md) · [Hướng dẫn xuất kết quả](docs/PDF_EXPORT_GUIDE.md) · [Vòng đời tài khoản](docs/ACCOUNT_LIFECYCLE.md)
