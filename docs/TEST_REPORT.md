@@ -50,3 +50,7 @@ Chưa kiểm thử tất cả tổ hợp mã HTTP ở mọi form, audit tương 
 Baseline `26d180a`, Vitest 13/13, Playwright Chromium 31/31 và xUnit 36/36 bài mặc định. Checkpoint 7.2.2 chạy lại với frontend build/lint đạt, Vitest 13/13, Chromium 34/34, nhóm tập trung ba engine 27/27, xUnit 41/41 bài mặc định. Benchmark/parity opt-in được ghi riêng là skipped trong lượt xUnit thường. Các smoke Docker ONNX thật, Auth/Mailpit, private Storage, CSV PostgreSQL và Admin được chạy trực tiếp trên fixture. Xóa tài khoản BLOCKED. Camera vật lý NOT TESTED. [Báo cáo chi tiết](PHASE_7_2_2.md)
 
 Closeout bổ sung trường hợp PDF 300 vùng tổng hợp, avatar đồng thời, mật khẩu sai trong đổi email, hồi quy CSV và nâng cấp database đang có lịch sử. Linux xUnit mặc định đạt 46/46. [Closeout và kết quả opt-in](PHASE_7_2_2_CLOSEOUT.md)
+
+## Phase 7.2.2a
+
+Đã so sánh ban, session revoke và trạng thái xóa thử trên Auth, Backend, Admin và avatar private. SQL RLS kiểm tra quyền theo trạng thái và tài khoản. USER-05 BLOCKED, do đó các ca xóa thật và phục hồi job chưa chạy. [Báo cáo vòng đời](ACCOUNT_LIFECYCLE_TEST_REPORT.md)

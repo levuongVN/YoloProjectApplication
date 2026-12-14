@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "operation": "profile-read",
+  "before": 200,
+  "during": 503,
+  "after": 200
+}

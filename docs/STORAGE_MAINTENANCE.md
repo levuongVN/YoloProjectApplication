@@ -22,3 +22,7 @@ Dùng `--id=<uuid>` nhiều lần để giới hạn lần chạy vào các bả
 - `--prune-expired-claims` xóa dấu nhận đã hết hạn hơn một giờ và không còn prediction. Dùng dry-run để xem số lượng. Sau khi dọn dấu nhận, gọi xóa lặp lại một ID đã dọn có thể nhận HTTP 404.
 
 Kiểm thử với dữ liệu dùng một lần bằng `node frontend/scripts/smoke-maintenance-phase41.mjs`. Thiết lập môi trường local theo [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Xem [hướng dẫn xóa object của Supabase](https://supabase.com/docs/guides/storage/management/delete-objects).
+
+## Phạm vi vòng đời tài khoản
+
+Maintenance hiện xử lý ảnh và receipt theo prediction ID, giữ khóa advisory theo prediction. Bucket avatar có gate trạng thái và phiên riêng. Điều phối cleanup theo account cần durable job và thứ tự khóa account trước prediction. Chưa có lệnh xóa account hoặc dọn avatar mồ côi hàng loạt. [Runbook](ACCOUNT_DELETION_RUNBOOK.md)

@@ -1,0 +1,27 @@
+{
+  "mode": "fixture-boundary-audit",
+  "isolated": true,
+  "active": {
+    "authProfile": 200,
+    "appProfileUpdate": 200,
+    "ownStorageUpload": 200,
+    "postgrestBusinessRead": 403,
+    "avatarObjects": 1
+  },
+  "banned": {
+    "authProfile": 403,
+    "appProfileUpdate": 200,
+    "ownStorageUpload": 200,
+    "postgrestBusinessRead": 403,
+    "avatarObjects": 1,
+    "sessions": 1
+  },
+  "revoked": {
+    "authProfile": 403,
+    "appProfileUpdate": 200,
+    "ownStorageUpload": 200,
+    "postgrestBusinessRead": 403,
+    "avatarObjects": 1,
+    "sessions": 0
+  }
+}

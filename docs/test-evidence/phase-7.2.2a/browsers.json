@@ -1,0 +1,52 @@
+{
+  "evidence": [
+    {
+      "engine": "chromium",
+      "status": "PASS",
+      "assertions": [
+        "skip link activation and main focus",
+        "real ONNX upload, mobile overflow, action contrast and target, zoom overlay and focus return",
+        "sign-in and authenticated save, history overlay, user Admin denial, account-switch privacy, Admin access"
+      ],
+      "version": "159.0.8154.6",
+      "geometry": {
+        "buttonWidth": 324,
+        "buttonHeight": 44,
+        "contrastRatio": 7.130310076434003
+      },
+      "overlayErrorPx": 0.000004096096887451495
+    },
+    {
+      "engine": "firefox",
+      "status": "PASS",
+      "assertions": [
+        "skip link activation and main focus",
+        "real ONNX upload, mobile overflow, action contrast and target, zoom overlay and focus return",
+        "sign-in and authenticated save, history overlay, user Admin denial, account-switch privacy, Admin access"
+      ],
+      "version": "159.0",
+      "geometry": {
+        "buttonWidth": 324,
+        "buttonHeight": 44,
+        "contrastRatio": 7.130310076434003
+      },
+      "overlayErrorPx": 0.00001210748961000263
+    },
+    {
+      "engine": "webkit",
+      "status": "PASS",
+      "assertions": [
+        "skip link activation and main focus",
+        "real ONNX upload, mobile overflow, action contrast and target, zoom overlay and focus return",
+        "sign-in and authenticated save, history overlay, user Admin denial, account-switch privacy, Admin access"
+      ],
+      "version": "27.2",
+      "geometry": {
+        "buttonWidth": 324,
+        "buttonHeight": 44,
+        "contrastRatio": 7.130310076434003
+      },
+      "overlayErrorPx": 0.00001384187926589675
+    }
+  ]
+}

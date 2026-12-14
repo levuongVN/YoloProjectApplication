@@ -45,3 +45,9 @@ Image runtime chạy non-root với filesystem chỉ đọc, capability drop và
 Báo cáo PDF và JPEG vẽ box tại browser. PDF chỉ dùng text, hình vector và ảnh raster. Ảnh lịch sử dùng signed URL cùng Supabase origin đã cấu hình, không kèm credentials và không theo redirect. Export kiểm tra lại tài khoản trước khi tải. CSV quote từng trường và thêm dấu nháy đơn cho nội dung có thể bị diễn giải thành công thức. XLS/CSV đọc lại bằng phần mềm khác có thể cần xác nhận tùy chọn nhập dữ liệu.
 
 Avatar có bucket private và một path cố định từ subject JWT. Browser chỉ có grant Storage theo policy. Profile API chặn URL avatar tùy ý. Cơ chế Auth xác minh email và cập nhật session qua callback. Xóa toàn bộ tài khoản hiện BLOCKED vì cần đồng bộ khóa ghi, retry, session và kiểm tra Admin cuối cùng. [Vòng đời tài khoản](ACCOUNT_LIFECYCLE.md)
+
+## JWT và trạng thái tài khoản 7.2.2a
+
+Cổng xác minh API kiểm tra ban, identity, chính sách trạng thái và bản ghi phiên ứng với JWT. RLS avatar bổ sung kiểm tra tương ứng vào điều kiện owner-only. RLS nghiệp vụ kiểm tra trạng thái khi xử lý câu lệnh. Credential Storage server vẫn theo cơ chế riêng. Tài khoản Admin bị khóa mất quyền ở API ngay cả khi JWT cũ còn hạn. Việc bảo toàn Admin cuối cùng trong giao dịch chuyển trạng thái đang BLOCKED.
+
+Cổng này giải quyết việc JWT còn hạn tiếp tục truy cập Backend và Avatar sau ban/revoke. GoTrue direct Auth, request Storage đã bắt đầu, các tác vụ Storage bằng credential server và signed URL đã cấp là các ranh giới riêng trong thiết kế xóa. [Kết quả fixture](ACCOUNT_LIFECYCLE_TEST_REPORT.md)

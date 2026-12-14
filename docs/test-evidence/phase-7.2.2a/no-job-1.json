@@ -1,0 +1,156 @@
+{
+  "image": "tomatocare-backend:phase722a-gate",
+  "platform": "linux/arm64",
+  "artifactSha256": "500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248",
+  "sampleSha256": "90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e",
+  "concurrency": 1,
+  "intraOp": 2,
+  "runs": [
+    {
+      "configuration": "C",
+      "requestedCpus": 2,
+      "requestedRam": "1g",
+      "platform": "linux/arm64",
+      "limits": {
+        "nanoCpus": 2000000000,
+        "memory": 1073741824,
+        "memorySwap": 1073741824
+      },
+      "starting": {
+        "cpu.max": "200000 100000",
+        "cpu.stat": "usage_usec 187371\nuser_usec 108635\nsystem_usec 78735\nnice_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "22302720",
+        "memory.max": "1073741824",
+        "memory.peak": "138473472",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.swap.max": "0"
+      },
+      "livenessMs": 4612.01,
+      "readinessStatus": 200,
+      "health": {
+        "status": "ok",
+        "predictionMode": "onnx",
+        "modelLoaded": true,
+        "modelReady": true,
+        "model": {
+          "name": "YOLO26-M",
+          "version": "fp32-500087cc5768",
+          "taskType": "detection"
+        },
+        "failureCode": null
+      },
+      "readinessMs": 4631.85,
+      "afterStartup": {
+        "cpu.max": "200000 100000",
+        "cpu.stat": "usage_usec 7307908\nuser_usec 6563278\nsystem_usec 744630\nnice_usec 0\nnr_periods 46\nnr_throttled 10\nthrottled_usec 119950\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "360046592",
+        "memory.max": "1073741824",
+        "memory.peak": "386838528",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.swap.max": "0"
+      },
+      "afterExplicitWarmup": {
+        "cpu.max": "200000 100000",
+        "cpu.stat": "usage_usec 26951109\nuser_usec 25442049\nsystem_usec 1509060\nnice_usec 0\nnr_periods 152\nnr_throttled 43\nthrottled_usec 1081868\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "504434688",
+        "memory.max": "1073741824",
+        "memory.peak": "506347520",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.swap.max": "0"
+      },
+      "explicitWarmups": 3,
+      "samples": [
+        {
+          "status": 200,
+          "httpMs": 3860.74,
+          "nativeMs": 3383.5,
+          "failureCode": null,
+          "boxes": 5,
+          "mode": "model"
+        },
+        {
+          "status": 200,
+          "httpMs": 3141.86,
+          "nativeMs": 3014.42,
+          "failureCode": null,
+          "boxes": 5,
+          "mode": "model"
+        },
+        {
+          "status": 200,
+          "httpMs": 3083.25,
+          "nativeMs": 2988.27,
+          "failureCode": null,
+          "boxes": 5,
+          "mode": "model"
+        },
+        {
+          "status": 200,
+          "httpMs": 2961.34,
+          "nativeMs": 2904.96,
+          "failureCode": null,
+          "boxes": 5,
+          "mode": "model"
+        },
+        {
+          "status": 200,
+          "httpMs": 3111.21,
+          "nativeMs": 3061.1,
+          "failureCode": null,
+          "boxes": 5,
+          "mode": "model"
+        },
+        {
+          "status": 200,
+          "httpMs": 2973.16,
+          "nativeMs": 2908.87,
+          "failureCode": null,
+          "boxes": 5,
+          "mode": "model"
+        },
+        {
+          "status": 200,
+          "httpMs": 3120.35,
+          "nativeMs": 3073.14,
+          "failureCode": null,
+          "boxes": 5,
+          "mode": "model"
+        },
+        {
+          "status": 200,
+          "httpMs": 2880.67,
+          "nativeMs": 2830.43,
+          "failureCode": null,
+          "boxes": 5,
+          "mode": "model"
+        }
+      ],
+      "httpMedianMs": 2973.16,
+      "httpP95Ms": 3120.35,
+      "afterSamples": {
+        "cpu.max": "200000 100000",
+        "cpu.stat": "usage_usec 56486714\nuser_usec 54918087\nsystem_usec 1568627\nnice_usec 0\nnr_periods 306\nnr_throttled 101\nthrottled_usec 1628771\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "533082112",
+        "memory.max": "1073741824",
+        "memory.peak": "534994944",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.swap.max": "0"
+      },
+      "afterIdle3s": {
+        "cpu.max": "200000 100000",
+        "cpu.stat": "usage_usec 56569861\nuser_usec 54969968\nsystem_usec 1599892\nnice_usec 0\nnr_periods 336\nnr_throttled 101\nthrottled_usec 1628771\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "533753856",
+        "memory.max": "1073741824",
+        "memory.peak": "534994944",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.swap.max": "0"
+      },
+      "passes": true,
+      "finalState": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Vòng đời tài khoản · Phase 7.2.2
+# Vòng đời tài khoản
 
 ## Avatar private
 
@@ -12,8 +12,6 @@ Luồng yêu cầu mật khẩu hiện tại và kiểm tra lại đúng subject
 
 ## Xóa tài khoản · BLOCKED
 
-Schema hiện có hồ sơ cascade từ `auth.users`, nhưng lịch sử và phản hồi giữ foreign key bảo vệ. Prediction save/delete khóa theo từng kết quả. Hồ sơ, feedback, Storage avatar trực tiếp qua RLS và JWT đã phát hành hiện không có chung cổng chặn ghi theo vòng đời tài khoản. Xóa identity ngay sẽ làm mất subject để tiếp tục an toàn. Xóa SQL trước cũng không hoàn tất phần object, receipt và session. Invariant Admin cuối cùng chưa được bảo vệ bằng thao tác tuần tự ở cấp tài khoản.
+Phase 7.2.2a bổ sung trạng thái hồ sơ do hệ thống quản lý. Backend kiểm tra danh tính, trạng thái và session còn hiệu lực trước khi xử lý request đã xác thực. Runtime RLS kiểm tra trạng thái cho hồ sơ, lịch sử, feedback và receipt claim. Storage avatar kiểm tra JWT của owner, trạng thái và phiên. Áp dụng migration trước khi chạy Backend này. [Schema và quyền](DATABASE.md)
 
-Một triển khai an toàn cần lưu durable deletion state trước khi thao tác, chặn mọi write mới bằng cổng account-wide áp dụng cùng lúc ở API, RLS và Storage, kiểm tra Admin cuối cùng trong giao dịch khóa, thu hồi session và từ chối JWT còn hạn tại cổng trạng thái. Tiến trình phải retry việc xử lý ảnh, avatar, lịch sử, feedback và receipt theo từng mục, đối chiếu sạch object trước khi xóa identity, và giữ trạng thái hoàn tất có thể truy vấn an toàn sau khi identity mất. Chỉ mở nút xóa sau khi kiểm thử failure/retry ở ba dịch vụ, concurrent write, cross-owner, session còn hạn và Admin cuối cùng bằng fixture.
-
-Checkpoint này giữ trạng thái BLOCKED theo yêu cầu. Chưa có API hoặc UI thực hiện xóa tài khoản và chưa có bài xóa tài khoản nào được báo PASS.
+Kiểm thử fixture chỉ ra GoTrue vẫn nhận thay đổi metadata qua direct Auth khi trạng thái ứng dụng là `deletion_requested` và Auth chưa bị khóa. Việc tuần tự hóa các request đang chạy, duy trì Admin cuối cùng, chạy cleanup qua nhiều dịch vụ và phục hồi job sau restart vẫn là điều kiện nghiệm thu. Chưa có thao tác xóa tài khoản cho người dùng. [Thiết kế](ACCOUNT_LIFECYCLE_DESIGN.md) · [Bằng chứng](ACCOUNT_LIFECYCLE_TEST_REPORT.md) · [Runbook](ACCOUNT_DELETION_RUNBOOK.md)

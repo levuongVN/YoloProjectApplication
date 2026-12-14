@@ -124,3 +124,8 @@
 - Avatar private, xác minh đổi email, tiêu đề và ghi chú riêng, CSV theo bộ lọc.
 - Xóa tài khoản BLOCKED theo kế hoạch trong [ACCOUNT_LIFECYCLE](ACCOUNT_LIFECYCLE.md).
 - Kết quả chạy thực tế ở [PHASE_7_2_2](PHASE_7_2_2.md). Chờ review trước Phase 7.2.3.
+
+## Checkpoint Phase 7.2.2a
+
+- Hoàn thiện cổng trạng thái/phiên cho Backend, runtime RLS và avatar. Giữ USER-05 BLOCKED đến khi có write drain, durable cleanup, bảo vệ Admin cuối cùng và kiểm thử recovery.
+- Kiểm thử thiết bị camera vật lý còn chờ. [Phase 7.2.2a](PHASE_7_2_2A.md)

@@ -71,3 +71,9 @@ Backup gồm Auth users/identities, dữ liệu app và receipt claims. Khóa k�
 Hai cột nullable `predictions.title` và `personal_note` có CHECK độ dài. Runtime chỉ được cấp UPDATE bổ sung cho hai cột. RLS của hàng giữ điều kiện owner và API chỉ cập nhật completed. Do quyền đọc kỹ thuật của Admin đã có trên hàng dự đoán, API loại nội dung riêng khỏi response kỹ thuật khi người gọi không phải owner. Browser role không có grant trực tiếp vào bảng.
 
 Rollback không phá dữ liệu bằng cách quay về application image trước và giữ nguyên cột nullable cùng bucket. Nếu cần gỡ schema, phải sao lưu metadata, ngừng ghi bằng ứng dụng cũ, rồi mới thu hồi grant và drop cột sau khi được duyệt. Bucket phải được dọn qua Storage API và kiểm tra trống trước khi gỡ migration. [Vòng đời tài khoản](ACCOUNT_LIFECYCLE.md)
+
+## Trạng thái tài khoản 7.2.2a
+
+`profiles.lifecycle_state` mặc định `active` cho hồ sơ đã có và hồ sơ mới. `deletion_requested` và `deleting` yêu cầu `lifecycle_changed_at`. Runtime và browser không có grant ghi các cột này. SQL migration có restrictive policy cho profile, prediction, feedback, receipt claim và bucket avatar. Hàm private có `search_path` rỗng và giới hạn EXECUTE theo role. Hàm lookup chung nhận subject/session do các wrapper nội bộ cung cấp. Browser role thiếu USAGE trên schema private và chỉ có quyền chạy wrapper avatar được policy gọi.
+
+Migration đã áp dụng trên fixture mới và fixture review hiện có. App mới yêu cầu migration. Nếu phải trả app image cũ, giữ cổng RLS đã áp dụng và xem review về khả năng truy cập qua API trước khi mở lại môi trường. [Thiết kế](ACCOUNT_LIFECYCLE_DESIGN.md)

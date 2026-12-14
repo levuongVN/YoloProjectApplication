@@ -145,6 +145,7 @@ app.Use(async (context, next) =>
     if (context.User.Identity?.IsAuthenticated == true) context.Response.Headers.CacheControl = "no-store";
     await next(context);
 });
+if (postgres) app.UseMiddleware<ActiveAccountMiddleware>();
 app.UseAuthorization();
 app.UseRateLimiter();
 
