@@ -23,3 +23,7 @@
 ## Ghi nhận và nghiệm thu
 
 Mỗi nhóm có input, điều kiện, kỳ vọng, thực tế và bằng chứng trong [TEST_REPORT.md](TEST_REPORT.md). `PASS` chỉ áp dụng cho các assertion đã chạy. `NOT TESTED` dành cho trường hợp chưa chạy và `BLOCKED` dành cho phụ thuộc thiếu. Nghiệm thu đầy đủ cần xử lý lỗi Critical/High, xác minh các tiêu chí bắt buộc và ghi rõ mọi giới hạn. Phân loại Critical, High, Medium, Low theo ảnh hưởng tới quyền, dữ liệu, luồng chính và khả năng sử dụng.
+
+## Gate hiện hành
+
+Phase 7.2 Final kiểm tra Guest/User/Admin trên Docker ONNX và Supabase local, schema mới/nâng cấp, JWT đã thu hồi, avatar và ảnh owner-only. USER-05 không thuộc ma trận nghiệm thu hiện hành. Hosted, SMTP thật và camera vật lý có checklist riêng. [Audit cuối](FINAL_MVP_AUDIT.md)

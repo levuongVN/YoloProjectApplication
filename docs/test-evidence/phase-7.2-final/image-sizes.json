@@ -1,0 +1,18 @@
+{
+  "validation_parity": {
+    "count": 34,
+    "min": 37489,
+    "median": 64796.5,
+    "mean": 63525.15,
+    "p95": 82930,
+    "max": 90128
+  },
+  "reference_photos": {
+    "count": 11,
+    "min": 7018,
+    "median": 115688,
+    "mean": 95317.91,
+    "p95": 156140,
+    "max": 156140
+  }
+}

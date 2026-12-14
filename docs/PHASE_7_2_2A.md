@@ -1,5 +1,7 @@
 # Phase 7.2.2a · Vòng đời tài khoản
 
+> Hồ sơ lịch sử. Quyết định phạm vi hiện hành xem tại [MVP Scope Freeze](MVP_SCOPE_FREEZE.md).
+
 **PARTIAL · USER-05 BLOCKED.** Checkpoint 7.2.2 là `a53016b`. Phase này bổ sung cổng chặn truy cập theo trạng thái/phiên ở Backend, PostgreSQL runtime và Storage avatar. Thiết kế xóa tài khoản được ghi riêng để review các điều kiện cần đáp ứng trước khi thêm API và UI. [Thiết kế](ACCOUNT_LIFECYCLE_DESIGN.md) · [Báo cáo kiểm thử](ACCOUNT_LIFECYCLE_TEST_REPORT.md) · [Runbook](ACCOUNT_DELETION_RUNBOOK.md)
 
 | Hạng mục | Trạng thái | Phạm vi |

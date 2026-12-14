@@ -1,0 +1,12 @@
+{
+  "projects": [
+    {
+      "project": "TomatoCare.Api.csproj",
+      "vulnerablePackages": []
+    },
+    {
+      "project": "TomatoCare.Tests.csproj",
+      "vulnerablePackages": []
+    }
+  ]
+}

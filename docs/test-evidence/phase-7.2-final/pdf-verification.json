@@ -1,0 +1,52 @@
+{
+  "300-regions-synthetic.pdf": {
+    "pages": 9,
+    "embedSelectableVietnamese": true,
+    "headerFooterAndNumbering": true,
+    "noReplacementCharacter": true,
+    "synthetic": true,
+    "verifiedRegionsConfidenceAndCoordinates": 300
+  },
+  "healthy.pdf": {
+    "pages": 1,
+    "embedSelectableVietnamese": true,
+    "headerFooterAndNumbering": true,
+    "noReplacementCharacter": true
+  },
+  "many-regions.pdf": {
+    "pages": 2,
+    "embedSelectableVietnamese": true,
+    "headerFooterAndNumbering": true,
+    "noReplacementCharacter": true
+  },
+  "multiple.pdf": {
+    "pages": 1,
+    "embedSelectableVietnamese": true,
+    "headerFooterAndNumbering": true,
+    "noReplacementCharacter": true
+  },
+  "no-detection.pdf": {
+    "pages": 1,
+    "embedSelectableVietnamese": true,
+    "headerFooterAndNumbering": true,
+    "noReplacementCharacter": true
+  },
+  "portrait-exif.pdf": {
+    "pages": 1,
+    "embedSelectableVietnamese": true,
+    "headerFooterAndNumbering": true,
+    "noReplacementCharacter": true
+  },
+  "saved-report-fixture.pdf": {
+    "pages": 2,
+    "embedSelectableVietnamese": true,
+    "headerFooterAndNumbering": true,
+    "noReplacementCharacter": true
+  },
+  "single.pdf": {
+    "pages": 1,
+    "embedSelectableVietnamese": true,
+    "headerFooterAndNumbering": true,
+    "noReplacementCharacter": true
+  }
+}

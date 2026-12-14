@@ -33,3 +33,7 @@ Khởi động bằng `sh scripts/start-local.sh` và dùng URL frontend đượ
 - **Trạng thái hệ thống** hiển thị phản hồi API, kết nối PostgreSQL và readiness từ ONNX. Auth và Storage hiển thị “Chưa kiểm tra” vì trang không chạy probe riêng hai dịch vụ đó.
 
 Bảo trì ảnh local qua [runbook Storage Maintenance](STORAGE_MAINTENANCE.md).
+
+## Phạm vi Admin MVP
+
+Quyền Admin cấp qua SQL kiểm soát như hướng dẫn trên. Các trang đang mở gồm Dashboard, danh mục bệnh, người dùng, feedback, Model Registry và System Status. Quyền Admin không cấp URL của ảnh private của người khác. [Phạm vi đóng băng](MVP_SCOPE_FREEZE.md)

@@ -1,0 +1,1 @@
+ONNX browser smoke passed: four attributed photos, grouped boxes and pan, secondary-class history, save, isolation, feedback and deletion.

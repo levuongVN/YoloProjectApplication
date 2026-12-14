@@ -1,5 +1,7 @@
 # Phase 7.2.2 · Hoàn thiện chức năng người dùng
 
+> Hồ sơ lịch sử. Quyết định phạm vi hiện hành xem tại [MVP Scope Freeze](MVP_SCOPE_FREEZE.md).
+
 Checkpoint riêng của 7.2.1 là `26d180a`. Baseline chạy lại thành công với Vitest 13/13, Chromium 31/31, xUnit 36/36 bài mặc định và hai bài ONNX opt-in bỏ qua. Camera vật lý ở 7.2.1 vẫn **NOT TESTED**. Bản ghi ảnh ngoài phạm vi chỉ mô tả sáu đối chứng trong lượt thử.
 
 | Hạng mục | Trạng thái | Kết quả |

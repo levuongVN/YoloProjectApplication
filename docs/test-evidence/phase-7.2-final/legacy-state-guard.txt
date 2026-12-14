@@ -1,0 +1,1 @@
+PASS: final migration refused a synthetic non-active profile and the transaction rolled back.

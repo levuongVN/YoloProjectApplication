@@ -1,0 +1,18 @@
+{
+  "ownerRows": 1203,
+  "cap": 1000,
+  "requestsMs": [
+    85.8,
+    82,
+    35.4,
+    60.7,
+    37.5
+  ],
+  "bytes": 182260,
+  "forbiddenOtherEditStatus": 404,
+  "csvFormulaNeutralized": true,
+  "originalConfidence": 0.87,
+  "ownerOnly": true,
+  "uiFiltersAndDownload": true,
+  "uiTruncationNotice": true
+}

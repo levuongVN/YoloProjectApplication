@@ -1,0 +1,46 @@
+{
+  "ArtifactName": "tomatocare-backend:mvp-final",
+  "ArtifactType": "container_image",
+  "os": {
+    "Family": "ubuntu",
+    "Name": "24.04"
+  },
+  "imageId": "sha256:f3f339be6e8d9b1a24354db31f0e302f3d84eafc5f551de2404fa0dcf8547298",
+  "digests": [
+    "tomatocare-backend@sha256:f3f339be6e8d9b1a24354db31f0e302f3d84eafc5f551de2404fa0dcf8547298"
+  ],
+  "filter": [
+    "CRITICAL",
+    "HIGH"
+  ],
+  "targets": [
+    {
+      "target": "tomatocare-backend:mvp-final (ubuntu 24.04)",
+      "class": "os-pkgs",
+      "type": "ubuntu",
+      "packageCount": 112,
+      "findings": []
+    },
+    {
+      "target": "app/TomatoCare.Api.deps.json",
+      "class": "lang-pkgs",
+      "type": "dotnet-core",
+      "packageCount": 26,
+      "findings": []
+    },
+    {
+      "target": "usr/share/dotnet/shared/Microsoft.AspNetCore.App/10.0.16/Microsoft.AspNetCore.App.deps.json",
+      "class": "lang-pkgs",
+      "type": "dotnet-core",
+      "packageCount": 1,
+      "findings": []
+    },
+    {
+      "target": "usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/Microsoft.NETCore.App.deps.json",
+      "class": "lang-pkgs",
+      "type": "dotnet-core",
+      "packageCount": 1,
+      "findings": []
+    }
+  ]
+}

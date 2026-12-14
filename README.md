@@ -123,3 +123,7 @@ sh scripts/docker-app.sh stop
 ## Báo cáo và dữ liệu người dùng
 
 Tải PDF hoặc ảnh từ kết quả và lịch sử. Hồ sơ có avatar private và đổi email xác minh. Kết quả đã lưu hỗ trợ tiêu đề, ghi chú và xuất CSV theo bộ lọc. [Bàn giao 7.2.2](docs/PHASE_7_2_2.md) · [Hướng dẫn xuất kết quả](docs/PDF_EXPORT_GUIDE.md) · [Vòng đời tài khoản](docs/ACCOUNT_LIFECYCLE.md)
+
+## Nghiệm thu MVP
+
+Phạm vi đồ án đã được đóng băng. Tự xóa toàn bộ tài khoản được hoãn. Xóa từng kết quả vẫn có trong lịch sử. Xem [audit cuối](docs/FINAL_MVP_AUDIT.md), [đánh giá Supabase Free](docs/FREE_TIER_READINESS.md) và [phạm vi MVP](docs/MVP_SCOPE_FREEZE.md).

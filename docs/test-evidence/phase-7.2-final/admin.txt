@@ -1,0 +1,1 @@
+Phase 6 Admin browser + API passed: Supabase roles/RLS, period and detections, classified feedback, catalog, registry, status, private images, role revocation and real ONNX overlay.

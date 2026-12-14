@@ -1,5 +1,7 @@
 # Runbook xóa tài khoản · Phase 7.2.2a
 
+> Hồ sơ lịch sử. Quyết định phạm vi hiện hành xem tại [MVP Scope Freeze](MVP_SCOPE_FREEZE.md).
+
 **USER-05 BLOCKED.** Bản review chỉ có cổng kiểm tra trạng thái và phiên. Chưa có endpoint xóa riêng, thao tác trong hồ sơ, hàng đợi, worker hay chức năng retry tài khoản. Workflow vận hành hiện tại chỉ dành cho kiểm thử fixture hoặc đối soát dữ liệu đang có.
 
 ## Kiểm tra hiện tại

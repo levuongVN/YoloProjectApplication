@@ -1,0 +1,36 @@
+BEGIN
+INSERT 0 3
+UPDATE 1
+SET
+DO
+RESET
+SET
+DO
+RESET
+SET
+              set_config              
+--------------------------------------
+ 0645fd2b-9089-4368-a6a7-d92c9b2b9e81
+(1 row)
+
+DO
+              set_config              
+--------------------------------------
+ 0645fd2b-9089-4368-a6a7-d92c9b2b9e82
+(1 row)
+
+DO
+              set_config              
+--------------------------------------
+ 0645fd2b-9089-4368-a6a7-d92c9b2b9e83
+(1 row)
+
+DO
+ set_config 
+------------
+ 
+(1 row)
+
+DO
+RESET
+ROLLBACK

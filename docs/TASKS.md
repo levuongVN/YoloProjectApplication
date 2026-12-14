@@ -116,16 +116,17 @@
 
 - Audit baseline và trạng thái triển khai trong [PRE_DEPLOYMENT_AUDIT](PRE_DEPLOYMENT_AUDIT.md).
 - Xác minh cảnh báo chất lượng, JPEG trước upload, trạng thái API, camera file picker và ảnh ngoài phạm vi trong [bàn giao 7.2.1](PHASE_7_2_1.md).
-- Nghiệm thu Android Chrome/iPhone Safari trên thiết bị thật còn chờ. Phase 7.2.2–7.2.4 chờ chủ dự án cho phép tiếp tục.
+- Nghiệm thu Android Chrome/iPhone Safari trên thiết bị thật còn chờ. Xem phạm vi và gate hiện hành trong [MVP Scope Freeze](MVP_SCOPE_FREEZE.md).
 
 ## Checkpoint Phase 7.2.2
 
 - Tải PDF, ảnh dùng cho nhận diện, ảnh có box và ảnh theo lớp lọc.
 - Avatar private, xác minh đổi email, tiêu đề và ghi chú riêng, CSV theo bộ lọc.
-- Xóa tài khoản BLOCKED theo kế hoạch trong [ACCOUNT_LIFECYCLE](ACCOUNT_LIFECYCLE.md).
-- Kết quả chạy thực tế ở [PHASE_7_2_2](PHASE_7_2_2.md). Chờ review trước Phase 7.2.3.
+- Xóa tài khoản từng bị BLOCKED ở checkpoint này. Phạm vi cuối đã hoãn USER-05.
+- Kết quả chạy thực tế ở [PHASE_7_2_2](PHASE_7_2_2.md). Xem lộ trình hiện hành ở cuối file.
 
-## Checkpoint Phase 7.2.2a
+## Phase 7.2 Final
 
-- Hoàn thiện cổng trạng thái/phiên cho Backend, runtime RLS và avatar. Giữ USER-05 BLOCKED đến khi có write drain, durable cleanup, bảo vệ Admin cuối cùng và kiểm thử recovery.
-- Kiểm thử thiết bị camera vật lý còn chờ. [Phase 7.2.2a](PHASE_7_2_2A.md)
+- USER-05 **DEFERRED – OUT OF MVP SCOPE**. Hủy các kế hoạch mở rộng 7.2.2b–d và 7.2.3. Phase 7.2 Final thay 7.2.4.
+- Giữ cổng phiên, role Admin, owner RLS và xóa từng kết quả. [Kiểm thử cuối](FINAL_MVP_AUDIT.md)
+- Trước khi triển khai, xác minh Hosted Free, SMTP, camera thiết bị thật và giấy phép phân phối. [Phạm vi và gate](MVP_SCOPE_FREEZE.md)

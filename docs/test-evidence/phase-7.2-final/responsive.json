@@ -1,0 +1,380 @@
+{
+  "browser": "Chromium",
+  "checks": [
+    {
+      "route": "/",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/nhan-dien",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/nhan-dien",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/nhan-dien",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/nhan-dien",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/nhan-dien",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/thu-vien-benh",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/thu-vien-benh",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/thu-vien-benh",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/thu-vien-benh",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/thu-vien-benh",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/lich-su",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/lich-su",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/lich-su",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/lich-su",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/lich-su",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/lich-su/:id",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/lich-su/:id",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/lich-su/:id",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/lich-su/:id",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/lich-su/:id",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/ho-so",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/ho-so",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/ho-so",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/ho-so",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/ho-so",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/diseases",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/diseases",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/diseases",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/diseases",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/diseases",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/users",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/users",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/users",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/users",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/users",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/feedbacks",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/feedbacks",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/feedbacks",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/feedbacks",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/feedbacks",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/models",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/models",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/models",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/models",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/models",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/system",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/system",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/system",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/system",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/admin/system",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/dang-nhap",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/dang-nhap",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/dang-nhap",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/dang-nhap",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/dang-nhap",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/dang-ky",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/dang-ky",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/dang-ky",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/dang-ky",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/dang-ky",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/quen-mat-khau",
+      "width": 320,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/quen-mat-khau",
+      "width": 390,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/quen-mat-khau",
+      "width": 768,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/quen-mat-khau",
+      "width": 1024,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/quen-mat-khau",
+      "width": 1440,
+      "horizontalOverflowPx": 0
+    }
+  ]
+}

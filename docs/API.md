@@ -108,4 +108,4 @@ PDF và ảnh xuất tạo trong trình duyệt. Với lịch sử, API ký ản
 
 ## Trạng thái phiên tài khoản
 
-Backend PostgreSQL đối chiếu `session_id` của JWT với identity, trạng thái hồ sơ và phiên Supabase trước khi xử lý request đã xác thực. Trạng thái tài khoản hoặc phiên không còn hoạt động trả 403. Lỗi DB tại cổng xác minh trả 503. JWT còn hạn vẫn có thể bị từ chối sau ban hoặc logout. Cần chạy migration 7.2.2a trước khi khởi chạy Backend mới. API xóa toàn bộ tài khoản đang BLOCKED. [Báo cáo kiểm thử](ACCOUNT_LIFECYCLE_TEST_REPORT.md)
+Backend PostgreSQL đối chiếu `session_id` của JWT với identity, profile và phiên Supabase trước khi xử lý request đã xác thực. Phiên không hợp lệ, identity đã mất hoặc bị ban trả 403. Lỗi DB tại cổng xác minh trả 503. API MVP hỗ trợ xóa từng prediction đã lưu. USER-05 (tự xóa tài khoản) nằm ngoài phạm vi. [Kiểm thử cuối](FINAL_MVP_AUDIT.md)

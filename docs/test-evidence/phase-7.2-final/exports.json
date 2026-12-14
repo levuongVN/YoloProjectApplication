@@ -1,0 +1,90 @@
+{
+  "model": {
+    "name": "YOLO26-M",
+    "version": "fp32-500087cc5768",
+    "taskType": "detection"
+  },
+  "samples": [
+    {
+      "name": "single",
+      "boxes": 1,
+      "modelInferenceMs": 6806.59,
+      "pdf": {
+        "ms": 2225,
+        "bytes": 37248
+      }
+    },
+    {
+      "name": "no-detection",
+      "boxes": 0,
+      "modelInferenceMs": 4470.16,
+      "pdf": {
+        "ms": 2445,
+        "bytes": 20752
+      }
+    },
+    {
+      "name": "healthy",
+      "boxes": 5,
+      "modelInferenceMs": 6117.82,
+      "pdf": {
+        "ms": 2173,
+        "bytes": 350997
+      }
+    },
+    {
+      "name": "many-regions",
+      "boxes": 18,
+      "modelInferenceMs": 4941.3,
+      "pdf": {
+        "ms": 2173,
+        "bytes": 268421
+      }
+    },
+    {
+      "name": "portrait-exif",
+      "boxes": 1,
+      "modelInferenceMs": 5738.83,
+      "pdf": {
+        "ms": 226,
+        "bytes": 267131
+      }
+    },
+    {
+      "name": "multiple",
+      "boxes": 2,
+      "modelInferenceMs": 7148.35,
+      "pdf": {
+        "ms": 2164,
+        "bytes": 272578
+      },
+      "overlay": {
+        "ms": 924,
+        "bytes": 132754
+      },
+      "filteredOverlay": {
+        "ms": 162,
+        "bytes": 123789
+      }
+    }
+  ],
+  "historicalPdf": {
+    "ms": 571,
+    "bytes": 273745
+  },
+  "denseFixture": {
+    "ms": 500,
+    "bytes": 367979,
+    "regions": 300,
+    "drawnBoxes": 300,
+    "synthetic": true,
+    "jsHeapBeforeBytes": 15805388,
+    "jsHeapAfterBytes": 31727536
+  },
+  "verifiedGuestAndPrivateHistory": true,
+  "recoveredAfterExpiredSignedUrl": true,
+  "imageFetchFailureVisible": true,
+  "sameTabDuplicateDisabled": true,
+  "privateDownloadsAfterSignOut": 0,
+  "inferenceCallsDuringHeldExport": 0
+}

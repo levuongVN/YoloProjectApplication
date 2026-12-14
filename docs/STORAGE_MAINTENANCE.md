@@ -23,6 +23,6 @@ Dùng `--id=<uuid>` nhiều lần để giới hạn lần chạy vào các bả
 
 Kiểm thử với dữ liệu dùng một lần bằng `node frontend/scripts/smoke-maintenance-phase41.mjs`. Thiết lập môi trường local theo [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Xem [hướng dẫn xóa object của Supabase](https://supabase.com/docs/guides/storage/management/delete-objects).
 
-## Phạm vi vòng đời tài khoản
+## Phạm vi MVP
 
-Maintenance hiện xử lý ảnh và receipt theo prediction ID, giữ khóa advisory theo prediction. Bucket avatar có gate trạng thái và phiên riêng. Điều phối cleanup theo account cần durable job và thứ tự khóa account trước prediction. Chưa có lệnh xóa account hoặc dọn avatar mồ côi hàng loạt. [Runbook](ACCOUNT_DELETION_RUNBOOK.md)
+Maintenance phục vụ ảnh và receipt theo prediction ID. Avatar dùng bucket riêng và gate phiên. Không có lệnh xóa tài khoản hàng loạt hoặc job account deletion. [Phạm vi MVP](MVP_SCOPE_FREEZE.md)

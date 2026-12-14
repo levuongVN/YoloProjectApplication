@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
 
@@ -38,7 +37,7 @@ async function surfaceStatuses(session, label) {
       headers: { ...supabase, "Content-Type": "application/json" } }),
     status(`${apiOrigin}/api/users/me`, {
       method: "PUT", headers: { ...headers, "Content-Type": "application/json" },
-      body: JSON.stringify({ fullName: "Tài khoản kiểm thử vòng đời" }),
+      body: JSON.stringify({ fullName: "Tài khoản kiểm thử phiên" }),
     }),
     status(`${authOrigin}/storage/v1/object/profile-avatars/${avatarKey}`, {
       method: "POST", headers: { ...supabase, "Content-Type": "image/jpeg", "x-upsert": "true" }, body: avatar,
@@ -73,16 +72,6 @@ try {
     postgrestBusinessRead: 403, appAdminRead: 200, avatarObjects: 1 });
   assert.equal((await avatarBucket.remove([avatarKey])).error, null);
   assert.equal(avatarCount(), 0);
-
-  // Install the single inactive state fixture without going through an application deletion workflow.
-  sql(`update public.profiles set lifecycle_state = 'deletion_requested', lifecycle_changed_at = now()
-       where id = ${uuid(account.id)}`);
-  result.deletionRequested = await surfaceStatuses(session, "deletion-requested");
-  assertAppBlocked(result.deletionRequested);
-  const emailChange = await browserAuth.auth.updateUser({ email: `lifecycle-${randomUUID()}@example.test` });
-  result.deletionRequested.authEmailChangeAccepted = emailChange.error === null;
-  sql(`update public.profiles set lifecycle_state = 'active', lifecycle_changed_at = null
-       where id = ${uuid(account.id)}`);
 
   const ban = await supabaseAdmin.auth.admin.updateUserById(account.id, { ban_duration: "1h" });
   assert.equal(ban.error, null);

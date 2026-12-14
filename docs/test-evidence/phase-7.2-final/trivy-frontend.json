@@ -1,0 +1,25 @@
+{
+  "ArtifactName": "tomatocare-frontend:mvp-final",
+  "ArtifactType": "container_image",
+  "os": {
+    "Family": "alpine",
+    "Name": "3.24.4"
+  },
+  "imageId": "sha256:bbbdcb6415a57142ee2eba12dbaf22a570f1586ff6ca24f500b19650c3e58c55",
+  "digests": [
+    "tomatocare-frontend@sha256:bbbdcb6415a57142ee2eba12dbaf22a570f1586ff6ca24f500b19650c3e58c55"
+  ],
+  "filter": [
+    "CRITICAL",
+    "HIGH"
+  ],
+  "targets": [
+    {
+      "target": "tomatocare-frontend:mvp-final (alpine 3.24.4)",
+      "class": "os-pkgs",
+      "type": "alpine",
+      "packageCount": 71,
+      "findings": []
+    }
+  ]
+}

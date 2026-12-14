@@ -1,0 +1,42 @@
+BEGIN
+ local_database_bytes 
+----------------------
+             19158707
+(1 row)
+
+       schema       |      relation       | table_bytes | index_bytes | total_bytes 
+--------------------+---------------------+-------------+-------------+-------------
+ public             | ai_models           |       16384 |       40960 |       57344
+ public             | diseases            |       49152 |       49152 |       98304
+ public             | feedbacks           |       32768 |     1474560 |     1507328
+ tomatocare_private | prediction_receipts |        8192 |       49152 |       57344
+ public             | predictions         |      172032 |     3866624 |     4038656
+ public             | profiles            |       49152 |       16384 |       65536
+(6 rows)
+
+ predictions | json_bytes | max_json_bytes | max_boxes 
+-------------+------------+----------------+-----------
+           4 |       3660 |            915 |         5
+(1 row)
+
+     bucket_id     | objects | bytes  | min_bytes | max_bytes 
+-------------------+---------+--------+-----------+-----------
+ prediction-images |       4 | 307024 |     76756 |     76756
+(1 row)
+
+ orphan_prediction_objects 
+---------------------------
+                         0
+(1 row)
+
+ prediction_rows_without_object 
+--------------------------------
+                              0
+(1 row)
+
+ orphan_avatar_objects 
+-----------------------
+                     0
+(1 row)
+
+ROLLBACK

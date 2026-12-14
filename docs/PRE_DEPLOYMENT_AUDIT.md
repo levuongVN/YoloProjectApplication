@@ -1,5 +1,7 @@
 # Phase 7.2.0 · Audit baseline trước triển khai
 
+> Hồ sơ lịch sử. Quyết định phạm vi hiện hành xem tại [MVP Scope Freeze](MVP_SCOPE_FREEZE.md).
+
 Baseline `c9c3a5daf19bcf3a8bd7cd55432396105b45a718`, worktree sạch lúc bắt đầu. Hệ thống dùng monorepo hiện tại. [Quy tắc dự án](../AGENTS.md) · [Kiến trúc](ARCHITECTURE.md)
 
 ## Kiểm tra cấu trúc và hợp đồng

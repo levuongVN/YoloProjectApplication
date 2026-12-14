@@ -15,6 +15,7 @@ const page = await browser.newPage({ baseURL });
 const email = `mail-${randomUUID()}@example.test`;
 const password = `Phase4-${randomUUID()}`;
 const newPassword = `Phase4-${randomUUID()}`;
+const profilePassword = `Phase4-${randomUUID()}`;
 const stage = process.env.PHASE41_CAPTURE_STAGE;
 async function capture(name) {
   if (stage !== "before" && stage !== "after") return;
@@ -72,7 +73,15 @@ try {
   const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   assert.ok((await client.auth.signInWithPassword({ email, password })).error);
   assert.equal((await client.auth.signInWithPassword({ email, password: newPassword })).error, null);
-  console.log("Phase 4 browser: registration, email confirmation, reload, sign-out, protected route and password recovery passed.");
+  const passwordForm = page.locator("form").filter({ has: page.getByRole("heading", { name: "Đổi mật khẩu", exact: true }) });
+  await passwordForm.getByLabel("Mật khẩu hiện tại", { exact: true }).fill(newPassword);
+  await passwordForm.getByLabel("Mật khẩu mới", { exact: true }).fill(profilePassword);
+  await passwordForm.getByLabel("Xác nhận mật khẩu mới", { exact: true }).fill(profilePassword);
+  await passwordForm.getByRole("button", { name: "Đổi mật khẩu", exact: true }).click();
+  await expect(page.getByText("Đã đổi mật khẩu.", { exact: true })).toBeVisible();
+  assert.ok((await client.auth.signInWithPassword({ email, password: newPassword })).error);
+  assert.equal((await client.auth.signInWithPassword({ email, password: profilePassword })).error, null);
+  console.log("Auth browser: registration, email confirmation, reload, sign-out, protected route, recovery and password change passed.");
 } finally {
   await browser.close();
   const { data } = await admin.auth.admin.listUsers({ perPage: 200 });

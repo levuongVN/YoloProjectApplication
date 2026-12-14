@@ -80,3 +80,7 @@ Phân quyền quản trị đến từ profile và policy Backend. Dashboard tá
 ## ADR-018 · Nginx cùng origin và artifact gắn lúc chạy
 
 Hai Docker image tách build khỏi runtime. Nginx phục vụ SPA và proxy API cùng origin, ASP.NET Core chạy inference trong process. Artifact được cung cấp qua bind mount read-only để kiểm soát checksum và phân phối độc lập với image. Key ring giữ trong named volume với application name ổn định để process mới tiếp tục mở receipt hợp lệ.
+
+## Đóng băng MVP tại Phase 7.2 Final
+
+Ưu tiên demo có thể vận hành với Supabase Free. Hoãn USER-05 và dừng mở rộng quản trị tài khoản. Giữ các kiểm soát phiên, Storage và ownership có giá trị với luồng hiện hành. [Quyết định phạm vi](MVP_SCOPE_FREEZE.md)

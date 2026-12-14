@@ -1,5 +1,7 @@
 # Phase 7.2.1 · Chất lượng ảnh và độ tin cậy
 
+> Hồ sơ lịch sử. Quyết định phạm vi hiện hành xem tại [MVP Scope Freeze](MVP_SCOPE_FREEZE.md).
+
 ## Summary
 
 Checkpoint gồm audit 7.2.0 và triển khai 7.2.1 trên baseline `c9c3a5daf19bcf3a8bd7cd55432396105b45a718`. Ảnh lỗi hiển thị lý do rõ ràng. Ảnh mờ, quá tối, quá sáng, thiếu chi tiết hoặc độ phân giải thấp có cảnh báo và vẫn gửi được theo lựa chọn người dùng. Ảnh JPEG vượt giới hạn phù hợp được tối ưu trước preview. Cùng một File phục vụ preview, inference, receipt và lưu ảnh. Kết quả không có vùng phù hợp nhắc rằng hệ thống chưa đủ thông tin để đánh giá sức khỏe cây.

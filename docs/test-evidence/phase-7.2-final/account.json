@@ -1,0 +1,27 @@
+{
+  "avatar": {
+    "uploadFailureThenRetry": true,
+    "countAfterRetry": 1,
+    "anonymousReadDenied": true,
+    "otherAccountReadDenied": true,
+    "otherAccountOverwriteDenied": true,
+    "replacementCount": 1,
+    "concurrentTabsObjectCount": 1,
+    "removeWhileUploadHeld": {
+      "countAfterRemove": 0,
+      "countAfterLaterUpload": 1
+    },
+    "objectsAfterRemove": 0
+  },
+  "email": {
+    "reauthenticated": true,
+    "incorrectPasswordRejected": true,
+    "pendingState": true,
+    "oldAndNewMailboxVerified": true,
+    "unchangedAfterOnlyOldConfirmation": true,
+    "authIdentityAndBrowserSessionUpdated": true,
+    "reusedLinkRejected": true,
+    "duplicateUpdateStatus": 422,
+    "duplicateIdentityUnchanged": true
+  }
+}

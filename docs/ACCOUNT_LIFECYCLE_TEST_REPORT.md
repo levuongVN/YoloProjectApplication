@@ -1,5 +1,8 @@
 # Kiểm thử vòng đời tài khoản · Phase 7.2.2a
 
+> Hồ sơ lịch sử. Quyết định phạm vi hiện hành xem tại [MVP Scope Freeze](MVP_SCOPE_FREEZE.md).
+> Tái lập các lệnh của phase cũ trên checkpoint `b7655a3`. Smoke phiên của MVP nằm trong `frontend/scripts/verify-session-boundaries.mjs`.
+
 Kiểm thử tích hợp dùng Supabase local fixture 55401/55402 và Docker review 5196. Kiểm thử SQL dùng thêm fixture mới ở 55602. Các mô phỏng trạng thái do fixture cài đặt và được dọn sau nghiệm thu. Đối chiếu nền ở [Closeout 7.2.2](PHASE_7_2_2_CLOSEOUT.md).
 
 ## Kết quả ranh giới

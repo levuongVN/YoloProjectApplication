@@ -1,0 +1,39 @@
+{
+  "mode": "fixture-boundary-audit",
+  "isolated": true,
+  "guestProfile": 401,
+  "active": {
+    "authProfile": 200,
+    "appProfileUpdate": 200,
+    "ownStorageUpload": 200,
+    "postgrestBusinessRead": 403,
+    "appAdminRead": 200,
+    "avatarObjects": 1
+  },
+  "banned": {
+    "authProfile": 403,
+    "appProfileUpdate": 403,
+    "ownStorageUpload": 400,
+    "postgrestBusinessRead": 403,
+    "appAdminRead": 403,
+    "avatarObjects": 0,
+    "sessions": 1
+  },
+  "revoked": {
+    "authProfile": 403,
+    "appProfileUpdate": 403,
+    "ownStorageUpload": 400,
+    "postgrestBusinessRead": 403,
+    "appAdminRead": 403,
+    "avatarObjects": 0,
+    "sessions": 0
+  },
+  "fixtureIdentityRemoved": {
+    "authProfile": 403,
+    "appProfileUpdate": 403,
+    "ownStorageUpload": 400,
+    "postgrestBusinessRead": 403,
+    "appAdminRead": 403,
+    "avatarObjects": 0
+  }
+}

@@ -1,0 +1,1 @@
+Auth browser: registration, email confirmation, reload, sign-out, protected route, recovery and password change passed.

@@ -69,3 +69,7 @@ Nginx non-root phục vụ React production build và proxy `/api/` tới ASP.NE
 ## Chất lượng ảnh đầu vào Phase 7.2.1
 
 Trình duyệt đánh giá nhanh sáng/tối, tương phản, độ phân giải và độ sắc nét trên ảnh preview. JPEG vượt giới hạn phù hợp được chuẩn hóa trước khi tạo một File duy nhất cho preview, inference, receipt và lưu trữ. Cảnh báo theo phiên React. Backend vẫn kiểm tra ảnh độc lập và thực thi pipeline ONNX hiện tại. [Báo cáo chất lượng ảnh](AI_INPUT_QUALITY_REPORT.md)
+
+## Phạm vi MVP cuối
+
+React và .NET 10 dùng Supabase Free cho Auth, PostgreSQL và Storage private. ONNX Runtime chạy trong tiến trình .NET. Cổng phiên và quyền Admin/owner phục vụ các chức năng hiện hành. Xóa dữ liệu ở mức từng prediction. [Phạm vi đóng băng](MVP_SCOPE_FREEZE.md)

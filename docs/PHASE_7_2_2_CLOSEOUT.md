@@ -1,5 +1,7 @@
 # Phase 7.2.2 · Nghiệm thu chức năng người dùng
 
+> Hồ sơ lịch sử. Quyết định phạm vi hiện hành xem tại [MVP Scope Freeze](MVP_SCOPE_FREEZE.md).
+
 Baseline `26d180a`. GitHub `main` trả về `c9c3a5d` khi đối chiếu trực tiếp bằng `git ls-remote`. Các bài tích hợp chạy qua Docker review ở cổng 5196 và Supabase fixture local 55401/55402. Hai migration còn được thử trên database riêng ở 55602. Các tài khoản, lịch sử và ảnh đính kèm dành cho kiểm thử.
 
 | Nhóm | Đã xác minh | Còn chờ |

@@ -54,3 +54,7 @@ Closeout bổ sung trường hợp PDF 300 vùng tổng hợp, avatar đồng th
 ## Phase 7.2.2a
 
 Đã so sánh ban, session revoke và trạng thái xóa thử trên Auth, Backend, Admin và avatar private. SQL RLS kiểm tra quyền theo trạng thái và tài khoản. USER-05 BLOCKED, do đó các ca xóa thật và phục hồi job chưa chạy. [Báo cáo vòng đời](ACCOUNT_LIFECYCLE_TEST_REPORT.md)
+
+## Phase 7.2 Final
+
+Kết quả 7.2.2a phía trên là hồ sơ lịch sử. USER-05 đã chuyển sang DEFERRED – OUT OF MVP SCOPE. [Ma trận và bằng chứng MVP hiện hành](FINAL_MVP_AUDIT.md)

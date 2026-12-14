@@ -1,5 +1,7 @@
 # Thiết kế vòng đời tài khoản · Phase 7.2.2a
 
+> Hồ sơ lịch sử. Quyết định phạm vi hiện hành xem tại [MVP Scope Freeze](MVP_SCOPE_FREEZE.md).
+
 Phase 7.2.2a đã triển khai schema trạng thái và kiểm tra trạng thái/phiên cho Backend, RLS nghiệp vụ và avatar. Các phần thiết kế dưới đây về chuyển trạng thái, khóa account, Auth, job và cleanup mô tả phần còn lại trước khi mở tính năng xóa. [Báo cáo kiểm thử](ACCOUNT_LIFECYCLE_TEST_REPORT.md)
 
 ## Kiểm kê tài nguyên

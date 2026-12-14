@@ -10,8 +10,8 @@ Rollback theo thứ tự quay về bản ứng dụng trước, giữ bucket và
 
 Luồng yêu cầu mật khẩu hiện tại và kiểm tra lại đúng subject. Tài khoản đang xác thực yêu cầu đổi qua `supabase.auth.updateUser`. Cấu hình Secure Email Change ở Auth quyết định số liên kết cần xác nhận. Kiểm thử fixture dùng hai email và Mailpit. Callback dùng route `/xac-nhan-email` trong allowlist hiện có và trao đổi PKCE khi có code. Hồ sơ đọc trạng thái chờ từ Auth. [Supabase updateUser](https://supabase.com/docs/reference/javascript/auth-updateuser)
 
-## Xóa tài khoản · BLOCKED
+## Quyền riêng tư và phiên đăng nhập
 
-Phase 7.2.2a bổ sung trạng thái hồ sơ do hệ thống quản lý. Backend kiểm tra danh tính, trạng thái và session còn hiệu lực trước khi xử lý request đã xác thực. Runtime RLS kiểm tra trạng thái cho hồ sơ, lịch sử, feedback và receipt claim. Storage avatar kiểm tra JWT của owner, trạng thái và phiên. Áp dụng migration trước khi chạy Backend này. [Schema và quyền](DATABASE.md)
+API kiểm tra session còn hoạt động, đúng identity và trạng thái ban từ Supabase. Policy avatar kiểm tra cùng các điều kiện trên bên cạnh quyền chủ sở hữu. Xem [Security](SECURITY.md).
 
-Kiểm thử fixture chỉ ra GoTrue vẫn nhận thay đổi metadata qua direct Auth khi trạng thái ứng dụng là `deletion_requested` và Auth chưa bị khóa. Việc tuần tự hóa các request đang chạy, duy trì Admin cuối cùng, chạy cleanup qua nhiều dịch vụ và phục hồi job sau restart vẫn là điều kiện nghiệm thu. Chưa có thao tác xóa tài khoản cho người dùng. [Thiết kế](ACCOUNT_LIFECYCLE_DESIGN.md) · [Bằng chứng](ACCOUNT_LIFECYCLE_TEST_REPORT.md) · [Runbook](ACCOUNT_DELETION_RUNBOOK.md)
+USER-05 **DEFERRED – OUT OF MVP SCOPE**. Người dùng có thể xóa từng kết quả cùng ảnh riêng qua lịch sử. MVP không cung cấp nút tự xóa toàn bộ tài khoản hoặc deletion worker/jobs. Trước khi mở cho người dùng thật, chủ dự án công bố kênh hỗ trợ do người vận hành quản lý để nhận yêu cầu dữ liệu cá nhân. Người vận hành xác minh chủ thể bằng kênh đã xác thực, đối chiếu phạm vi và retention, xử lý thủ công theo quyền và chính sách áp dụng, sau đó xác nhận kết quả. Không yêu cầu gửi mật khẩu hoặc JWT qua kênh hỗ trợ. [Phạm vi MVP](MVP_SCOPE_FREEZE.md)

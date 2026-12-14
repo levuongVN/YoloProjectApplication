@@ -1,0 +1,22 @@
+CREATE VIEW
+SELECT 5
+LOCK TABLE
+DO
+CREATE FUNCTION
+CREATE FUNCTION
+DROP POLICY
+DROP POLICY
+DROP POLICY
+DROP POLICY
+DROP FUNCTION
+ALTER TABLE
+DO
+  fixture_table   | rows | preserved 
+------------------+------+-----------
+ feedbacks        |    2 | t
+ predictions      |    4 | t
+ profiles         |    8 | t
+ receipt_claims   |    4 | t
+ storage_metadata |    4 | t
+(5 rows)
+
