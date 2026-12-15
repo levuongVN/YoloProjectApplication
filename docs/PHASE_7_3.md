@@ -1,6 +1,6 @@
 # Phase 7.3 · Cloud Deployment & Free Tier Validation
 
-**Trạng thái ngày 15/12/2026 — HTTPS riêng đã chạy, còn kiểm thử trên iPhone và callback qua hộp thư.** Ứng dụng chạy trên MacBook với Supabase Hosted Free. Truy cập [TomatoCare AI](https://tomatocare-demo.tail5c6f95.ts.net/) hoặc [ONNX readiness](https://tomatocare-demo.tail5c6f95.ts.net/api/health/ready) từ thiết bị được phép trong tailnet. Oracle Singapore chưa có VM.
+**Trạng thái ngày 15/12/2026 — HTTPS riêng đã chạy, iPhone đã qua health check.** Ứng dụng chạy trên MacBook với Supabase Hosted Free. Truy cập [TomatoCare AI](https://tomatocare-demo.tail5c6f95.ts.net/) hoặc [ONNX readiness](https://tomatocare-demo.tail5c6f95.ts.net/api/health/ready) từ thiết bị được phép trong tailnet. Oracle Singapore chưa có VM. Còn nghiệm thu thao tác nhận diện trên iPhone và callback qua hộp thư.
 
 ## Nghiệm thu HTTPS riêng
 
@@ -14,7 +14,7 @@
 | Proxy và giới hạn | Allow-list backend nhận đúng hostname Serve và loopback. Hosted chỉ tin Nginx `172.31.73.10`. Nginx ghi đè forwarded IP và proto theo kết nối của nó. Cấu hình giữ 10 request nhận diện/phút theo IP backend thấy. HTTPS smoke nhận 429 và `Retry-After: 60` sau khi dùng hết lượt. Serve có thể làm các client dùng chung ngân sách, chưa đo cách ly giữa hai thiết bị. |
 | Khởi động lại | Restart LaunchAgent giữ route Serve và health HTTPS trở lại HTTP 200. Restart riêng backend Hosted giữ volume `tomatocare-hosted_protection-keys`, model ready sau 7,85 giây. Phiếu cấp trước restart lưu thành công sau restart. PostgreSQL và Storage giữ dữ liệu có trước lượt test. Stack local 5196 vẫn ready. |
 | Bundle | Quét bundle Hosted thấy publishable key. Không thấy dấu hiệu Supabase secret, token quản trị, private key hoặc chuỗi kết nối PostgreSQL chứa mật khẩu trong bundle. |
-| Điện thoại | MacBook thấy một peer iOS online. Chờ xác nhận truy cập giao diện, đăng nhập, chụp ảnh thật và nhận diện bằng ảnh từ thư viện trên iPhone. |
+| Điện thoại | Ảnh chụp màn hình do chủ dự án gửi xác nhận iPhone truy cập readiness qua Tailscale với `status=ok`, `predictionMode=onnx`, `modelLoaded=true`, `modelReady=true`, `model.name=YOLO26-M` và `failureCode=null`. Giao diện, đăng nhập, nhận diện từ camera và ảnh thư viện trên iPhone còn chờ xác nhận. |
 | Gmail SMTP | Lượt Hosted First đã thấy thư xác minh và chủ dự án xác nhận khôi phục mật khẩu qua web. Lượt HTTPS đã xác minh cấu hình và tải hai trang callback. Hộp thư từng dùng hiện đã có tài khoản, nên giữ nguyên dữ liệu đó. Mở link thư thật qua origin HTTPS và đổi email hai inbox vẫn chờ fixture phù hợp. Giữ giới hạn 6 thư/giờ. |
 
 Đợt kiểm tra OCI lúc 08:33:11 giờ Việt Nam trả `OUT_OF_HOST_CAPACITY` ở Singapore cho 2 OCPU/4 GiB, 2 OCPU/6 GiB, 1 OCPU/4 GiB và 1 OCPU/6 GiB. Không cấp VM hoặc tạo mạng. Các bước truy cập, khởi động, dừng và rollback nằm trong [Runbook demo riêng](DEPLOYMENT_RUNBOOK.md#demo-https-riêng-trên-macbook).
@@ -63,7 +63,7 @@ Supabase Hosted dùng project `tomatocare-ai` (`tpqsgzjtbqqjxqvdydrd`), vùng `a
 | Private Storage | PASS phân quyền, có giới hạn CDN | Hai bucket private. Lưu, tải đúng bytes, cách ly avatar, xóa object và từ chối cấp URL mới đạt. CDN có thể tiếp tục phục vụ URL cũ đã cache. |
 | Frontend / Backend | PASS trên MacBook | Build Docker ARM64, smoke trên `5197` và stack local `5196`. Admin probe xác nhận cả Database, Auth, Storage khả dụng. |
 | ONNX model | PASS với backend MacBook | Model ready và request Guest nhận HTTP 200 với 5 bounding box hợp lệ từ ảnh Validation đã khóa hash. |
-| HTTPS | PASS từ MacBook qua Serve | Tailscale Serve, chứng thư hợp lệ và same-origin API. Còn lượt nghiệm thu iPhone. |
+| HTTPS | PASS từ MacBook và iPhone | MacBook xác minh chứng thư và same-origin API qua Serve. iPhone tải ONNX readiness thành công. |
 | Guest / User / Admin | PASS cho luồng đã kiểm thử | Guest không lưu ảnh. User lưu, lọc lịch sử, xem report, xuất CSV và xóa. Admin xem dashboard, model registry và system. Quyền ảnh vẫn thuộc chủ sở hữu. |
 | Security | PASS cho quyền đã kiểm thử | RLS bật, browser grants đóng trên bảng nghiệp vụ. Kiểm thử từ chối chéo, phiên bị thu hồi và ban đều đạt. Chờ đánh giá CDN trước khi mở rộng truy cập. |
 | Performance | NOT TESTED trên host đích | Có native inference đơn lẻ trên MacBook. Chưa có mẫu latency trên Oracle. |
