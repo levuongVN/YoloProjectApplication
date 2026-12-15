@@ -1,10 +1,10 @@
 # Phase 7.3 · Cloud Deployment & Free Tier Validation
 
-**Trạng thái ngày 14/12/2026: READY TO PROVISION.** Đã chuẩn bị triển khai. Chờ chủ dự án duyệt hosting, project Supabase Free cụ thể và phạm vi quyền trước khi tạo hoặc sửa tài nguyên bên ngoài. Chưa có URL online.
+**Trạng thái ngày 15/12/2026: Supabase Hosted First.** Supabase Free đã được cấu hình. Ứng dụng chạy trên MacBook và chỉ mở trên loopback. Oracle Singapore chưa có VM cho đợt này. Website chưa mở public.
 
 ## Baseline đã xác minh
 
-- HEAD, `origin/main` và `refs/heads/main` trên GitHub cùng ở `4b66c34a34a454e573dec96b2370b03a227551a6`. Worktree sạch khi bắt đầu. Bàn giao hai tài liệu Phase 7.3, giữ nguyên mã ứng dụng, migration, cấu hình runtime và model. [Audit MVP](FINAL_MVP_AUDIT.md)
+- Baseline MVP đã duyệt là `4b66c34a34a454e573dec96b2370b03a227551a6`. Đợt Hosted First dùng `96dbe91`, commit bổ sung tài liệu Phase 7.3. Mã ứng dụng, migrations và model sử dụng nguyên bản từ baseline. [Audit MVP](FINAL_MVP_AUDIT.md)
 - Artifact `backend/models/YOLO26-M_FP32.onnx` có đúng 81.680.450 byte, SHA-256 `500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248`. YOLO26-M FP32, detection 640×640, 9 lớp, confidence > 0,50, class-aware NMS IoU 0,50. Health local trả `status=ok`, `predictionMode=onnx`, `modelLoaded=true`, `modelReady=true`, `model.name=YOLO26-M`, `model.version=fp32-500087cc5768`, `model.taskType=detection`, `failureCode=null`. [Model Card](MODEL_CARD.md)
 - Ảnh benchmark Validation `sample_003999.jpg` có SHA-256 `90f7e7eb5438ab7cb16d68c19a3d83a5eeb7d762bffbf32f3ca30db73a30030e`. Baseline Linux ARM64 trên Apple M1 đã đo 2 vCPU, giới hạn backend 1 GiB, ORT intra-op 2 và một slot inference. Hai lượt inference ban đầu cho P95 HTTP 5,42 giây và đỉnh bộ nhớ 587,3 MiB. Lượt đối chứng Final cho P95 HTTP 4,89 giây. Linux AMD64 đã được smoke dưới giả lập. Latency và headroom trên host native vẫn cần đo. [Audit MVP](FINAL_MVP_AUDIT.md) · [Linux performance](LINUX_PERFORMANCE_REPORT.md)
 - Smoke Docker local trên cổng 5196 pass. Gửi ảnh Validation với lưu ảnh tắt, nhận HTTP 200, `mode=model`, `taskType=detection`, **5 box hợp lệ**, native inference **5.227,93 ms** và HTTP **5,420 giây** cho một request. Đã render và kiểm tra Compose Production + CA overlay với giá trị mẫu, không kết nối Hosted.
@@ -21,31 +21,44 @@
 
 ## Kiến trúc và cấu hình
 
-Trình duyệt HTTPS → ingress được duyệt → frontend Nginx trên loopback → ASP.NET Core trong Docker network → ONNX CPU và Supabase Hosted Free. Browser dùng Supabase Auth với publishable key. API dùng JWT xác thực, PostgreSQL role hạn quyền và private Storage. Build frontend dùng `/api` cùng origin. Cổng backend giữ nội bộ, model mount chỉ đọc và Data Protection key ring dùng volume bền vững. [Docker guide](DOCKER_GUIDE.md) · [Runbook](DEPLOYMENT_RUNBOOK.md)
+Trong đợt Hosted First, trình duyệt truy cập frontend Nginx tại `http://127.0.0.1:5197`. Nginx chuyển tiếp `/api` cùng origin đến ASP.NET Core trong Docker network. ONNX chạy trên MacBook, browser gọi Supabase Auth với publishable key và backend kết nối PostgreSQL qua TLS cùng private Storage qua HTTPS. Backend giữ cổng nội bộ, model mount chỉ đọc và Data Protection dùng volume riêng. Ingress HTTPS từ xa sẽ được kiểm thử ở đợt triển khai lên host. [Docker guide](DOCKER_GUIDE.md) · [Runbook](DEPLOYMENT_RUNBOOK.md)
 
 Bắt đầu với Linux ARM64 native, backend 2 CPU, giới hạn RAM 1 GiB và swap bổ sung 0, intra-op 2, một inference đồng thời, timeout 15 giây. VM 4 GiB để dành RAM cho OS, Nginx và build tuần tự. Kiểm tra proxy ngoài có làm gộp IP của người dùng vào limiter 10 lượt nhận diện/phút hay không. Chỉ cho ingress public sau khi đã xác minh chuỗi proxy và được duyệt giấy phép. [Linux performance](LINUX_PERFORMANCE_REPORT.md) · [Security](SECURITY.md)
 
-Supabase ưu tiên cùng hoặc gần vùng hosting. Dùng direct TLS qua IPv6 hoặc Supavisor Session pooler cổng 5432, `SSL Mode=VerifyFull`, pool tối đa 10 cho một backend, giữ reset kết nối. Các hàm kiểm tra session, grants và Storage cần được xác minh với role thực trên Hosted. [Supabase regions](https://supabase.com/docs/guides/platform/regions) · [Connections](https://supabase.com/docs/guides/database/connecting-to-postgres) · [Pooling](https://supabase.com/docs/guides/database/connecting-to-postgres/pooling-and-limits)
+Supabase Hosted dùng project `tomatocare-ai` (`tpqsgzjtbqqjxqvdydrd`), vùng `ap-southeast-1`, thuộc organization Free. Đã bật SSL enforcement và xác minh Supavisor Session cổng 5432 với CA Supabase, `SSL Mode=VerifyFull`, pool tối đa 10 và giữ reset kết nối. Login `tomatocare_api` kế thừa `tomatocare_runtime`, không có quyền bypass RLS hay quyền quản trị cluster. [Connections](https://supabase.com/docs/guides/database/connecting-to-postgres) · [Pooling](https://supabase.com/docs/guides/database/connecting-to-postgres/pooling-and-limits)
 
 ## Kết quả hiện tại và kiểm thử còn lại
 
 | Hạng mục | Trạng thái | Bằng chứng hoặc việc cần kiểm tra trên host |
 | --- | --- | --- |
-| Supabase Hosted Free | PENDING | Xác nhận project ref, region, Free plan và quyền truy cập. |
-| Database migration | PENDING | So sánh history, dry-run bảy migration, kiểm chứng schema, grants và truy cập Auth. |
-| Auth | NOT TESTED | Xác minh callback HTTPS, token, session refresh, revoke, expiry và ban. |
-| SMTP | PENDING | Chưa có sender và domain đã xác thực. Chưa gửi xác nhận hay recovery qua Hosted. |
-| Private Storage | NOT TESTED | Xác minh bucket private, signed URL hết hạn và tách hai tài khoản. |
-| Frontend / Backend | PENDING | Docker local smoke pass và cấu hình Production đã kiểm tra tĩnh. Chưa build hoặc chạy trên host đích. |
-| ONNX model | PASS local / PENDING Hosted | Đã kiểm tra artifact và model readiness local. Cần lặp lại trên host, đối chiếu ảnh Validation. |
-| HTTPS | PENDING | Chưa có hostname, ingress hoặc chứng thư đích. |
-| Guest / User / Admin | NOT TESTED | Chưa chạy luồng trình duyệt và quyền trên môi trường online. |
-| Security | NOT TESTED | Chưa kiểm tra ingress, public exposure, isolation, session, CORS và giới hạn online. |
-| Performance | NOT TESTED | Chưa có native host. Số liệu local là mốc đối chiếu. |
+| Supabase Hosted Free | PASS | Project đúng ref và vùng, trạng thái `ACTIVE_HEALTHY`, organization gói Free. |
+| Database migration | PASS | Database ban đầu chưa có bảng ứng dụng, người dùng hay object. Lịch sử remote khớp 7/7 migration sau khi apply. Có 10 mục bệnh và 2 bản ghi model. |
+| Auth | PASS cho phiên fixture | Đăng nhập Chromium và API, refresh, thu hồi phiên, ban fixture, JWT và role từ profile. Kiểm thử nhận mail và callback hoàn chỉnh còn chờ SMTP. |
+| SMTP | BLOCKED khi cần gửi cho ngoài team | SMTP mặc định có quota 2 email/giờ. Chưa cấu hình custom SMTP. |
+| Private Storage | PASS phân quyền, có giới hạn CDN | Hai bucket private. Lưu, tải đúng bytes, cách ly avatar, xóa object và từ chối cấp URL mới đạt. CDN có thể tiếp tục phục vụ URL cũ đã cache. |
+| Frontend / Backend | PASS trên MacBook | Build Docker ARM64, smoke trên `5197` và stack local `5196`. Admin probe xác nhận cả Database, Auth, Storage khả dụng. |
+| ONNX model | PASS với backend MacBook | Model ready và request Guest nhận HTTP 200 với 5 bounding box hợp lệ từ ảnh Validation đã khóa hash. |
+| HTTPS | PASS cho kết nối Hosted, PENDING ingress | PostgreSQL `VerifyFull` và API Supabase HTTPS đã chạy từ stack. Frontend hiện dùng HTTP loopback. |
+| Guest / User / Admin | PASS cho luồng đã kiểm thử | Guest không lưu ảnh. User lưu, lọc lịch sử, xem report, xuất CSV và xóa. Admin xem dashboard, model registry và system. Quyền ảnh vẫn thuộc chủ sở hữu. |
+| Security | PASS cho quyền đã kiểm thử | RLS bật, browser grants đóng trên bảng nghiệp vụ. Kiểm thử từ chối chéo, phiên bị thu hồi và ban đều đạt. Chờ đánh giá CDN trước khi mở rộng truy cập. |
+| Performance | NOT TESTED trên host đích | Có native inference đơn lẻ trên MacBook. Chưa có mẫu latency trên Oracle. |
 | License | PENDING áp dụng / BLOCKED public | Chủ dự án cần xác nhận điều kiện mạng, mã nguồn tương ứng và quyền sử dụng artifact, ảnh. |
 | Camera vật lý | NOT TESTED | Cần điện thoại thật qua HTTPS, kiểm tra cả chụp ảnh và fallback. |
 
+### Bằng chứng Hosted First
+
+- Kiểm tra runtime bằng role thực qua session pooler. RLS áp dụng điều kiện chính chủ trên hàng dự đoán. PostgREST từ chối truy cập trực tiếp bảng nghiệp vụ với HTTP 403. Hai bucket `prediction-images` và `profile-avatars` ở chế độ private với giới hạn 5 MiB và 512 KiB tương ứng.
+- Ảnh Validation `sample_003999.jpg` cho HTTP 200, 5 box đúng định dạng và 4.659,05 ms native inference trong lượt xác minh cuối. Guest không để lại prediction hoặc object. Ảnh kiểm thử nghiệp vụ là fixture kỹ thuật 62.004 byte. Lưu lặp cùng receipt giữ một object và cùng ID.
+- Ba identity fixture dùng cho các vai trò owner, user thứ hai và Admin. Chromium xác minh form đăng nhập gọi Supabase Hosted và lịch sử lấy dữ liệu qua Docker API. API từ chối tài khoản khác đọc hoặc xóa dự đoán và từ chối Admin lấy URL ảnh của owner. Policy avatar cho phép owner đọc/ghi và từ chối tài khoản còn lại. Backend từ chối session sau revoke và ban với HTTP 403.
+- Khi chủ sở hữu xóa ảnh, API trả 204. Storage xác nhận metadata đã biến mất (`NoSuchKey`) và API từ chối cấp URL ký mới với 404. URL đã truy cập trước đó vẫn trả 200 với `CF-Cache-Status: HIT` ngay sau DELETE. Kiểm tra lại sau khoảng 127 giây từ lúc cấp URL cho HTTP 400 `InvalidJWT`. Đợt này xác nhận xóa tại nguồn và ghi nhận giới hạn thu hồi tức thì ở CDN. [Supabase Storage CDN](https://supabase.com/docs/guides/storage/cdn/fundamentals) · [Supabase URL signing keys](https://supabase.com/docs/guides/storage/security/signing-keys)
+- Kiểm tra gửi email dùng địa chỉ dành riêng cho fixture trong `example.com`. Supabase trả HTTP 400 `email_address_invalid`. Không xác nhận được thư đến inbox với địa chỉ này. Luồng đăng nhập dùng fixture đã được Auth Admin API đánh dấu xác nhận. Auth vẫn yêu cầu xác nhận email cho signup thông thường.
+- Security Advisor trả cảnh báo Auth leaked-password protection. Supabase cung cấp tùy chọn này từ Pro trở lên. [Password security](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection)
+- Đã dọn ba identity fixture, prediction và object sau kiểm thử. PostgreSQL đo trực tiếp còn **12.293.811 byte**, với **0 prediction, 0 object, 0 byte Storage và 0 identity**. Lúc lưu fixture, Storage ghi đúng 1 object, 62.004 byte.
+- Build Docker và smoke trên hai stack đều đạt. Frontend lint đạt, Vitest 13/13 và Playwright Chromium 34/34. Bundle Hosted được xác minh chỉ chứa publishable key. Stack Hosted vẫn chạy ở `127.0.0.1:5197` và stack local ở `127.0.0.1:5196`.
+
 ## Chi phí và giới hạn
+
+Dashboard **Usage** xác nhận organization Free chưa vượt hạn mức. Snapshot hiển thị DB khoảng 26 MB, Storage 0/1 GB và cached/uncached egress đều làm tròn thành 0/5 GB. Dung lượng PostgreSQL truy vấn trực tiếp đo riêng bên dưới. Mức phí định kỳ dự kiến của đợt Hosted First là **0 USD/tháng**. Đợt này không có tài nguyên Oracle mới và không áp dụng add-on trả phí. [Dashboard Usage](https://supabase.com/dashboard/org/wgyemyqtjhrssldjczku/usage) · [Supabase Free pricing](https://supabase.com/pricing)
 
 Lượt chuẩn bị này phát sinh **0 USD**. Dự toán OCI + Supabase Free + Serve là **0 USD/tháng** nếu tài khoản đủ điều kiện và ở trong hạn mức. Hóa đơn thực tế, IP/egress ngoài hạn mức, domain, SMTP, backup ngoài quota và điện/mạng cho máy riêng chưa được xác minh. Supabase Pro chưa cần cho mục tiêu demo theo tài nguyên công bố. Free có 500 MB database, 1 GB Storage, 5 GB egress cached và 5 GB uncached mỗi kỳ, 50.000 MAU, có thể pause sau một tuần không hoạt động và không có backup tự động/PITR. Theo dõi usage và thực hành restore độc lập trước khi dùng dữ liệu thật. [Supabase pricing](https://supabase.com/pricing) · [Egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
 
@@ -58,6 +71,8 @@ Lượt chuẩn bị này phát sinh **0 USD**. Dự toán OCI + Supabase Free +
 
 SMTP mặc định Supabase chỉ gửi cho địa chỉ trong team, giới hạn hai email/giờ toàn project. Một số thiết lập template bị giới hạn ở Free project mới khi chưa dùng custom SMTP. Brevo Free công bố tối đa 300 email/ngày, phụ thuộc sender và quyền cấu hình DNS. Nếu thiếu sender, giới hạn demo ở các fixture được phép và ghi kết quả Auth email theo những luồng thực sự chạy được. [Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp) · [Template changes](https://supabase.com/changelog/46599-changes-to-email-template-customisation-on-free-tier) · [Brevo limits](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan)
 
+Để chạy kiểm thử thư đầy đủ, chủ dự án cần có một sender và domain đã được phê duyệt. Xác thực domain bằng DNS theo nhà cung cấp, gồm DKIM và DMARC. Sau đó mở **Authentication → SMTP Settings** và nhập host, port, SMTP username, SMTP key, địa chỉ và tên người gửi. Kiểm tra quota ở **Authentication → Rate Limits**. Dùng hộp thư fixture được phép để kiểm thử xác nhận đăng ký, reset mật khẩu và đổi email. Giữ URL callback hiện tại khi thử trên MacBook. [SMTP Settings](https://supabase.com/dashboard/project/tpqsgzjtbqqjxqvdydrd/auth/smtp) · [Hướng dẫn SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+
 Trước khi mở truy cập từ xa, rà giấy phép Ultralytics AGPL-3.0 và phạm vi cung cấp mã nguồn tương ứng, quyền của model/ảnh/dataset, notices của thư viện và font, chính sách lưu ảnh, quy trình xóa và đầu mối liên hệ. Guest inference xử lý tạm thời. Ảnh lưu khi người dùng chọn, PDF tạo trong trình duyệt, CSV tạo khi tải và bbox overlay không tạo thêm bản ảnh lưu trữ. [Model card](MODEL_CARD.md) · [Image sources](IMAGE_SOURCES.md) · [Ultralytics license](https://www.ultralytics.com/license) · [GNU AGPL](https://www.gnu.org/licenses/agpl-3.0.en.html)
 
-Tiếp tục theo [Runbook](DEPLOYMENT_RUNBOOK.md) sau khi chủ dự án duyệt phương án hosting, region, project ref Supabase Free và phạm vi truy cập. Ghi nhận URL, kết quả smoke, giới hạn và chi phí thực tế vào báo cáo này sau triển khai.
+Khi Oracle có capacity phù hợp, dùng [Runbook](DEPLOYMENT_RUNBOOK.md) để chuyển Docker lên host và chạy kiểm thử HTTPS, Auth callback, latency và chi phí trên đích. Project Hosted tiếp tục được sử dụng.

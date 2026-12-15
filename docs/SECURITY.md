@@ -12,7 +12,7 @@ Role login của backend kế thừa nhóm `tomatocare_runtime`, không sở h�
 
 ## Ảnh riêng tư và phiếu nhận diện
 
-Backend xác minh giới hạn byte, định dạng thực và số pixel trước khi nhận diện. Chỉ ghi ảnh sau thao tác lưu rõ ràng. Bucket giới hạn kích thước và MIME, policy từ chối trực tiếp các role browser. API Storage dùng secret trong header `apikey` ở server. Đường dẫn do server sinh từ user UUID, prediction UUID và định dạng đã xác minh. URL ký chỉ cấp cho chính chủ, có hiệu lực 120 giây, và được giữ tạm trong bộ nhớ UI. Một người có URL ký có thể tải ảnh đến khi hết hạn hoặc object bị xóa. URL ký và token không lưu trong database hay log ứng dụng.
+Backend xác minh giới hạn byte, định dạng thực và số pixel trước khi nhận diện. Chỉ ghi ảnh sau thao tác lưu rõ ràng. Bucket giới hạn kích thước và MIME, policy từ chối trực tiếp các role browser. API Storage dùng secret trong header `apikey` ở server. Đường dẫn do server sinh từ user UUID, prediction UUID và định dạng đã xác minh. URL ký chỉ cấp cho chính chủ, token có thời hạn 120 giây và UI giữ tạm URL trong bộ nhớ. Trên Supabase Hosted, CDN có thể tiếp tục phục vụ phản hồi đã cache của URL được truy cập trước đó, kể cả sau khi API xóa object. Xem kết quả Hosted Validation trước khi sử dụng ảnh người dùng thực. URL ký và token không lưu trong database hay log ứng dụng. [Phase 7.3](PHASE_7_3.md) · [Supabase Storage CDN](https://supabase.com/docs/guides/storage/cdn/fundamentals)
 
 Phiếu Data Protection hết hạn sau 20 phút, chứa UUID, mã ngẫu nhiên của lần nhận diện, SHA-256 ảnh, định dạng và kết quả do server sinh. Phiếu của người đã đăng nhập gắn với user; phiếu guest cần mã cùng phiên trong bộ nhớ trình duyệt khi đăng nhập để lưu. Backend kiểm hash và phiếu trước khi ghi ảnh. Kết quả không phải chạy suy luận lần hai. Khi chạy nhiều instance, cần chia sẻ và bảo vệ key ring Data Protection.
 
@@ -48,6 +48,6 @@ Avatar có bucket private và một path cố định từ subject JWT. Browser 
 
 ## JWT, phiên và dữ liệu riêng trong MVP
 
-Backend xác minh JWT, identity còn tồn tại, thời hạn ban và phiên tương ứng. RLS avatar kiểm tra phiên bên cạnh quyền owner-only. Yêu cầu đã xác thực nhận 503 nếu cổng kiểm tra DB không khả dụng. Kiểm tra Admin dựa trên role trong PostgreSQL, giữ ownership cho ảnh private và cache theo chủ thể. Signed URL có hạn 120 giây sau khi phát, access token bị thu hồi không làm URL đã phát hết hạn ngay. [Kiểm thử MVP](FINAL_MVP_AUDIT.md)
+Backend xác minh JWT, identity còn tồn tại, thời hạn ban và phiên tương ứng. RLS avatar kiểm tra phiên bên cạnh quyền owner-only. Yêu cầu đã xác thực nhận 503 nếu cổng kiểm tra DB không khả dụng. Kiểm tra Admin dựa trên role trong PostgreSQL, giữ ownership cho ảnh private và cache theo chủ thể. Token của URL ảnh đã ký độc lập với access token đăng nhập. [Kiểm thử MVP](FINAL_MVP_AUDIT.md)
 
 USER-05 nằm ngoài phạm vi MVP. Giữ luồng xóa kết quả theo owner, giới hạn upload, rate limit, khóa theo prediction và credential Storage chỉ phía server. Nếu triển khai cho người dùng thật, công bố kênh vận hành để nhận yêu cầu dữ liệu cá nhân và chính sách lưu dữ liệu/backup. [Quyền riêng tư](ACCOUNT_LIFECYCLE.md)

@@ -1,0 +1,24 @@
+services:
+  frontend:
+    ports: !override
+      - "127.0.0.1:5197:8080"
+    networks:
+      app:
+        ipv4_address: 172.31.73.10
+
+  backend:
+    environment:
+      ReverseProxy__KnownProxy: 172.31.73.10
+    volumes:
+      - type: bind
+        source: ${TOMATOCARE_POSTGRES_CA_FILE:?Set the external Supabase PostgreSQL CA path}
+        target: /etc/tomatocare/postgres-ca.crt
+        read_only: true
+        bind:
+          create_host_path: false
+
+networks:
+  app:
+    ipam:
+      config: !override
+        - subnet: 172.31.73.0/24

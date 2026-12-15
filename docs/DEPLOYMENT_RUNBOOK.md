@@ -79,6 +79,24 @@ Khi HTTPS chấm dứt ở ingress ngoài Docker, Nginx trong stack đang ghi l�
 
 ## 4. Artifact, biến môi trường và Docker
 
+### Hosted First trên MacBook
+
+Stack `tomatocare-hosted` kết nối Supabase Hosted từ MacBook. Overlay `compose.hosted-local.yaml` bind frontend vào `127.0.0.1:5197`, dùng subnet `172.31.73.0/24` và giữ IP Nginx khớp với cấu hình proxy tin cậy của backend. Project Docker có volume Data Protection riêng. Stack local ở `5196` tiếp tục dùng subnet `172.31.72.0/24` và cấu hình cũ.
+
+File `docker-hosted.env` nằm trong thư mục riêng `~/.supabase/tomatocare` với quyền `0600`. File này đặt CA tải từ Dashboard bằng biến `TOMATOCARE_POSTGRES_CA_FILE` và dùng Supavisor Session cổng 5432, `SSL Mode=VerifyFull`, tối đa 10 kết nối. Overlay mount CA chỉ đọc. Quyền tải artifact không cần thay đổi vì model tiếp tục mount từ MacBook. [Kết nối PostgreSQL qua TLS](https://supabase.com/docs/guides/database/psql)
+
+```sh
+export TOMATOCARE_DOCKER_PROJECT=tomatocare-hosted
+export TOMATOCARE_DOCKER_ENV_FILE="$HOME/.supabase/tomatocare/docker-hosted.env"
+export COMPOSE_FILE=compose.yaml:compose.hosted-local.yaml
+sh scripts/docker-app.sh start
+sh scripts/verify-docker.sh http://127.0.0.1:5197
+```
+
+Trong project Hosted, Site URL dành cho đợt này là `http://127.0.0.1:5197`. Hai callback là `/xac-nhan-email` và `/dat-lai-mat-khau` cùng origin. Khi chuyển sang host HTTPS, cập nhật hai callback và Site URL theo ingress được duyệt. Các bước tiếp theo trong mục này dùng cho host triển khai riêng.
+
+### Triển khai trên host riêng
+
 Từ nguồn local được duyệt, chuyển đúng file ONNX qua kênh riêng vào `backend/models/YOLO26-M_FP32.onnx` trên host. Xác minh file readable với container non-root và không writable từ container. Giữ ngoài Git, image registry và Supabase Storage. Dùng volume `protection-keys` hiện có với `DataProtection__KeysPath=/var/lib/tomatocare/keys` và application name `TomatoCare.Api`, giữ nguyên giữa các release.
 
 ```sh
