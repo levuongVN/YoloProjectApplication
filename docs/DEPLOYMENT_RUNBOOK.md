@@ -77,6 +77,14 @@ tailscale serve status
 
 Khi HTTPS chấm dứt ở ingress ngoài Docker, Nginx trong stack đang ghi lại forwarded IP/proto theo peer và scheme của chính nó. Kiểm tra trình duyệt nhận HTTPS và callback đúng, xác minh IP limiter từ hai client được phép và đo budget dùng chung nếu proxy che IP. Giữ mặc định trust đúng Nginx `172.31.72.10`. Nếu cần thay đổi trusted proxy cho public ingress, chốt chain cụ thể rồi kiểm thử để đảm bảo client không thể tự đặt `X-Forwarded-For`. Giữ backend private và chỉ dùng CORS exact origins nếu có kiến trúc khác được duyệt. [Security](SECURITY.md)
 
+### Gmail SMTP cho demo
+
+Dùng Gmail đã được chủ dự án chỉ định với xác minh hai bước. Chủ tài khoản tạo App Password trên trang Google và nhập qua prompt ẩn trên MacBook. Chuyển mã qua HTTPS trực tiếp đến Supabase Management API, giữ mã ngoài Git, lịch sử shell và log. Nếu mã bị chia sẻ ngoài kênh nhập, thu hồi ở Google rồi tạo mã mới. [Google App Passwords](https://myaccount.google.com/apppasswords) · [Hướng dẫn xác minh hai bước và App Password](https://support.google.com/accounts/answer/185833)
+
+Với `PATCH /v1/projects/tpqsgzjtbqqjxqvdydrd/config/auth`, đặt `smtp_host=smtp.gmail.com`, `smtp_port=587` (STARTTLS), `smtp_user` và `smtp_admin_email` cùng địa chỉ đã xác minh, `smtp_sender_name=TomatoCare AI`, `smtp_pass` lấy từ prompt ẩn và `rate_limit_email_sent=6`. Chỉ gửi các trường này. Đọc lại Auth config, xác nhận Site URL, redirect allow-list, email confirmation, secure email change, yêu cầu mật khẩu hiện tại và JWT expiry vẫn đúng. [Gmail SMTP](https://developers.google.com/workspace/gmail/imap/imap-smtp) · [Supabase Auth Management API](https://supabase.com/docs/reference/api/v1-update-auth-service-config) · [Supabase Custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+
+Dùng hai inbox fixture được cho phép và chưa gắn với tài khoản TomatoCare thật. Kiểm tra đăng ký, mở link xác minh trên cùng trình duyệt đã gửi yêu cầu, đăng nhập, quên mật khẩu, đặt mật khẩu mới và đổi email. Kiểm tra cả hai inbox khi bật secure email change. Ghi nhận thư đến inbox và kết quả callback cùng với mã HTTP. Dọn đúng identity fixture đã tạo.
+
 ## 4. Artifact, biến môi trường và Docker
 
 ### Hosted First trên MacBook
@@ -94,6 +102,8 @@ sh scripts/verify-docker.sh http://127.0.0.1:5197
 ```
 
 Trong project Hosted, Site URL dành cho đợt này là `http://127.0.0.1:5197`. Hai callback là `/xac-nhan-email` và `/dat-lai-mat-khau` cùng origin. Khi chuyển sang host HTTPS, cập nhật hai callback và Site URL theo ingress được duyệt. Các bước tiếp theo trong mục này dùng cho host triển khai riêng.
+
+Phương án demo riêng trên MacBook dùng Tailscale Serve Personal. Xác nhận tài khoản đủ điều kiện Personal Free, danh sách thành viên hoặc ACL cho người được mời, MagicDNS và quyền xin HTTPS certificate. Tên thiết bị dùng cho HTTPS xuất hiện trong Certificate Transparency. Khi tailnet sẵn sàng, chạy `tailscale serve --bg http://127.0.0.1:5197`. Dùng hostname đã xác minh từ `tailscale serve status` để bổ sung chính xác vào `AllowedHosts` của stack Hosted và hai callback HTTPS trong Supabase. Giữ callback loopback nếu còn kiểm thử trên MacBook. Sau đó kiểm thử từ thiết bị được phép trong tailnet trước khi chia sẻ URL demo. [Tailscale Personal](https://tailscale.com/pricing) · [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) · [HTTPS certificates](https://tailscale.com/docs/how-to/set-up-https-certificates)
 
 ### Triển khai trên host riêng
 

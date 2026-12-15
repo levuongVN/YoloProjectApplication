@@ -1,6 +1,15 @@
 # Phase 7.3 · Cloud Deployment & Free Tier Validation
 
-**Trạng thái ngày 15/12/2026: Supabase Hosted First.** Supabase Free đã được cấu hình. Ứng dụng chạy trên MacBook và chỉ mở trên loopback. Oracle Singapore chưa có VM cho đợt này. Website chưa mở public.
+**Trạng thái ngày 15/12/2026: Supabase Hosted First.** Ứng dụng chạy trên MacBook tại `http://127.0.0.1:5197` với Supabase Free. Oracle Singapore chưa có VM. Xác minh thư thật và HTTPS demo riêng còn chờ hoàn tất.
+
+## Automated deployment closeout
+
+- Đã xác thực lại OCI CLI và xác minh tenancy `tomatocareai`, home region `ap-singapore-1`. Báo cáo lúc **07:55:33 giờ Việt Nam** cho cả 2 OCPU/4 GiB và 2 OCPU/6 GiB là `OUT_OF_HOST_CAPACITY`. Hai cấu hình 1 OCPU tham chiếu cũng không có host. Chưa có VM hay VCN. A1 đang dùng 0 OCPU và 0 GiB, còn 200 GB dung lượng Always Free. Hạn mức cấp phát CLI và hạn mức Always Free được xem riêng khi xét chi phí. [OCI Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+- Đã kiểm tra `smtp.gmail.com:587` bắt tay STARTTLS TLS 1.3 từ MacBook. Đã cấu hình Custom SMTP qua Management API và đọc lại cấu hình xác nhận quota **6 email/giờ**, email confirmation, secure email change, callback loopback và JWT expiry giữ đúng giá trị. Lượt đăng ký fixture nhận HTTP 200, người dùng đã thấy thư và PostgreSQL ghi nhận identity được xác nhận. Callback PKCE trong trình duyệt kiểm thử chưa hoàn tất. Sau lượt thử lại, đã dọn identity fixture. Truy vấn cuối ghi nhận **12.408.499 byte** PostgreSQL, 0 người dùng, prediction và object. [Gmail SMTP](https://developers.google.com/workspace/gmail/imap/imap-smtp) · [Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+- Đã cài Tailscale CLI 1.106.5 và kiểm tra lệnh Serve. Chưa có tailnet được xác thực trên thiết bị. Chưa bật VPN, Serve hoặc Funnel. Phương án HTTPS riêng yêu cầu tailnet Personal phù hợp, quyền với nhóm khách mời và chứng thư HTTPS. URL demo hiện vẫn là loopback. [Tailscale Personal](https://tailscale.com/pricing) · [HTTPS riêng](https://tailscale.com/docs/features/tailscale-serve)
+- Kiểm thử bổ sung với Chromium và Supabase Hosted đạt. Inference Guest cho 5 bounding box và 5.395,4 ms native. Tải JPEG có khung, tải ảnh gốc private đúng byte, PDF có ánh xạ font tiếng Việt và CSV có dòng fixture đều đạt. Feedback trả HTTP 201 và có trong saved report.
+- Đã restart riêng backend Hosted. ONNX ready sau 8,365 giây tính từ lúc gọi restart, receipt đã cấp trước restart vẫn lưu thành công. Backend chạy quota 2 CPU và RAM 1 GiB, ghi nhận cgroup peak **631.369.728 byte** (khoảng **602 MiB**). CPU nhàn rỗi khoảng 0,66% ở lần đọc trước restart. Đây là số liệu MacBook.
+- Lặp lại đúng một kiểm tra CDN. DELETE trả 204, API xin URL mới trả 404 và số object tại nguồn trở lại mốc ban đầu. URL đã tải trước đó trả HTTP 200 `HIT` ngay sau khi xóa và HTTP 400 `InvalidJWT` sau khoảng 127 giây. Đã dọn fixture, còn **12.334.771 byte** PostgreSQL, **0 byte Storage**, 0 prediction và 0 identity. [Supabase Storage CDN](https://supabase.com/docs/guides/storage/cdn/fundamentals)
 
 ## Baseline đã xác minh
 
@@ -34,7 +43,7 @@ Supabase Hosted dùng project `tomatocare-ai` (`tpqsgzjtbqqjxqvdydrd`), vùng `a
 | Supabase Hosted Free | PASS | Project đúng ref và vùng, trạng thái `ACTIVE_HEALTHY`, organization gói Free. |
 | Database migration | PASS | Database ban đầu chưa có bảng ứng dụng, người dùng hay object. Lịch sử remote khớp 7/7 migration sau khi apply. Có 10 mục bệnh và 2 bản ghi model. |
 | Auth | PASS cho phiên fixture | Đăng nhập Chromium và API, refresh, thu hồi phiên, ban fixture, JWT và role từ profile. Kiểm thử nhận mail và callback hoàn chỉnh còn chờ SMTP. |
-| SMTP | BLOCKED khi cần gửi cho ngoài team | SMTP mặc định có quota 2 email/giờ. Chưa cấu hình custom SMTP. |
+| SMTP | PASS cấu hình và nhận thư xác minh, PENDING callback | Gmail Custom SMTP đã gửi thư xác minh tới một inbox được phê duyệt. Cần hoàn tất callback PKCE và khôi phục mật khẩu. Kiểm thử đổi email hai đầu cần thêm một inbox được phép. |
 | Private Storage | PASS phân quyền, có giới hạn CDN | Hai bucket private. Lưu, tải đúng bytes, cách ly avatar, xóa object và từ chối cấp URL mới đạt. CDN có thể tiếp tục phục vụ URL cũ đã cache. |
 | Frontend / Backend | PASS trên MacBook | Build Docker ARM64, smoke trên `5197` và stack local `5196`. Admin probe xác nhận cả Database, Auth, Storage khả dụng. |
 | ONNX model | PASS với backend MacBook | Model ready và request Guest nhận HTTP 200 với 5 bounding box hợp lệ từ ảnh Validation đã khóa hash. |
@@ -67,11 +76,11 @@ Lượt chuẩn bị này phát sinh **0 USD**. Dự toán OCI + Supabase Free +
 | Frontend và backend | Cùng VM OCI A1 Always Free | 0 USD |
 | Database, private Storage và Auth | Một project Supabase Free | 0 USD |
 | HTTPS demo riêng | Tailscale Personal + Serve nếu đủ điều kiện | 0 USD |
-| SMTP | Brevo Free nếu có sender được duyệt và domain xác thực | 0 USD cho gói SMTP. Chi phí domain, nếu có, tính riêng. |
+| SMTP | Gmail cá nhân cho demo nhỏ, chờ App Password và xác minh inbox | 0 USD dự kiến trong giới hạn Gmail hiện hành. [Gmail SMTP](https://developers.google.com/workspace/gmail/imap/imap-smtp) |
 
 SMTP mặc định Supabase chỉ gửi cho địa chỉ trong team, giới hạn hai email/giờ toàn project. Một số thiết lập template bị giới hạn ở Free project mới khi chưa dùng custom SMTP. Brevo Free công bố tối đa 300 email/ngày, phụ thuộc sender và quyền cấu hình DNS. Nếu thiếu sender, giới hạn demo ở các fixture được phép và ghi kết quả Auth email theo những luồng thực sự chạy được. [Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp) · [Template changes](https://supabase.com/changelog/46599-changes-to-email-template-customisation-on-free-tier) · [Brevo limits](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan)
 
-Để chạy kiểm thử thư đầy đủ, chủ dự án cần có một sender và domain đã được phê duyệt. Xác thực domain bằng DNS theo nhà cung cấp, gồm DKIM và DMARC. Sau đó mở **Authentication → SMTP Settings** và nhập host, port, SMTP username, SMTP key, địa chỉ và tên người gửi. Kiểm tra quota ở **Authentication → Rate Limits**. Dùng hộp thư fixture được phép để kiểm thử xác nhận đăng ký, reset mật khẩu và đổi email. Giữ URL callback hiện tại khi thử trên MacBook. [SMTP Settings](https://supabase.com/dashboard/project/tpqsgzjtbqqjxqvdydrd/auth/smtp) · [Hướng dẫn SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+Đợt closeout ưu tiên Gmail SMTP và dùng App Password do chủ tài khoản tạo trong kênh nhập ẩn. Chỉ dùng địa chỉ fixture đã được cho phép để xác nhận đăng ký, reset mật khẩu và đổi email. Giữ URL callback hiện tại khi thử trên MacBook. [Runbook Gmail SMTP](DEPLOYMENT_RUNBOOK.md#gmail-smtp-cho-demo)
 
 Trước khi mở truy cập từ xa, rà giấy phép Ultralytics AGPL-3.0 và phạm vi cung cấp mã nguồn tương ứng, quyền của model/ảnh/dataset, notices của thư viện và font, chính sách lưu ảnh, quy trình xóa và đầu mối liên hệ. Guest inference xử lý tạm thời. Ảnh lưu khi người dùng chọn, PDF tạo trong trình duyệt, CSV tạo khi tải và bbox overlay không tạo thêm bản ảnh lưu trữ. [Model card](MODEL_CARD.md) · [Image sources](IMAGE_SOURCES.md) · [Ultralytics license](https://www.ultralytics.com/license) · [GNU AGPL](https://www.gnu.org/licenses/agpl-3.0.en.html)
 
