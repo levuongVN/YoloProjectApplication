@@ -101,9 +101,62 @@ sh scripts/docker-app.sh start
 sh scripts/verify-docker.sh http://127.0.0.1:5197
 ```
 
-Trong project Hosted, Site URL dành cho đợt này là `http://127.0.0.1:5197`. Hai callback là `/xac-nhan-email` và `/dat-lai-mat-khau` cùng origin. Khi chuyển sang host HTTPS, cập nhật hai callback và Site URL theo ingress được duyệt. Các bước tiếp theo trong mục này dùng cho host triển khai riêng.
+### Demo HTTPS riêng trên MacBook
 
-Phương án demo riêng trên MacBook dùng Tailscale Serve Personal. Xác nhận tài khoản đủ điều kiện Personal Free, danh sách thành viên hoặc ACL cho người được mời, MagicDNS và quyền xin HTTPS certificate. Tên thiết bị dùng cho HTTPS xuất hiện trong Certificate Transparency. Khi tailnet sẵn sàng, chạy `tailscale serve --bg http://127.0.0.1:5197`. Dùng hostname đã xác minh từ `tailscale serve status` để bổ sung chính xác vào `AllowedHosts` của stack Hosted và hai callback HTTPS trong Supabase. Giữ callback loopback nếu còn kiểm thử trên MacBook. Sau đó kiểm thử từ thiết bị được phép trong tailnet trước khi chia sẻ URL demo. [Tailscale Personal](https://tailscale.com/pricing) · [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) · [HTTPS certificates](https://tailscale.com/docs/how-to/set-up-https-certificates)
+Trên iPhone, mở ứng dụng Tailscale, đăng nhập bằng cùng tài khoản tailnet và bật kết nối. Trong Safari mở [trang TomatoCare AI](https://tomatocare-demo.tail5c6f95.ts.net/) hoặc [ONNX readiness](https://tomatocare-demo.tail5c6f95.ts.net/api/health/ready). Để nghiệm thu thiết bị thật, đăng nhập tài khoản thử đã được cấp, dùng camera ở trang Nhận diện rồi kiểm tra kết quả. Lặp lại với ảnh từ thư viện. Dùng cùng trình duyệt đã bắt đầu đăng ký hoặc khôi phục khi mở link trong hộp thư để giữ phiên PKCE.
+
+MacBook chạy `tailscaled` userspace dưới LaunchAgent `vn.tomatocare.tailscaled`, trong phiên macOS của chủ máy. State và Unix socket nằm ngoài repo dưới `~/.tomatocare-tailscale`. MacBook giữ loopback cho ingress Docker, không nhận tuyến đường hoặc DNS của tailnet vào hệ điều hành. Dùng socket chỉ định trong các lệnh quản trị. Personal Free hiện có một owner, chỉ dùng thiết bị của owner và chỉ bật Serve TCP 443 vào Nginx Hosted. MagicDNS và chứng thư HTTPS đã bật. Tên chứng thư xuất hiện trong Certificate Transparency. [Tailscale Personal](https://tailscale.com/pricing) · [Serve](https://tailscale.com/docs/features/tailscale-serve) · [HTTPS certificates](https://tailscale.com/docs/how-to/set-up-https-certificates)
+
+Từ thư mục gốc repo, dùng Docker Desktop và các biến của đúng project Hosted.
+
+```sh
+export TOMATOCARE_DOCKER_PROJECT=tomatocare-hosted
+export TOMATOCARE_DOCKER_ENV_FILE="$HOME/.supabase/tomatocare/docker-hosted.env"
+export COMPOSE_FILE=compose.yaml:compose.hosted-local.yaml
+TAILSCALE_SOCKET="$HOME/.tomatocare-tailscale/ts.sock"
+
+# Khởi động Hosted và bật route riêng.
+sh scripts/docker-app.sh start
+tailscale --socket "$TAILSCALE_SOCKET" serve --bg http://127.0.0.1:5197
+
+# Kiểm tra trạng thái.
+sh scripts/docker-app.sh status
+tailscale --socket "$TAILSCALE_SOCKET" status
+tailscale --socket "$TAILSCALE_SOCKET" serve status
+tailscale --socket "$TAILSCALE_SOCKET" funnel status
+curl -fsS http://127.0.0.1:5197/api/health/ready
+```
+
+Kiểm tra `tailnet only` trong trạng thái Serve, `predictionMode=onnx` và `modelReady=true`. Nếu lệnh trên MacBook thiếu socket, kiểm tra LaunchAgent trong phiên hiện tại. Do MacBook dùng userspace, kiểm tra HTTPS trực tiếp từ thiết bị tailnet khác. Với kiểm thử tự động trên MacBook có thể chuyển stream qua `tailscale nc` và giữ nguyên SNI, CA và hostname khi gọi HTTPS.
+
+```sh
+launchctl print "gui/$(id -u)/vn.tomatocare.tailscaled"
+
+# Restart riêng backend Hosted khi cần, giữ container frontend và volume keys.
+docker compose --env-file "$TOMATOCARE_DOCKER_ENV_FILE" \
+  -p "$TOMATOCARE_DOCKER_PROJECT" restart backend
+
+# Restart daemon Tailscale của demo khi cần.
+launchctl kickstart -k "gui/$(id -u)/vn.tomatocare.tailscaled"
+tailscale --socket "$TAILSCALE_SOCKET" serve status
+
+# Dừng demo và stack Hosted.
+tailscale --socket "$TAILSCALE_SOCKET" serve --https=443 off
+sh scripts/docker-app.sh stop
+```
+
+Sau restart, kiểm tra health từ thiết bị tailnet khi model và chứng thư đã sẵn sàng. Giữ volume `tomatocare-hosted_protection-keys` qua lần dừng/khởi động. `stop` không xóa volume. MacBook cần bật, có Internet, Docker và phiên LaunchAgent hoạt động. Hosting trên MacBook có thể gián đoạn khi máy ngủ hoặc ngắt mạng.
+
+Supabase Auth của project Hosted có Site URL `https://tomatocare-demo.tail5c6f95.ts.net` và đúng bốn redirect sau.
+
+| Origin | Callback |
+| --- | --- |
+| `https://tomatocare-demo.tail5c6f95.ts.net` | `/xac-nhan-email` |
+| `https://tomatocare-demo.tail5c6f95.ts.net` | `/dat-lai-mat-khau` |
+| `http://127.0.0.1:5197` | `/xac-nhan-email` |
+| `http://127.0.0.1:5197` | `/dat-lai-mat-khau` |
+
+Khi rollback về loopback, tắt Serve, đặt Site URL về `http://127.0.0.1:5197` và gỡ đúng hai redirect HTTPS. Trong env Hosted, bỏ đúng hostname Serve khỏi `AllowedHosts` và giữ các giá trị loopback. Áp dụng lại cấu hình cho backend Hosted. Giữ SMTP và chính sách Auth hiện tại. API qua Serve giữ trusted proxy đúng IP Nginx của stack Hosted. Nếu nguồn client bị gộp ở mạng Docker, nhiều yêu cầu có thể dùng chung ngân sách 10 lượt nhận diện/phút. Chờ theo `Retry-After` khi gặp 429. [Supabase Redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls) · [Security](SECURITY.md)
 
 ### Triển khai trên host riêng
 
