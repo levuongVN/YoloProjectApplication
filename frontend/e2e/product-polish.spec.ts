@@ -7,8 +7,17 @@ test("điều hướng đến thông tin khoa học và quyền riêng tư; FAQ 
   await expect(page.getByRole("heading", { name: "AI có thể nhận diện những gì?" })).toBeVisible();
   await nav.getByRole("link", { name: "Giới thiệu AI" }).click();
   await expect(page.getByRole("heading", { name: "Giới thiệu mô hình AI" })).toBeVisible();
-  for (const value of ["93,82%", "89,22%", "96,20%", "88,13%"]) await expect(page.getByText(value, { exact: true })).toBeVisible();
+  const testMetrics = page.getByRole("region", { name: "Kết quả thực nghiệm trên tập Test" });
+  for (const value of ["93,82%", "89,22%", "96,20%", "88,13%"]) {
+    await expect(testMetrics.getByText(value, { exact: true })).toBeVisible();
+  }
   await expect(page.getByRole("heading", { name: "Danh sách 9 lớp nhận diện" })).toBeVisible();
+  const comparison = page.getByRole("table", { name: "Kết quả trên tập Test (%)" });
+  await expect(comparison.getByRole("row")).toHaveCount(8);
+  const chosen = comparison.getByRole("row", { name: /YOLO26-M/ });
+  await expect(chosen).toContainText("Đã chọn");
+  await expect(chosen).toContainText("88,13%");
+  await expect(comparison.getByRole("row", { name: /YOLOv5u-M/ })).toContainText("94,23%");
   await nav.getByRole("link", { name: "Hướng dẫn", exact: true }).click();
   const summary = page.getByText("Đọc bounding box và confidence như thế nào?", { exact: true });
   await summary.focus();

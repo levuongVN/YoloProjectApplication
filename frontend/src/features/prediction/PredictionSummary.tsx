@@ -5,8 +5,8 @@ import { Progress } from "../../components/ui/Progress";
 import { interpretation } from "../model/officialModel";
 import { formatPercent } from "../../lib/utils";
 import type { PredictionResult } from "../../types/prediction";
+import { isHealthyClass, lowConfidenceTitle, retryPhotoTips } from "./resultInterpretation";
 
-const retryTips = ["Dùng ánh sáng tự nhiên và tránh bóng đổ.", "Đưa lá vào giữa khung hình và lấy nét vào mặt lá.", "Chọn nền đơn giản, tránh để nhiều lá chồng lên nhau."];
 const mockNamesEn: Record<string, string> = { early_blight: "Early blight", late_blight: "Late blight", healthy: "Healthy leaf" };
 
 export function PredictionSummary({ result }: { result: PredictionResult }) {
@@ -24,7 +24,7 @@ export function PredictionSummary({ result }: { result: PredictionResult }) {
     );
   }
 
-  const healthy = /^(?:tomato___)?healthy$/i.test(prediction.className);
+  const healthy = isHealthyClass(prediction.className);
   const primaryRegion = result.detections.find((item) => item.className === prediction.className);
   const vi = disease?.displayNameVi ?? topPredictions.find((item) => item.className === prediction.className)?.displayName
     ?? primaryRegion?.displayNameVi ?? (healthy ? "Lá khỏe" : prediction.className);
@@ -37,7 +37,7 @@ export function PredictionSummary({ result }: { result: PredictionResult }) {
         <>
           <div className="flex items-start gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-800"><AlertTriangle className="size-5" aria-hidden="true" /></span>
-            <div><h2 className="text-lg font-bold text-amber-950">Chưa đủ cơ sở nhận diện</h2><p className="mt-1 text-sm leading-6 text-amber-950">Hãy chụp lại ảnh theo hướng dẫn bên dưới.</p></div>
+            <div><h2 className="text-lg font-bold text-amber-950">{lowConfidenceTitle}</h2><p className="mt-1 text-sm leading-6 text-amber-950">Hãy chụp lại ảnh theo hướng dẫn bên dưới.</p></div>
           </div>
         </>
       ) : (
@@ -62,7 +62,7 @@ export function PredictionSummary({ result }: { result: PredictionResult }) {
         <>
           <div className="rounded-xl border border-amber-200 bg-white p-3 sm:p-4">
             <h3 className="mb-2 text-sm font-bold">Hướng dẫn chụp lại</h3>
-            <ul className="space-y-1 text-sm leading-6 text-secondary">{retryTips.map((tip) => <li key={tip} className="flex gap-2"><CheckCircle2 className="mt-1 size-4 shrink-0 text-amber-800" aria-hidden="true" />{tip}</li>)}</ul>
+            <ul className="space-y-1 text-sm leading-6 text-secondary">{retryPhotoTips.map((tip) => <li key={tip} className="flex gap-2"><CheckCircle2 className="mt-1 size-4 shrink-0 text-amber-800" aria-hidden="true" />{tip}</li>)}</ul>
           </div>
           <Button asChild variant="secondary"><Link to="/nhan-dien"><ScanLine />Chụp hoặc tải lại ảnh</Link></Button>
         </>

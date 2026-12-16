@@ -84,7 +84,7 @@ Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá 
 
 Để chủ động chạy mock, dùng `sh scripts/start-dev.sh frontend --mock` hoặc `sh scripts/start-dev.sh api --mock`. PowerShell dùng `-Mock` cùng `-Service frontend` hoặc `-Service api`.
 
-Trang Nhận diện bệnh có chín ảnh mẫu trong chế độ API và bốn mẫu có kịch bản trong mock. Chế độ API gửi ảnh mẫu qua cùng luồng upload với ảnh từ thiết bị. Thư viện đọc các bản ghi công khai từ backend và hiển thị trạng thái rỗng khi cơ sở dữ liệu local chưa có bản ghi.
+Trang Nhận diện bệnh có 11 ảnh mẫu trong chế độ API và bốn mẫu có kịch bản trong mock. Chế độ API gửi ảnh mẫu qua cùng luồng upload với ảnh từ thiết bị. Thư viện đọc các bản ghi công khai từ backend và hiển thị trạng thái rỗng khi cơ sở dữ liệu local chưa có bản ghi.
 
 ## Tài liệu
 
@@ -96,7 +96,7 @@ Trang Nhận diện bệnh có chín ảnh mẫu trong chế độ API và bốn
 - [Thiết kế Phase 2.1](docs/UI_REDESIGN.md) và [file tham chiếu chính thức](references/tomatocare_ai_phase_2_frontend_demo.tsx)
 - [Nâng cấp Phase 2.2](docs/UI_POLISH.md), [nguồn ảnh](docs/IMAGE_SOURCES.md) và [ảnh Before/After](docs/screenshots/phase-2.2/README.md)
 - [Quyết định kỹ thuật](docs/DECISIONS.md)
-- [Final Product Polish và bằng chứng nghiệm thu](docs/FINAL_PRODUCT_POLISH.md)
+- [Final Product Polish](docs/FINAL_PRODUCT_POLISH.md) · [Final Defense Closeout](docs/FINAL_DEFENSE_CLOSEOUT.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Giới hạn hiện tại
 

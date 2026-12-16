@@ -3,6 +3,8 @@ import early from "../../assets/photos/early.jpg";
 import healthy from "../../assets/photos/healthy.jpg";
 import late from "../../assets/photos/late.jpg";
 import maple from "../../assets/photos/maple.jpg";
+import septoria from "../../assets/photos/sample-septoria.jpg";
+import spiderMites from "../../assets/photos/sample-spider-mites.jpg";
 import { getDiseasePhoto } from "../disease-library/diseasePhotos";
 import type { MockScenario } from "../../services/mockPredictionService";
 
@@ -24,6 +26,12 @@ export const samples: SampleImage[] = [
     const photo = getDiseasePhoto(photoClass);
     return photo ? [{ id, title, photoClass, subtitle: "Ảnh tham khảo", url: photo.url }] : [];
   }),
+  { id: "septoria", title: "Đốm lá Septoria", subtitle: "Ảnh tham khảo", url: septoria, photoClass: "septoria_leaf_spot",
+    source: { author: "PlantVillage · Hughes và Salathé", license: "CC BY-SA 3.0 · đổi kích thước và nén JPEG",
+      source: "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___Septoria_leaf_spot/092bc641-e271-4bf6-bbe7-451fd3ffc6f1___JR_Sept.L.S%208484.JPG" } },
+  { id: "nhen-do", title: "Nhện đỏ trên lá cà chua", subtitle: "Ảnh tham khảo", url: spiderMites, photoClass: "spider_mites",
+    source: { author: "PlantVillage · Hughes và Salathé", license: "CC BY-SA 3.0 · đổi kích thước và nén JPEG",
+      source: "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___Spider_mites%20Two-spotted_spider_mite/002835d1-c18e-4471-aa6e-8d8c29585e9b___Com.G_SpM_FL%208584.JPG" } },
   { id: "la-phong", title: "Lá phong", subtitle: "Ví dụ ngoài phạm vi", url: maple,
     source: { author: "Henrique Pinto", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Maple_leaf_(45620667192).jpg" } },
 ];

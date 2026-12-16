@@ -23,6 +23,16 @@ Bốn ảnh Phase 5.1 dùng để tra cứu trong thư viện. Chúng được �
 
 ## Bộ ảnh mẫu Final Product Polish
 
-Chế độ API có chín ảnh mẫu, gồm bảy ảnh đại diện theo lớp, ảnh lá khỏe đã làm mờ và ảnh lá phong ngoài phạm vi. Mẫu mốc sương đồng thời minh họa kết quả nhiều vùng và nhiều lớp. Thumbnail dùng lazy loading. Tám ảnh tái sử dụng asset đã có, ảnh lá phong thêm 208.057 byte và có SHA-256 `18029d1a79195e1a601a97d865a3da42b7b82d50af41e6485da6ec726175194c`. Chế độ mô phỏng giữ bốn mẫu có kịch bản từ trước.
+Ở đợt Final Product Polish, chế độ API có chín ảnh mẫu, gồm bảy ảnh đại diện theo lớp, ảnh lá khỏe đã làm mờ và ảnh lá phong ngoài phạm vi. Mẫu mốc sương đồng thời minh họa kết quả nhiều vùng và nhiều lớp. Thumbnail dùng lazy loading. Tám ảnh tái sử dụng asset đã có, ảnh lá phong thêm 208.057 byte và có SHA-256 `18029d1a79195e1a601a97d865a3da42b7b82d50af41e6485da6ec726175194c`. Chế độ mô phỏng giữ bốn mẫu có kịch bản từ trước.
 
 Ảnh Septoria hiện có là ảnh tham khảo trong thư viện. Lượt chạy ONNX cho một vùng `leaf_miner`, nên ảnh này chưa được chọn làm mẫu đại diện Septoria. Ảnh cận cảnh nhện đỏ tiếp tục minh họa hình thái vì chưa xác định cây ký chủ. Các ảnh trong bộ mẫu dùng để kiểm tra luồng nhận diện. Nhãn nguồn và kết quả từng lần dự đoán có thể khác nhau. [Kết quả chạy ONNX](FINAL_PRODUCT_POLISH.md#bộ-ảnh-mẫu)
+
+
+## Hai mẫu bổ sung trong Final Defense Closeout
+
+| Tệp | Nhãn nguồn · ID export | Nguồn và tác giả | Giấy phép ảnh trên web |
+|---|---|---|---|
+| `sample-septoria.jpg` | Tomato Septoria leaf spot · 6 | PlantVillage, Hughes và Salathé · [JR_Sept.L.S 8484](https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___Septoria_leaf_spot/092bc641-e271-4bf6-bbe7-451fd3ffc6f1___JR_Sept.L.S%208484.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `sample-spider-mites.jpg` | Tomato spider mites (two-spotted spider mite) · 7 | PlantVillage, Hughes và Salathé · [Com.G_SpM_FL 8584](https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___Spider_mites%20Two-spotted_spider_mite/002835d1-c18e-4471-aa6e-8d8c29585e9b___Com.G_SpM_FL%208584.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
+Hai ảnh được chọn từ các thư mục cây cà chua đã gán nhãn trong bản phát hành PlantVillage. Bản web nội suy 256 × 256 lên 512 × 512 và nén lại JPEG, giữ CC BY-SA 3.0. Ảnh chỉ dùng minh họa luồng nhận diện. API mode có 11 mẫu, trong đó có ảnh đại diện cho 9/9 lớp. Các ảnh tra cứu Septoria và nhện đỏ cũ giữ nguyên vai trò. [Điều kiện phát hành PlantVillage](https://arxiv.org/pdf/1511.08060) · [Kết quả ONNX và checksum](FINAL_DEFENSE_CLOSEOUT.md#hai-ảnh-mẫu-bổ-sung)

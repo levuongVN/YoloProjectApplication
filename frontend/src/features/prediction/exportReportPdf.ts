@@ -5,6 +5,7 @@ import type { PredictionResult } from "../../types/prediction";
 import type { CatalogDisease } from "../disease-library/catalog";
 import { interpretation, isOfficialModel, researchSources, scopeSummary } from "../model/officialModel";
 import { renderExportImages } from "./renderExportImage";
+import { isHealthyClass, lowConfidenceTitle, retryPhotoTips } from "./resultInterpretation";
 
 export async function exportReportPdf(image: Blob, result: PredictionResult, options: {
   catalog: CatalogDisease[]; id?: string; savedAt?: string; signal: AbortSignal;
@@ -84,10 +85,18 @@ export async function exportReportPdf(image: Blob, result: PredictionResult, opt
   y += photoHeight + 7;
   const classes = new Map<string, string>();
   for (const region of result.detections) classes.set(region.className, region.displayNameVi ?? region.className);
-  const main = result.prediction;
-  text(main ? `Kết quả chính · ${result.disease?.displayNameVi ?? classes.get(main.className) ?? main.className}`
-    : detection ? "Kết quả chính · Chưa phát hiện vùng phù hợp" : "Kết quả chính · Chưa có dự đoán phù hợp");
-  if (main) text(`Confidence của kết quả chính · ${formatPercent(main.confidence)}`);
+  const candidate = result.prediction;
+  const main = candidate && !candidate.isLowConfidence ? candidate : null;
+  if (main) {
+    text(`Kết quả chính · ${result.disease?.displayNameVi ?? classes.get(main.className) ??
+      result.topPredictions.find((item) => item.className === main.className)?.displayName ?? main.className}`);
+    text(`Confidence của kết quả chính · ${formatPercent(main.confidence)}`);
+  } else if (candidate) {
+    text(`Kết quả chính · ${lowConfidenceTitle}`);
+    text("Hướng dẫn chụp lại · " + retryPhotoTips.join(" "));
+  } else {
+    text(detection ? "Kết quả chính · Chưa phát hiện vùng phù hợp" : "Kết quả chính · Chưa có dự đoán phù hợp");
+  }
   if (detection) text(`Số vùng phát hiện · ${result.detections.length}`);
   if (classes.size) text(`Lớp phát hiện · ${[...classes.values()].join(", ")}`);
   if (dense) text("Chi tiết khung bên dưới dùng tọa độ từ 0 đến 1, theo thứ tự trái, trên, phải, dưới.");
@@ -119,8 +128,10 @@ export async function exportReportPdf(image: Blob, result: PredictionResult, opt
   }
   text(result.mode === "mock" ? "Báo cáo minh họa dữ liệu mô phỏng." : "Kết quả AI mang tính hỗ trợ. Hãy đối chiếu với tình trạng thực tế của cây.");
   text(interpretation.confidence);
+  if (result.detections.some((region) => isHealthyClass(region.className)) || (main && isHealthyClass(main.className))) {
+    text(detection ? interpretation.healthy : "Ảnh có đặc điểm tương tự lớp Healthy. Kết quả này không khẳng định toàn bộ lá hoặc cây khỏe.");
+  }
   if (detection) {
-    if (result.detections.some((region) => region.className === "healthy")) text(interpretation.healthy);
     if (!result.detections.length) text(`${interpretation.empty} Chưa thể đánh giá cây có khỏe hay không.`);
     text(interpretation.box);
   }

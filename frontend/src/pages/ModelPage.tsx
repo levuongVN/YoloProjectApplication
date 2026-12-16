@@ -3,6 +3,7 @@ import { Button } from "../components/ui/Button";
 import {
   formatResearchPercent, interpretation, modelClasses, officialModel, researchSources, researchSplits, scopeSummary, testMetrics,
 } from "../features/model/officialModel";
+import { ModelComparison } from "../features/model/ModelComparison";
 import { categoryLabels } from "../services/diseaseService";
 
 const total = researchSplits.reduce((count, split) => count + split.count, 0);
@@ -65,6 +66,8 @@ export function ModelPage() {
           <p className="text-sm text-secondary">Phiên bản triển khai {officialModel.version}. Số liệu nguồn trong <a className="font-semibold text-forest underline" href={researchSources.modelCard}>Model Card</a>.</p>
         </section>
       </div>
+
+      <ModelComparison />
 
       <section className="panel space-y-4 p-4 sm:p-6" aria-labelledby="processing">
         <h2 id="processing" className="section-title">Quy trình xử lý ảnh</h2>
