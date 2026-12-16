@@ -27,10 +27,10 @@ export const lateBlightInfo: DiseaseInfo = {
 };
 
 export const mockCatalog: CatalogDisease[] = [
-  { id: "early-blight", className: "early_blight", category: "Nấm", visual: "early-blight", info: earlyBlightInfo, conditions: ["Thời tiết ẩm, sương đọng hoặc lá thường xuyên bị ướt."] },
-  { id: "late-blight", className: "late_blight", category: "Nấm giả", visual: "late-blight", info: lateBlightInfo, conditions: ["Thời tiết mát và ẩm kéo dài có thể thuận lợi cho bệnh phát triển."] },
+  { id: "early-blight", className: "early_blight", modelSupported: true, category: "Nấm", visual: "early-blight", info: earlyBlightInfo, conditions: ["Thời tiết ẩm, sương đọng hoặc lá thường xuyên bị ướt."] },
+  { id: "late-blight", className: "late_blight", modelSupported: true, category: "Nấm giả", visual: "late-blight", info: lateBlightInfo, conditions: ["Thời tiết mát và ẩm kéo dài có thể thuận lợi cho bệnh phát triển."] },
   {
-    id: "septoria", className: "septoria_leaf_spot", category: "Nấm", visual: "septoria",
+    id: "septoria", className: "septoria_leaf_spot", modelSupported: true, category: "Nấm", visual: "septoria",
     info: {
       displayNameVi: "Bệnh đốm lá Septoria", displayNameEn: "Septoria leaf spot",
       description: "Nhiều đốm nhỏ, tâm nhạt và viền sẫm, thường xuất hiện trước ở tầng lá gần đất.",
@@ -43,7 +43,7 @@ export const mockCatalog: CatalogDisease[] = [
     conditions: ["Lá thường xuyên ẩm là một yếu tố cần ghi nhận khi quan sát."],
   },
   {
-    id: "bacterial-spot", className: "bacterial_spot", category: "Vi khuẩn", visual: "bacterial-spot",
+    id: "bacterial-spot", className: "bacterial_spot", modelSupported: false, category: "Vi khuẩn", visual: "bacterial-spot",
     info: {
       displayNameVi: "Bệnh đốm vi khuẩn", displayNameEn: "Bacterial spot",
       description: "Các vết nhỏ có thể chuyển từ xanh nhạt sang nâu sẫm hoặc đen.",
@@ -56,7 +56,7 @@ export const mockCatalog: CatalogDisease[] = [
     conditions: ["Vườn ẩm và nước bắn khi mưa là các yếu tố cần theo dõi."],
   },
   {
-    id: "yellow-leaf-curl", className: "tomato_yellow_leaf_curl_virus", category: "Virus", visual: "yellow-leaf-curl",
+    id: "yellow-leaf-curl", className: "tomato_yellow_leaf_curl_virus", modelSupported: true, category: "Virus", visual: "yellow-leaf-curl",
     info: {
       displayNameVi: "Bệnh xoăn vàng lá", displayNameEn: "Tomato yellow leaf curl",
       description: "Lá non có thể nhỏ, cong lên và vàng ở mép hoặc giữa các gân.",
@@ -69,7 +69,7 @@ export const mockCatalog: CatalogDisease[] = [
     conditions: ["Ghi nhận sự hiện diện của bọ phấn trắng và biểu hiện trên các cây lân cận."],
   },
   {
-    id: "healthy", className: "healthy", category: "Khỏe mạnh", visual: "healthy",
+    id: "healthy", className: "healthy", modelSupported: true, category: "Khỏe mạnh", visual: "healthy",
     info: {
       displayNameVi: "Lá khỏe mạnh", displayNameEn: "Healthy leaf",
       description: "Mẫu đối chiếu phiến lá xanh, gân rõ và chưa thấy vết đốm hoặc biến dạng trong ảnh.",

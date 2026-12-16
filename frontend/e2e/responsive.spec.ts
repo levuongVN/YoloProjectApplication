@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("các trang công khai giữ nội dung trong viewport từ 320 đến 1440 px", async ({ page }) => {
   const widths = [320, 360, 390, 430, 768, 1024, 1280, 1440];
-  for (const path of ["/", "/nhan-dien", "/thu-vien-benh", "/ket-qua", "/trang-khong-ton-tai"]) {
+  for (const path of ["/", "/nhan-dien", "/thu-vien-benh", "/ket-qua", "/ve-mo-hinh", "/huong-dan", "/gioi-thieu", "/quyen-rieng-tu", "/trang-khong-ton-tai"]) {
     await page.goto(path);
     await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
     for (const width of widths) {

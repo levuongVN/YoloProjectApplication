@@ -2,6 +2,7 @@ import { AlertTriangle, CheckCircle2, ScanLine } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "../../components/ui/Button";
 import { Progress } from "../../components/ui/Progress";
+import { interpretation } from "../model/officialModel";
 import { formatPercent } from "../../lib/utils";
 import type { PredictionResult } from "../../types/prediction";
 
@@ -16,8 +17,9 @@ export function PredictionSummary({ result }: { result: PredictionResult }) {
       <section className="panel space-y-3 p-5 sm:p-6">
         <h2 className="text-xl font-bold">{detection ? "Chưa phát hiện vùng phù hợp" : "Không tìm thấy kết quả phù hợp"}</h2>
         <p className="text-sm leading-6 text-secondary">{detection
-          ? "Kết quả này chưa đủ để đánh giá cây có khỏe hay không. Hãy chọn ảnh lá cà chua rõ nét, đủ sáng và đặt lá giữa khung hình."
+          ? interpretation.empty
           : "Hãy thử một ảnh khác với chiếc lá nằm giữa khung hình."}</p>
+        {detection && <p className="text-sm leading-6 text-secondary">Chưa thể đánh giá cây có khỏe hay không. Hãy chụp lại lá cà chua rõ nét và đủ sáng.</p>}
       </section>
     );
   }
@@ -51,9 +53,9 @@ export function PredictionSummary({ result }: { result: PredictionResult }) {
       <div>
         <div className="mb-2 flex items-end justify-between gap-3"><span className="text-sm font-semibold text-secondary">Độ tin cậy dự đoán</span><strong className={`text-2xl leading-none tabular-nums ${prediction.isLowConfidence ? "text-amber-900" : "text-forest"}`}>{score}</strong></div>
         <Progress tone={prediction.isLowConfidence ? "warning" : "primary"} value={prediction.confidence * 100} aria-label="Độ tin cậy của dự đoán" />
-        <p className="mt-2 text-xs leading-5 text-muted">{detection ? "Độ tin cậy áp dụng cho vùng được chọn làm kết quả chính." : "Độ tin cậy áp dụng cho ảnh này."} Độ chính xác tổng thể của mô hình được đo trên tập đánh giá.</p>
+        <p className="mt-2 text-xs leading-5 text-muted">{detection ? "Độ tin cậy áp dụng cho vùng được chọn làm kết quả chính." : "Độ tin cậy áp dụng cho ảnh này."} {interpretation.confidence}</p>
         {healthy && !prediction.isLowConfidence && <p className="mt-2 text-sm leading-6 text-secondary">{detection
-          ? "Model phát hiện vùng lá giống nhóm lá khỏe. Hãy kiểm tra thêm các lá khác nếu cây có dấu hiệu bất thường."
+          ? interpretation.healthy
           : "Ảnh này giống nhóm lá khỏe. Hãy kiểm tra thêm các lá khác nếu cây có dấu hiệu bất thường."}</p>}
       </div>
       {prediction.isLowConfidence && (

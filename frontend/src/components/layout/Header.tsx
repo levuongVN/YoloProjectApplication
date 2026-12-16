@@ -15,6 +15,8 @@ const links = [
   { to: "/", label: "Trang chủ" },
   { to: "/nhan-dien", label: "Nhận diện bệnh" },
   { to: "/thu-vien-benh", label: "Thư viện bệnh" },
+  { to: "/ve-mo-hinh", label: "Giới thiệu AI" },
+  { to: "/huong-dan", label: "Hướng dẫn" },
 ];
 
 export function Header() {
@@ -26,7 +28,7 @@ export function Header() {
     const resultActive = location.pathname === "/ket-qua" && to === "/nhan-dien";
     return (
       <NavLink key={to} to={to} end aria-current={resultActive ? "step" : undefined} onClick={() => setOpen(false)}
-        className={({ isActive }) => cn("rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors",
+        className={({ isActive }) => cn("rounded-lg px-3.5 py-2.5 text-sm md:px-2 lg:px-3.5 font-semibold transition-colors",
           isActive || resultActive ? "bg-mist text-forest" : "text-secondary hover:bg-paper hover:text-ink")}>
         {label}
       </NavLink>

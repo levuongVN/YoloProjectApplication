@@ -84,7 +84,7 @@ Trong Vite dev, hộp **Kịch bản mô phỏng** cho phép chọn bệnh, lá 
 
 Để chủ động chạy mock, dùng `sh scripts/start-dev.sh frontend --mock` hoặc `sh scripts/start-dev.sh api --mock`. PowerShell dùng `-Mock` cùng `-Service frontend` hoặc `-Service api`.
 
-Có thể thử nhanh bằng ba ảnh chụp JPEG và một bản làm mờ trong trang Nhận diện bệnh. Chế độ API gửi các tệp này qua cùng luồng upload với ảnh từ thiết bị. Thư viện đọc các bản ghi công khai từ backend và hiển thị trạng thái rỗng khi cơ sở dữ liệu local chưa có bản ghi.
+Trang Nhận diện bệnh có chín ảnh mẫu trong chế độ API và bốn mẫu có kịch bản trong mock. Chế độ API gửi ảnh mẫu qua cùng luồng upload với ảnh từ thiết bị. Thư viện đọc các bản ghi công khai từ backend và hiển thị trạng thái rỗng khi cơ sở dữ liệu local chưa có bản ghi.
 
 ## Tài liệu
 
@@ -96,12 +96,13 @@ Có thể thử nhanh bằng ba ảnh chụp JPEG và một bản làm mờ tron
 - [Thiết kế Phase 2.1](docs/UI_REDESIGN.md) và [file tham chiếu chính thức](references/tomatocare_ai_phase_2_frontend_demo.tsx)
 - [Nâng cấp Phase 2.2](docs/UI_POLISH.md), [nguồn ảnh](docs/IMAGE_SOURCES.md) và [ảnh Before/After](docs/screenshots/phase-2.2/README.md)
 - [Quyết định kỹ thuật](docs/DECISIONS.md)
+- [Final Product Polish và bằng chứng nghiệm thu](docs/FINAL_PRODUCT_POLISH.md)
 
 ## Giới hạn hiện tại
 
-- Demo dùng database trong bộ nhớ. Hồ sơ, ảnh private và lịch sử cần cấu hình Supabase theo hướng dẫn ở trên.
-- Chưa có `best.pt`; không có suy luận AI thật.
-- Nội dung bệnh ở giao diện là dữ liệu minh họa được đánh dấu và cần được chuyên gia/nguồn đáng tin cậy duyệt trước production.
+- Hồ sơ, ảnh private và lịch sử cần cấu hình Supabase. Demo Docker Hosted hiện chạy trên MacBook và truy cập riêng qua Tailscale. [Triển khai](docs/PHASE_7_3.md)
+- YOLO26-M ONNX FP32 hỗ trợ chín lớp trên ảnh lá cà chua. Xem dữ liệu, phép đo và phạm vi diễn giải tại `/ve-mo-hinh`. [Model Card](docs/MODEL_CARD.md)
+- Nội dung thư viện có nguồn để đối chiếu triệu chứng. Việc quyết định xử lý cây cần dựa trên quan sát và tư vấn chuyên môn khi cần.
 
 
 ## Chạy bản Docker song song

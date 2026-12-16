@@ -49,7 +49,7 @@ test("camera picker cảnh báo chất lượng và vẫn cho phép gửi ảnh 
   await page.getByRole("button", { name: "Bắt đầu nhận diện" }).click();
   await expect(page.getByRole("heading", { name: "Chưa phát hiện vùng phù hợp" })).toBeVisible();
   expect(await uploadedBytes(page)).toEqual(bytes);
-  await expect(page.getByText("Kết quả này chưa đủ để đánh giá cây có khỏe hay không.")).toBeVisible();
+  await expect(page.getByText("Chưa thể đánh giá cây có khỏe hay không.")).toBeVisible();
   await expect(page.getByText("Lưu ý về chất lượng ảnh")).toBeVisible();
 });
 

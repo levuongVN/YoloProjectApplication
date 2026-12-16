@@ -3,14 +3,8 @@ import fontUrl from "../../assets/report/BeVietnamPro-Regular.ttf?url";
 import { formatPercent } from "../../lib/utils";
 import type { PredictionResult } from "../../types/prediction";
 import type { CatalogDisease } from "../disease-library/catalog";
+import { interpretation, isOfficialModel, researchSources, scopeSummary } from "../model/officialModel";
 import { renderExportImages } from "./renderExportImage";
-
-const limits = [
-  "Kết quả AI mang tính hỗ trợ và cần được đối chiếu với tình trạng thực tế của cây.",
-  "Điểm tin cậy không phải xác suất chẩn đoán đúng.",
-  "Không có vùng phát hiện không đồng nghĩa với cây khỏe.",
-  "Khung phát hiện không đo chính xác diện tích mô lá bị bệnh.",
-];
 
 export async function exportReportPdf(image: Blob, result: PredictionResult, options: {
   catalog: CatalogDisease[]; id?: string; savedAt?: string; signal: AbortSignal;
@@ -20,6 +14,8 @@ export async function exportReportPdf(image: Blob, result: PredictionResult, opt
   const bytes = new Uint8Array(await font.arrayBuffer());
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
+  const detection = result.model.taskType === "detection";
+  const official = isOfficialModel(result);
   const dense = result.detections.length > 40;
   const rendered = await renderExportImages(image, result.detections, {
     expected: result.imageWidth && result.imageHeight ? { width: result.imageWidth, height: result.imageHeight } : undefined,
@@ -90,8 +86,9 @@ export async function exportReportPdf(image: Blob, result: PredictionResult, opt
   for (const region of result.detections) classes.set(region.className, region.displayNameVi ?? region.className);
   const main = result.prediction;
   text(main ? `Kết quả chính · ${result.disease?.displayNameVi ?? classes.get(main.className) ?? main.className}`
-    : "Kết quả chính · Chưa phát hiện vùng phù hợp");
-  text(`Số vùng phát hiện · ${result.detections.length}`);
+    : detection ? "Kết quả chính · Chưa phát hiện vùng phù hợp" : "Kết quả chính · Chưa có dự đoán phù hợp");
+  if (main) text(`Confidence của kết quả chính · ${formatPercent(main.confidence)}`);
+  if (detection) text(`Số vùng phát hiện · ${result.detections.length}`);
   if (classes.size) text(`Lớp phát hiện · ${[...classes.values()].join(", ")}`);
   if (dense) text("Chi tiết khung bên dưới dùng tọa độ từ 0 đến 1, theo thứ tự trái, trên, phải, dưới.");
   result.detections.forEach((region, index) => {
@@ -116,7 +113,17 @@ export async function exportReportPdf(image: Blob, result: PredictionResult, opt
   }
   reserve(33);
   section("Giới hạn diễn giải");
-  limits.forEach((limit) => text(limit));
+  if (official) {
+    text(`Phạm vi trên lá cà chua · ${scopeSummary}.`);
+    text(`Nguồn phạm vi · Model Card (${researchSources.modelCard})`, 8);
+  }
+  text(result.mode === "mock" ? "Báo cáo minh họa dữ liệu mô phỏng." : "Kết quả AI mang tính hỗ trợ. Hãy đối chiếu với tình trạng thực tế của cây.");
+  text(interpretation.confidence);
+  if (detection) {
+    if (result.detections.some((region) => region.className === "healthy")) text(interpretation.healthy);
+    if (!result.detections.length) text(`${interpretation.empty} Chưa thể đánh giá cây có khỏe hay không.`);
+    text(interpretation.box);
+  }
   const total = pdf.getNumberOfPages();
   for (let page = 1; page <= total; page++) {
     pdf.setPage(page).setDrawColor("#d1e7d8").line(16, 284, 194, 284);

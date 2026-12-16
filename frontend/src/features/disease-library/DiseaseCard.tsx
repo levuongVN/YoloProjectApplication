@@ -23,7 +23,7 @@ export function DiseaseCard({ disease, onSelect }: { disease: CatalogDisease; on
       <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-5">
         <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
           <p className="rounded-full bg-mist px-2 py-1 text-xs font-semibold text-forest">{disease.category}</p>
-          {disease.modelSupported !== undefined && <span className="rounded-full border border-line px-2 py-1 text-xs text-secondary">{disease.modelSupported ? "YOLO26-M" : "Chỉ tra cứu"}</span>}
+          {disease.modelSupported !== undefined && <span className="rounded-full border border-line px-2 py-1 text-xs text-secondary">{disease.modelSupported ? "AI hỗ trợ nhận diện" : "Chỉ hỗ trợ tra cứu"}</span>}
         </div>
         <h3 className="text-sm leading-snug font-bold sm:text-base">{disease.info.displayNameVi}</h3>
         <p className="mt-0.5 text-xs text-muted">{disease.info.displayNameEn}</p>

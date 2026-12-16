@@ -1,9 +1,9 @@
-import { ArrowRight, BookOpen, Camera, Cpu, Database, Info, Layers, Leaf, ScanLine, Server, Stethoscope } from "lucide-react";
+import { ArrowRight, BookOpen, Camera, Cpu, Info, Leaf, ScanLine, Stethoscope } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "../components/ui/Button";
-import { Skeleton } from "../components/ui/Skeleton";
 import { env } from "../config/env";
-import { DiseaseCard } from "../features/disease-library/DiseaseCard";
+import { getDiseasePhoto } from "../features/disease-library/diseasePhotos";
+import { formatResearchPercent, officialModel, scopeGroups, scopeSummary, testMetrics } from "../features/model/officialModel";
 import { LazyLeafInspector } from "../features/leaf-inspector/LazyLeafInspector";
 import { useDiseases } from "../hooks/useDiseases";
 import { usePredictionHealth } from "../hooks/usePredictionHealth";
@@ -19,12 +19,6 @@ export function HomePage() {
   const health = usePredictionHealth().data;
   const activeModel = health?.modelReady && health.modelLoaded ? health.model : null;
   const simulated = env.mode === "mock" || health?.predictionMode === "mock";
-  const architecture = [
-    { icon: Layers, title: "React Frontend", description: "Chọn ảnh, đọc báo cáo và tra cứu thư viện." },
-    { icon: Server, title: "ASP.NET Core + ONNX Runtime", status: activeModel ? `${activeModel.name} đang sẵn sàng` : undefined,
-      description: "API kiểm tra ảnh và chạy Object Detection trực tiếp qua ONNX Runtime khi model sẵn sàng." },
-    { icon: Database, title: "Supabase", description: "Xác thực tài khoản, lưu lịch sử PostgreSQL và quản lý ảnh riêng tư." },
-  ];
   return (
     <div className="space-y-10 pb-12 sm:space-y-15 sm:pb-16">
       <section className="botanical-hero border-b border-green-950/10">
@@ -64,32 +58,39 @@ export function HomePage() {
         </ol>
       </section>
 
-      <section className="shell">
+      <section className="shell" aria-labelledby="model-scope">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <div><h2 className="section-title">Các nhóm bệnh lá cà chua</h2><p className="mt-2 max-w-2xl leading-7 text-secondary">Tra cứu triệu chứng và phân biệt những dấu hiệu thường gặp.</p></div>
-          <Button asChild variant="secondary"><Link to="/thu-vien-benh">Xem toàn bộ thư viện</Link></Button>
+          <div><h2 id="model-scope" className="section-title">AI có thể nhận diện những gì?</h2><p className="mt-2 leading-7 text-secondary">{officialModel.name} hỗ trợ {scopeSummary} trên lá cà chua.</p></div>
+          <Button asChild variant="secondary"><Link to="/thu-vien-benh?ai=ho-tro">Xem trong thư viện</Link></Button>
         </div>
-        {catalog.isPending && <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="status" aria-label="Đang tải danh mục">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-56 bg-line" />)}</div>}
-        {catalog.isError && <p className="mt-5 text-sm text-muted">Thư viện tạm thời chưa tải được.</p>}
-        {catalog.data && catalog.data.length > 0 && <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{catalog.data.slice(0, 4).map((disease) => <DiseaseCard key={disease.id} disease={disease} />)}</div>}
-        {catalog.data?.length === 0 && <p className="mt-5 text-sm text-muted">Thư viện chưa có mục được công khai.</p>}
+        <div className="mt-5 grid gap-4 md:grid-cols-[2fr_1fr_1fr]">
+          {scopeGroups.map(({ label, classes }) => <div key={label} className="panel min-w-0 p-4">
+            <h3 className="font-bold">{classes.length} {label}</h3>
+            <ul className={`mt-3 grid gap-2 ${classes.length > 2 ? "sm:grid-cols-2" : ""}`}>
+              {classes.map((entry) => {
+                const row = catalog.data?.find((item) => item.className === entry.key);
+                const photo = getDiseasePhoto(entry.key);
+                return <li key={entry.key} className="min-w-0">
+                  <Link className="flex min-h-11 items-center gap-2 rounded-lg p-1 text-sm font-semibold text-forest hover:bg-mist hover:underline"
+                    to={row ? `/thu-vien-benh?benh=${encodeURIComponent(row.id)}` : "/ve-mo-hinh"}>
+                    {photo && <img src={photo.url} loading="lazy" decoding="async" alt="" width={34} height={34} className="size-8 shrink-0 rounded bg-mist object-cover" />}
+                    <span className="min-w-0 wrap-anywhere">{entry.label}</span>
+                  </Link>
+                </li>;
+              })}
+            </ul>
+          </div>)}
+        </div>
       </section>
 
-      <section className="shell">
+      <section className="shell" aria-labelledby="test-summary">
         <div className="panel p-5 sm:p-7">
-          <h2 className="section-title">Kiến trúc hệ thống</h2>
-          <p className="mt-2 leading-7 text-secondary">React gửi ảnh đến API .NET. Khi lưu kết quả, API kết nối PostgreSQL và Storage riêng tư.</p>
-          <ol className="mt-5 grid gap-4 md:grid-cols-3 md:gap-8">
-            {architecture.map(({ icon: Icon, title, description, status }, index) => (
-              <li key={title} className="relative rounded-xl border border-line bg-paper p-4">
-                <span className="icon-tile"><Icon className="size-5" aria-hidden="true" /></span>
-                {index < architecture.length - 1 && <ArrowRight className="absolute top-1/2 -right-6 hidden size-5 -translate-y-1/2 text-forest md:block" aria-hidden="true" />}
-                <h3 className="mt-3 text-sm font-bold">{title}</h3>
-                {status && <p className="mt-1 text-xs font-semibold text-forest">{status}</p>}
-                <p className="mt-1.5 text-sm leading-6 text-secondary">{description}</p>
-              </li>
-            ))}
-          </ol>
+          <h2 id="test-summary" className="section-title">Kết quả thực nghiệm YOLO26-M</h2>
+          <p className="mt-2 leading-7 text-secondary">Các chỉ số được đo ngoại tuyến trên tập Test của nghiên cứu.</p>
+          <dl className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
+            {testMetrics.map(({ name, value }) => <div key={name}><dt className="text-sm text-secondary">{name}</dt><dd className="text-xl font-bold tabular-nums text-forest">{formatResearchPercent(value)}</dd></div>)}
+          </dl>
+          <Button asChild variant="secondary" className="mt-5"><Link to="/ve-mo-hinh">Xem dữ liệu, phương pháp và giới hạn <ArrowRight /></Link></Button>
         </div>
       </section>
 

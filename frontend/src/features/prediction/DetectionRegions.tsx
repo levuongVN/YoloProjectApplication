@@ -1,6 +1,7 @@
 import type { ImageDimensions } from "../../components/ui/LocalImage";
 import { categoryLabels } from "../../services/diseaseService";
 import { formatPercent } from "../../lib/utils";
+import { interpretation } from "../model/officialModel";
 import type { Detection } from "../../types/prediction";
 
 const colors = ["#ae420e", "#087647", "#145cab", "#6d3cc7", "#654214", "#aa2464", "#00818a", "#b33026", "#4257a5"];
@@ -26,6 +27,7 @@ export function DetectionRegions({ detections, selected, onSelect, classFilter, 
         <h2 className="text-sm font-bold">Các vùng phát hiện</h2>
         <p className="text-xs text-secondary" role="status">{classFilter ? `${visible.length}/${detections.length} vùng` : `${detections.length} vùng · ${classes.size} lớp`}</p>
       </div>
+      <p className="text-xs leading-5 text-secondary">{interpretation.box}</p>
       {classes.size > 1 && <div role="group" aria-label="Lọc vùng theo lớp" className="flex flex-wrap gap-2">
         <button type="button" onClick={() => onClassFilter(null)} aria-pressed={!classFilter}
           className="min-h-9 rounded-full border border-line px-3 text-xs font-semibold hover:bg-mist aria-pressed:border-forest aria-pressed:bg-mist">

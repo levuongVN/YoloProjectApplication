@@ -1,6 +1,6 @@
 import { AlertTriangle, Camera, Check, FileImage, LoaderCircle, LockKeyhole, RefreshCw, ScanLine, Trash2, Upload } from "lucide-react";
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Button } from "../components/ui/Button";
 import { LocalImage, type ImageDimensions } from "../components/ui/LocalImage";
@@ -11,6 +11,7 @@ import { ImageQualityNotice } from "../features/prediction/ImageQualityNotice";
 import { maxImagePixels, prepareImageUpload, supportedImageTypes } from "../features/prediction/prepareImageUpload";
 import { loadSample, type SampleImage } from "../features/prediction/sampleImages";
 import { SamplePicker } from "../features/prediction/SamplePicker";
+import { officialModel, scopeSummary } from "../features/model/officialModel";
 import { usePrediction } from "../hooks/usePrediction";
 import { usePredictionHealth } from "../hooks/usePredictionHealth";
 import { formatFileSize } from "../lib/utils";
@@ -58,7 +59,7 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
       setDimensions(undefined);
       setImageQualityIssues([]);
       setResized(prepared.resized);
-      setScenario(sample && isMock ? sample.scenario : "disease");
+      setScenario((isMock && sample?.scenario) || "disease");
       setFile(prepared.file);
     } catch (issue) {
       if (!request.signal.aborted) setError(sample ? "Không tải được ảnh mẫu. Vui lòng thử lại hoặc chọn ảnh từ thiết bị."
@@ -132,6 +133,12 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
         <p className="mt-2 leading-7 text-secondary">Tải ảnh chụp rõ nét một chiếc lá hoặc chọn ảnh mẫu bên dưới để thử.</p>
       </header>
 
+      <aside className="rounded-xl border border-green-200 bg-mist px-4 py-3 text-sm leading-6 text-secondary" aria-label="Phạm vi nhận diện">
+        <p><strong className="text-forest">{officialModel.name} hiện hỗ trợ {scopeSummary} trên lá cà chua.</strong>{" "}
+          <Link to="/ve-mo-hinh" className="font-semibold text-forest underline">Xem danh sách đầy đủ</Link></p>
+        <p className="mt-1">Dùng ảnh lá cà chua. Phạm vi giới hạn ở các lớp đã công bố trên cây cà chua. Kết quả chỉ dùng để hỗ trợ quan sát và tra cứu.</p>
+      </aside>
+
       <section aria-label="Ảnh dùng để nhận diện" className="panel space-y-5 p-4 sm:p-6">
         <input ref={input} type="file" aria-label="Ảnh từ thiết bị" accept={supportedImageTypes.join(",")} hidden onChange={onInput} />
         <input ref={camera} type="file" aria-label="Ảnh từ camera" accept="image/*" capture="environment" hidden onChange={onInput} />
@@ -200,7 +207,7 @@ export function DetectPage({ onComplete }: { onComplete: (session: PredictionSes
         </div>
       </section>
 
-      <SamplePicker selected={sampleId} disabled={mutation.isPending} onSelect={(sample) => void choose({ sample })} />
+      <SamplePicker simulated={isMock} selected={sampleId} disabled={mutation.isPending} onSelect={(sample) => void choose({ sample })} />
 
       <aside className="grid gap-3 sm:grid-cols-2">
         <div className="panel p-4"><h2 className="font-bold">Chụp ảnh rõ hơn</h2><ul className="mt-2 space-y-1.5 text-sm text-secondary">{photoTips.map((tip) => <li key={tip} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />{tip}</li>)}</ul></div>

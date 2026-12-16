@@ -15,7 +15,14 @@
 | `leaf-mold.jpg` | Mốc lá trên mặt dưới lá cà chua | Goldlocki · [Passalora fulva trên lá cà chua](https://commons.wikimedia.org/wiki/File:TomateBlattUnterseiteSamtfleckenCladosporiumfulvum.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `mosaic-virus.jpg` | Lá cà chua thuộc lớp Tomato mosaic virus | PlantVillage · [Ảnh PSU_CG 2169](https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___Tomato_mosaic_virus/000ec6ea-9063-4c33-8abe-d58ca8a88878___PSU_CG%202169.JPG) · [Thỏa thuận phát hành của bộ ảnh](https://arxiv.org/pdf/1511.08060) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `spider-mites.jpg` | Ảnh cận cảnh nhện đỏ hai chấm, cây ký chủ chưa xác định | Aleksey Gnilenkov · [Tetranychus urticae](https://commons.wikimedia.org/wiki/File:Tetranychus_urticae_(Koch%2C_1836).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `maple.jpg` | Lá phong, ví dụ ngoài phạm vi | Henrique Pinto · cùng bản JPEG với fixture Phase 7.2.1 · [Maple leaf](https://commons.wikimedia.org/wiki/File:Maple_leaf_(45620667192).jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 Ảnh đốm vi khuẩn lấy từ lá cà chua có triệu chứng trong nghiên cứu. Ảnh xoăn vàng cho thấy triệu chứng trên cả cây. Các SVG trong `LeafIllustration` vẫn dùng trong phần minh họa và khi chưa có ảnh.
 
 Bốn ảnh Phase 5.1 dùng để tra cứu trong thư viện. Chúng được định hướng theo EXIF nếu có, thu nhỏ khi cạnh dài vượt 960 px và nén lại JPEG. Bản nén giữ nguyên giấy phép của ảnh nguồn. Ảnh nhện đỏ minh họa hình thái loài gây hại.
+
+## Bộ ảnh mẫu Final Product Polish
+
+Chế độ API có chín ảnh mẫu, gồm bảy ảnh đại diện theo lớp, ảnh lá khỏe đã làm mờ và ảnh lá phong ngoài phạm vi. Mẫu mốc sương đồng thời minh họa kết quả nhiều vùng và nhiều lớp. Thumbnail dùng lazy loading. Tám ảnh tái sử dụng asset đã có, ảnh lá phong thêm 208.057 byte và có SHA-256 `18029d1a79195e1a601a97d865a3da42b7b82d50af41e6485da6ec726175194c`. Chế độ mô phỏng giữ bốn mẫu có kịch bản từ trước.
+
+Ảnh Septoria hiện có là ảnh tham khảo trong thư viện. Lượt chạy ONNX cho một vùng `leaf_miner`, nên ảnh này chưa được chọn làm mẫu đại diện Septoria. Ảnh cận cảnh nhện đỏ tiếp tục minh họa hình thái vì chưa xác định cây ký chủ. Các ảnh trong bộ mẫu dùng để kiểm tra luồng nhận diện. Nhãn nguồn và kết quả từng lần dự đoán có thể khác nhau. [Kết quả chạy ONNX](FINAL_PRODUCT_POLISH.md#bộ-ảnh-mẫu)

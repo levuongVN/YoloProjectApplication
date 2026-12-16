@@ -44,7 +44,7 @@ test("320–1440px không tràn ngang, kết quả mobile đưa cảnh báo lên
   for (const bar of await bars.all()) {
     await expect(bar).toHaveAttribute("data-tone", "neutral");
   }
-  await expect(page.getByText(/Độ chính xác tổng thể của mô hình được đo/)).toBeVisible();
+  await expect(page.getByText(/Điểm này không bảo đảm chẩn đoán đúng/)).toBeVisible();
   const image = page.getByRole("region", { name: "Ảnh nhận diện" });
   const technical = page.getByRole("heading", { name: "Thông số phân tích" });
   const boxes = await Promise.all([summary, image, results, technical].map((node) => node.boundingBox()));

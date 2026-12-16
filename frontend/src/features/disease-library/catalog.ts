@@ -18,8 +18,11 @@ export function normalizeSearch(value: string) {
   return value.trim().normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replaceAll("đ", "d");
 }
 
-export function filterCatalog(rows: CatalogDisease[], query: string, category: Category | "Tất cả") {
+export type AiScope = "tat-ca" | "ho-tro" | "tra-cuu";
+
+export function filterCatalog(rows: CatalogDisease[], query: string, category: Category | "Tất cả", scope: AiScope = "tat-ca") {
   const term = normalizeSearch(query);
-  return rows.filter(({ category: group, info }) => (category === "Tất cả" || group === category) &&
+  return rows.filter(({ category: group, info, modelSupported }) => (category === "Tất cả" || group === category) &&
+    (scope === "tat-ca" || modelSupported === (scope === "ho-tro")) &&
     [info.displayNameVi, info.displayNameEn].some((name) => normalizeSearch(name).includes(term)));
 }

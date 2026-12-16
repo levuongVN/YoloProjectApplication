@@ -7,12 +7,17 @@ import { DialogFrame } from "../components/ui/DialogFrame";
 import { DiseaseKnowledgeTabs } from "../components/ui/DiseaseKnowledgeTabs";
 import { Skeleton } from "../components/ui/Skeleton";
 import { env } from "../config/env";
-import { filterCatalog, type Category } from "../features/disease-library/catalog";
+import { filterCatalog, type AiScope, type Category } from "../features/disease-library/catalog";
 import { DiseaseArtwork, DiseaseCard } from "../features/disease-library/DiseaseCard";
 import { getDiseasePhoto } from "../features/disease-library/diseasePhotos";
 import { LazyLeafInspector } from "../features/leaf-inspector/LazyLeafInspector";
 import { useDiseases } from "../hooks/useDiseases";
 
+const scopeFilters: { value: AiScope; label: string }[] = [
+  { value: "tat-ca", label: "Tất cả" },
+  { value: "ho-tro", label: "AI hỗ trợ" },
+  { value: "tra-cuu", label: "Chỉ tra cứu" },
+];
 const filters: (Category | "Tất cả")[] = ["Tất cả", "Nấm", "Nấm giả", "Vi khuẩn", "Virus", "Khỏe mạnh", "Sâu hại", "Khác"];
 
 export function LibraryPage() {
@@ -22,7 +27,15 @@ export function LibraryPage() {
   const search = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const catalog = useDiseases();
-  const rows = filterCatalog(catalog.data ?? [], query, category);
+  const scope = scopeFilters.find((item) => item.value === params.get("ai"))?.value ?? "tat-ca";
+  const rows = filterCatalog(catalog.data ?? [], query, category, scope);
+  const publicSupported = catalog.data?.filter((item) => item.modelSupported === true).length;
+  const selectScope = (value: AiScope) => {
+    const next = new URLSearchParams(params);
+    if (value === "tat-ca") next.delete("ai");
+    else next.set("ai", value);
+    setParams(next, { replace: true });
+  };
   const selected = catalog.data?.find((disease) => disease.id === params.get("benh"));
   const photo = selected && !selected.imageUrl ? getDiseasePhoto(selected.className) : undefined;
   const selectDisease = (id?: string) => {
@@ -54,6 +67,14 @@ export function LibraryPage() {
         </div>
       </div>
 
+      <div className="flex flex-wrap items-center gap-3">
+        <label htmlFor="scope-filter" className="text-sm font-semibold">Phạm vi AI</label>
+        <select id="scope-filter" value={scope} onChange={(event) => selectScope(scopeFilters.find((item) => item.value === event.target.value)?.value ?? "tat-ca")}
+          className="min-h-11 rounded-lg border border-line bg-white px-3 text-sm text-ink">
+          {scopeFilters.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+        </select>
+        {catalog.isSuccess && <p className="text-sm text-secondary">{publicSupported}/{catalog.data.length} mục công khai có AI hỗ trợ.</p>}
+      </div>
       {catalog.isPending && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Đang tải thư viện">{Array.from({ length: 6 }, (_, i) => <Skeleton className="h-72 bg-line" key={i} />)}</div>}
       {catalog.isError && <div className="panel p-6 text-center" role="alert"><p className="mb-3 font-semibold">Không tải được thư viện bệnh</p><Button type="button" variant="secondary" onClick={() => void catalog.refetch()}>Thử lại</Button></div>}
       {catalog.isSuccess && <p className="text-sm font-medium text-muted" role="status">{rows.length} mục phù hợp</p>}
@@ -70,7 +91,7 @@ export function LibraryPage() {
         <section className="panel px-5 py-10 text-center">
           <BookOpen className="mx-auto mb-3 size-7 text-muted" aria-hidden="true" />
           <h2 className="font-bold">{catalog.data.length ? "Không tìm thấy bệnh phù hợp" : "Thư viện chưa có mục công khai"}</h2>
-          {catalog.data.length > 0 && <Button type="button" variant="secondary" className="mt-4" onClick={() => { setQuery(""); setCategory("Tất cả"); }}>Xóa bộ lọc</Button>}
+          {catalog.data.length > 0 && <Button type="button" variant="secondary" className="mt-4" onClick={() => { setQuery(""); setCategory("Tất cả"); selectScope("tat-ca"); }}>Xóa bộ lọc</Button>}
         </section>
       ))}
 
@@ -93,7 +114,12 @@ export function LibraryPage() {
                   {photo ? <>{photo.caption ?? "Ảnh tham khảo"} · <a href={photo.source} target="_blank" rel="noreferrer" className="font-semibold text-forest underline">{photo.author}, {photo.license}</a></> : selected.imageUrl ? "Ảnh tham khảo từ thư viện" : "Minh họa lá cà chua"}
                 </figcaption>
               </figure>
-              <div className="min-w-0"><DiseaseKnowledgeTabs key={selected.id} disease={selected.info} conditions={selected.conditions} /></div>
+              <div className="min-w-0">
+                {selected.modelSupported === false && <p className="m-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-950">
+                  Chỉ hỗ trợ tra cứu. {selected.info.displayNameVi} hiện nằm ngoài phạm vi nhận diện của YOLO26-M.
+                </p>}
+                <DiseaseKnowledgeTabs key={selected.id} disease={selected.info} conditions={selected.conditions} />
+              </div>
             </div>
           </DialogFrame>
         )}

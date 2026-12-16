@@ -21,6 +21,11 @@ const ProfilePage = lazy(() => import("./features/auth/ProfilePage").then((modul
 const HistoryPage = lazy(() => import("./pages/HistoryPage").then((module) => ({ default: module.HistoryPage })));
 const HistoryDetailPage = lazy(() => import("./pages/HistoryPage").then((module) => ({ default: module.HistoryDetailPage })));
 
+const ModelPage = lazy(() => import("./pages/ModelPage").then((module) => ({ default: module.ModelPage })));
+const GuidePage = lazy(() => import("./pages/InformationPages").then((module) => ({ default: module.GuidePage })));
+const AboutPage = lazy(() => import("./pages/InformationPages").then((module) => ({ default: module.AboutPage })));
+const PrivacyPage = lazy(() => import("./pages/InformationPages").then((module) => ({ default: module.PrivacyPage })));
+
 const AdminModule = lazy(() => import("./features/admin/AdminModule").then((module) => ({ default: module.AdminModule })));
 
 export default function App() {
@@ -71,6 +76,10 @@ export default function App() {
                 onDraftChange={(draft) => setSession((current) => current && { ...current, draft })}
                 onClaim={(owner) => setSession((current) => current && current.intent === session?.intent ? { ...current, owner } : current)} />} />
               <Route path="/thu-vien-benh" element={<LibraryPage />} />
+              <Route path="/ve-mo-hinh" element={<ModelPage />} />
+              <Route path="/huong-dan" element={<GuidePage />} />
+              <Route path="/gioi-thieu" element={<AboutPage />} />
+              <Route path="/quyen-rieng-tu" element={<PrivacyPage />} />
               <Route path="/dang-nhap" element={<AuthPage mode="login" />} />
               <Route path="/dang-ky" element={<AuthPage mode="register" />} />
               <Route path="/quen-mat-khau" element={<AuthPage mode="forgot" />} />
