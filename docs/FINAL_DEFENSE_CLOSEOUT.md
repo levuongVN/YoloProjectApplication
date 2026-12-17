@@ -1,6 +1,6 @@
 # TomatoCare AI · Final Defense Closeout
 
-**TECHNICALLY READY — ACCEPTANCE PENDING**. Chủ dự án đã xác nhận luồng nhận diện, lưu kết quả trên iPhone và khôi phục mật khẩu. Còn nghiệm thu riêng hai nguồn ảnh trên iPhone, đăng ký qua HTTPS và đổi email qua hai inbox. Phạm vi bàn giao là demo riêng trên thiết bị của chủ dự án. [Phạm vi giấy phép](MODEL_DATASET_USAGE.md)
+**TECHNICALLY READY — ACCEPTANCE PENDING**. Chủ dự án đã xác nhận camera iPhone, nhận diện, lưu kết quả và khôi phục mật khẩu. Lượt kiểm thử Guest, User và Admin qua Tailscale đã đạt. Còn nghiệm thu riêng ảnh từ thư viện iPhone, đăng ký qua HTTPS và đổi email qua hai inbox. Phạm vi bàn giao là demo riêng trên thiết bị của chủ dự án. [Phạm vi giấy phép](MODEL_DATASET_USAGE.md)
 
 Baseline được duyệt và HEAD lúc bắt đầu là `2e6be3436da351aede5dd6b19220a615f5e99b03`. Worktree sạch. Bản closeout gồm các thay đổi trong `frontend/src/features/{model,prediction}`, `frontend/src/pages/ModelPage.tsx`, hai test Playwright, hai ảnh mẫu có nguồn, README và tài liệu kiểm thử/quyền sử dụng. Dùng `git log -1 --oneline` và `git show --stat HEAD` ở revision bàn giao để lấy hash và danh sách file chính xác.
 
@@ -11,7 +11,7 @@ Baseline được duyệt và HEAD lúc bắt đầu là `2e6be3436da351aede5dd6
 | 1. Low-confidence PDF | Đã sửa | Chia rõ dự đoán chính đạt điều kiện, ứng viên thấp và kết quả rỗng. Ứng viên thấp hiện “Chưa đủ cơ sở nhận diện”, kèm hướng dẫn chụp lại. Khung và kiến thức từ vùng có detection được giữ. |
 | 2. Septoria và nhện đỏ | PASS | Hai ảnh PlantVillage nhãn gốc trên lá cà chua, đã chạy ONNX trước và sau biến đổi JPEG. Có đối chiếu box trực quan, class ID và quyền cấp ảnh. API mode có 11 ảnh mẫu, 9 lớp có ảnh đại diện. |
 | 3. So sánh 7 YOLO Medium | PASS theo snapshot notebook | Đối chiếu hai output Test, Validation và CSV 12D trên Drive. Bảng, biểu đồ mAP và AP từng lớp hiển thị tại `/ve-mo-hinh`. Số đo GPU giữa hai lần chạy được ghi riêng theo nguồn. |
-| 4. iPhone thật | PASS nhận diện, hiển thị khung, lưu và thấy trong lịch sử | Screenshot Safari ngày 16/12/2026 cho thấy một JPEG 4,14 MB, 10 vùng được đánh số, kết quả chính xoăn vàng lá với điểm 82%, và một bản ghi trong Lịch sử với phiên bản `fp32-500087cc5768`. Đường chọn ảnh, thao tác hủy camera và bước preview riêng còn chờ xác nhận. |
+| 4. iPhone thật | PASS camera theo xác nhận của chủ dự án, PASS nhận diện và lưu lịch sử | Screenshot Safari ngày 16/12/2026 cho thấy một JPEG 4,14 MB, 10 vùng được đánh số, kết quả chính xoăn vàng lá với điểm 82%, và một bản ghi trong Lịch sử với phiên bản `fp32-500087cc5768`. Ảnh từ thư viện, thao tác hủy camera và bước preview riêng còn chờ xác nhận. |
 | 5. Xác minh và reset qua HTTPS | PASS nhận thư reset, chủ dự án xác nhận luồng khôi phục hoạt động | Screenshot cho thấy yêu cầu từ trang Quên mật khẩu trên origin riêng và thư Gmail đến inbox. Callback sau khi nhấn link, phép thử mật khẩu cũ và mới riêng biệt, cùng xác minh email đăng ký trên origin HTTPS còn chờ bằng chứng cụ thể. Inbox đã được cho phép đang gắn với tài khoản hiện hữu. |
 | 6. Đổi email bảo mật | PENDING — SECOND AUTHORIZED INBOX REQUIRED | Code xác thực lại mật khẩu, ràng buộc theo UUID và gọi `updateUser` với redirect HTTPS hiện tại. Supabase xác nhận bật Secure Email Change. Cần hai inbox fixture được phép và kết quả bấm cả hai link. |
 | 7. Giấy phép và quyền chia sẻ | Đã kiểm kê, phạm vi chia sẻ rộng còn pending | [Third-party notices](../THIRD_PARTY_NOTICES.md) và [model/dataset review](MODEL_DATASET_USAGE.md) ghi phạm vi, bằng chứng và nghĩa vụ còn lại cho từng hình thức. |
@@ -53,7 +53,7 @@ Lượt thử JPEG 512 px cho ra khung nằm trên lá. Với ảnh nhện đỏ
 
 Chủ dự án cung cấp bốn ảnh màn hình ngày 16/12/2026. Hai ảnh Safari ghi lại kết quả của một JPEG chụp lại màn hình và danh sách Lịch sử. Số 82% là điểm dự đoán chính của ảnh demo. Hai ảnh còn lại ghi lại thông báo gửi yêu cầu ở trang Quên mật khẩu và thư reset trong Gmail. Ảnh gốc chứa avatar và địa chỉ email nên được giữ trong chat.
 
-1. Với iPhone, cần xác nhận riêng người dùng lấy JPEG bằng nút Chụp ảnh hay chọn từ thư viện, sau đó thử đường còn lại, bước preview và thao tác hủy camera. Các trường hợp EXIF, PNG, HEIC và ảnh vượt giới hạn vẫn thuộc phần kiểm thử vật lý bổ sung.
+1. Chủ dự án xác nhận camera iPhone hoạt động bình thường. Nghiệm thu bổ sung còn đường chọn ảnh từ thư viện, bước preview riêng và thao tác hủy camera. Các trường hợp EXIF, PNG, HEIC và ảnh vượt giới hạn vẫn thuộc phần kiểm thử vật lý bổ sung.
 2. Với email, dùng hai địa chỉ còn trống đã được phép làm fixture để xác minh signup và đổi email. Bắt đầu luồng trên HTTPS và mở callback trong cùng trình duyệt. Sau link đầu của đổi email, kiểm tra trạng thái chờ. Sau cả hai link, kiểm tra đăng nhập bằng email mới, quyền sở hữu lịch sử theo UUID và email cũ bị từ chối. Ghi kết quả kiểm tra mật khẩu cũ và mới nếu thực hiện reset lại bằng fixture. Dọn đúng tài khoản, prediction và object của lượt thử. Chỉ ghi trạng thái callback đã lọc.
 
 ## Kiểm thử
@@ -63,6 +63,14 @@ Chủ dự án cung cấp bốn ảnh màn hình ngày 16/12/2026. Hai ảnh Saf
 - **Docker và HTTPS:** Image ứng viên qua smoke 5198 và scan bundle. Tải bốn route thông tin, đọc bảng và biểu đồ ở 320–1440 px, chọn hai mẫu mới, đối chiếu SHA-256 bytes browser tải và box được vẽ. Sau rollout, smoke Hosted loopback 5197 và HTTPS riêng đều đạt. Checksum artifact vẫn là `500087cc57688606f85bb43ef0a58c0421d6f5211b4fc0c2007c19a18ae75248`.
 - **ONNX thật qua HTTPS:** Septoria và nhện đỏ mỗi ảnh một box đúng class như bảng trên. Smoke còn xác nhận Healthy 5 vùng, lá phong 0 vùng, mẫu mốc sương 2 vùng với hai lớp và mẫu xoăn vàng 18 vùng. Guest xuất được JPEG. Tài khoản thử đăng nhập, lưu, mở lại lịch sử, xuất PDF/CSV, xóa kết quả và đăng xuất. Guest nhận 401 khi gọi Admin API.
 - **Cleanup:** Dọn identity thử trước khi bàn giao. Kiểm kê Hosted trước/sau là **1 identity có sẵn, 0 prediction, 1 object có sẵn, 12.472 byte Storage**, với 0 identity fixture còn sót. Dung lượng PostgreSQL sau lượt thử **12.482.227 byte**. Cấu hình Auth Free xác nhận Gmail cổng 587, 6 thư/giờ, xác minh email, Secure Email Change, đúng hai callback HTTPS và hai callback loopback. Hai route HTTPS tải thành công. Lượt thử tự động dùng fixture xác nhận qua API quản trị và không yêu cầu gửi thư SMTP.
+
+### Kiểm thử User và Admin sau closeout
+
+- **Guest:** Đã mở các route thông tin, chạy ONNX thật cho Healthy (5 vùng), lá phong (0 vùng) và mốc sương (2 vùng thuộc hai lớp). Tải được JPEG có khung. Truy cập Admin API nhận HTTP 401.
+- **User:** Đăng nhập, cập nhật tên, tải và xóa avatar, chạy ONNX (ảnh xoăn vàng trả 18 vùng), lưu và mở lịch sử, sửa tiêu đề và ghi chú riêng, tạo và cập nhật phản hồi, xuất PDF hai trang và CSV, xóa kết quả và đăng xuất. Phép đổi mật khẩu trên fixture xác nhận mật khẩu cũ bị từ chối và mật khẩu mới đăng nhập được. User vào Admin bị từ chối ở cả giao diện và API với HTTP 403.
+- **Admin:** Sáu trang Tổng quan, Danh mục bệnh, Người dùng, Phản hồi, Model Registry và Trạng thái hệ thống đều mở được. API xác nhận Database, Auth, Storage khả dụng và ONNX ready. Đã tìm User fixture, đọc phản hồi, tạo và sửa mục thử, từ chối công khai khi thiếu nguồn, công khai khi đủ dữ liệu rồi ẩn mục. Đăng xuất khóa lại trang Admin.
+- **Quyền chủ sở hữu:** Admin đọc được metadata kỹ thuật của kết quả fixture. API ẩn tiêu đề và ghi chú, trả HTTP 404 khi Admin xin ảnh, báo cáo riêng hoặc sửa metadata của User khác.
+- **Cleanup:** Đã xóa User fixture và mục danh mục thử. Kiểm kê trước/sau trùng nhau với **2 identity, 1 Admin, 1 prediction, 0 phản hồi, 2 object và 10 mục danh mục**. Tài khoản Admin thử được giữ để chủ dự án trực tiếp sử dụng. Lượt này không gửi thư OTP hoặc thay đổi cấu hình Auth.
 
 ## Triển khai, chi phí và rollback
 
@@ -90,4 +98,4 @@ sh scripts/verify-docker.sh http://127.0.0.1:5197
 
 ## Known limitations
 
-Ảnh iPhone đã xác minh hiển thị và lưu kết quả. Camera và thư viện ảnh theo từng đường riêng, chuyển định dạng trên Safari, signup qua inbox và đổi email hai đầu còn cần thao tác thật. Hồ sơ quyền phân phối một số tài nguyên có sẵn trên repo công khai còn cần chủ dự án xem xét. GitHub visibility, website, quyền tailnet và các giới hạn giấy phép được ghi ở [rà soát quyền sử dụng](MODEL_DATASET_USAGE.md). Giới hạn CDN sau khi xóa signed URL tiếp tục được ghi theo bằng chứng Phase 7.3.
+Chủ dự án xác nhận camera iPhone đã hoạt động, có ảnh màn hình nhận diện và lịch sử. Ảnh từ thư viện, chuyển định dạng trên Safari, signup qua inbox và đổi email hai đầu còn cần xác nhận. Hồ sơ quyền phân phối một số tài nguyên có sẵn trên repo công khai còn cần chủ dự án xem xét. GitHub visibility, website, quyền tailnet và các giới hạn giấy phép được ghi ở [rà soát quyền sử dụng](MODEL_DATASET_USAGE.md). Giới hạn CDN sau khi xóa signed URL tiếp tục được ghi theo bằng chứng Phase 7.3.
